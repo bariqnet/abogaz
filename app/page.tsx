@@ -9,7 +9,7 @@ export default function Home() {
       <Navbar />
       <Hero />
 
-      <div className="bg-gray-50">
+      <div className="bg-gray-50 text-black">
         <div className="container mx-auto flex py-20 items-center ">
           <div className="  w-full flex flex-col space-y-5">
             <h2 className="font-bold text-5xl leading-tight">
