@@ -98,7 +98,7 @@ export default function Home() {
               <div className="flex flex-col items-center ">
                 <img className="w-24  py-10" src="k1.svg" />
                 <h2 className=" font-semibold text-xl">
-                  "Çocuğum için onunla hangi aktiviteleri yapmayalım?"
+                &quot;Çocuğum için onunla hangi aktiviteleri yapmayalım?&quot;
                 </h2>
               </div>
 
@@ -106,13 +106,13 @@ export default function Home() {
                 <img className="w-24  py-10" src="k2.svg" />
                 <h2 className=" font-semibold text-xl">
                   {" "}
-                  "Ebeveyn olarak kendim için de bir şeyler yapmak istiyorum!"
+                  &quot;Ebeveyn olarak kendim için de bir şeyler yapmak istiyorum!&quot;
                 </h2>
               </div>
               <div className="flex flex-col items-center ">
                 <img className="w-24  py-10" src="k3.svg" />
                 <h2 className=" font-semibold text-xl">
-                  "Keşke beni tanıyan birisi olsa ve bu süreçte yanımda olsa!"
+                &quot;Keşke beni tanıyan birisi olsa ve bu süreçte yanımda olsa!&quot;
                 </h2>
               </div>
             </div>
@@ -120,7 +120,7 @@ export default function Home() {
             <p className="text-md p-5 text-gray-400">
               Benzer cümleler kurduğunu tahmin edebiliyoruz. <br />
               İster kendin ister 0-6 yaş aralığındaki çocuğun için hazırlanan
-              “öneri kiti” haftalık aktivite ve önerilerle ihtiyacın olan her
+              &quot;öneri kiti&quot; haftalık aktivite ve önerilerle ihtiyacın olan her
               zaman yanında. Üstelik bu pakette sorularını direkt olarak uzmana
               sorup anında yanıt alabiliyorsun. Sağlıkta ve iyi olma halinde
               sürdürülebilirliği önemsiyorsan bu paket tam sana göre.
