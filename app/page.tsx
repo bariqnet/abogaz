@@ -35,7 +35,7 @@ export default function Home() {
 
       <div className="container mx-auto  py-20 items-start  flex flex-col    ">
         <h2 className="font-bold text-2xl leading-tight  ">
-          Features WellZone'da Uzmanlarla Görüşmek Bir Başka!
+          Features WellZone&apos;da Uzmanlarla Görüşmek Bir Başka!
         </h2>
         <p className="text-xl leading-snug ">
           İster kendin ister çocuğun için online danışmanlık alabilirsin
@@ -87,7 +87,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="bg-gray-50">
+      <div className="bg-gray-50 text-black">
         <div className="container mx-auto  flex py-20 items-center text-center ">
           <div className="w-full flex flex-col space-y-10 justify-center items-center ">
             <h2 className="font-bold text-2xl leading-tight  ">
@@ -133,7 +133,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div style={{ backgroundColor: "#EEE1FD" }}>
+      <div  className="text-black" style={{ backgroundColor: "#EEE1FD" }}>
         <div className="container mx-auto  py-20 items-start  flex flex-col    ">
           <h2 className="font-bold text-2xl leading-tight  ">
             Uzmanlık Alanlarımız{" "}
