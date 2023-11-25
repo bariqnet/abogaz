@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer/Footer";
 import Navbar2 from "../components/Navbar/Navbar2";
 import Image from "next/image";
+import Link from "next/link";
 
 const page = () => {
   return (
@@ -23,7 +24,7 @@ const page = () => {
             ilerleyen yaşlarında sosyal ilişkilerini, aile bağlarını ve hatta
             kendi çocuklarına yönelik bakış açısını etkiler.
           </p>
-          <div className="btn btn-primary btn-wide"> Kait ol </div>{" "}
+          <Link href="https://docs.google.com/forms/d/e/1FAIpQLSd7NWfbsdW754Er-tCQ0iK-pts2Xm6A59PsWHsfmm0PWb7JEg/viewform" className="btn btn-primary btn-wide"> Kait ol </Link>{" "}
         </div>
         <div className="w-full text-center">
           <Image src="/ws1.jpeg" width={600} height={1000} alt={""} />
@@ -52,7 +53,7 @@ const page = () => {
         </p>
           <h2 className="font-bold ">Eğitimden Nasıl Fayda Sağlanılacak?</h2>
         <p>Ebeveynlerden sıkça duyulan şu soruları tekrar hatırlayalım;</p>
-        <ul>
+        <ul className="list-disc">
           <li>
             “Sezaryen doğum sütümün gelmesini veya bebeğimle bağlanmamı engeller
             mi?”
@@ -76,7 +77,7 @@ const page = () => {
           Eğitimle, anneler/ alanla ilgili bilgi sahibi olmak isteyerek eğitime
           katılan kişiler;
         </p>{" "}
-        <ul>
+        <ul className="list-disc">
           <li>
             Hem doğum öncesi hem doğum sonrası güvenli bağlanmayı desteklemek
             için yapılabilecekler,
