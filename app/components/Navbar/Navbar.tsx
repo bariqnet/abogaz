@@ -7,9 +7,9 @@ const Navbar = () => {
   return (
     <div className='flex justify-center '>
     <div className="  navbar  absolute container "  >
-    <div className="flex-1">
+    <div className="flex-1  ">
     <a className="btn btn-ghost normal-case text-xl"><img width={150} src='logoHeader.png' /></a>
-    <div className=" text-white font-bold">
+    <div className=" hidden sm:block text-white font-bold">
       <ul className="menu menu-horizontal px-1">
       <li><a>Ana sayfa</a></li>
       <li><a>Uzmanlarımız</a></li>
@@ -24,7 +24,7 @@ const Navbar = () => {
 
 
       
-    <div className="flex-none ">
+    <div className="hidden  sm:block flex-none ">
     <button className="btn btn-ghost text-white">Giriş yap</button>
     <button className="btn btn-primary  ">Kayıt ol</button>    </div>
     </div>

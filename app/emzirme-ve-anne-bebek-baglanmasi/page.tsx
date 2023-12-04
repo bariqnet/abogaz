@@ -12,7 +12,7 @@ const page = () => {
 
       <hr />
 
-      <div className="flex justify-between items-center h-screen">
+      <div className="flex flex-col sm:flex-row justify-between items-center h-screen">
         <div className="w-full felx flex-col justify-center items-center space-y-5 text-center container mx-10 ">
           <h2 className="text-3xl">
             {" "}
@@ -30,7 +30,7 @@ const page = () => {
           <Image src="/ws1.jpeg" width={600} height={1000} alt={""} />
         </div>
       </div>
-      <div className="container mx-auto my-10 flex flex-col space-y-5 ">
+      <div className="container mx-auto sm:my-10 flex flex-col space-y-5 ">
         <h1 className="font-bold ">
           Emzirme ve Anne-Bebek Bağlanması” Eğitim Bilgilendirmesi
         </h1>

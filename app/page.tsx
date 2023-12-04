@@ -6,7 +6,8 @@ import Hero from "./components/Hero/Hero";
 export default function Home() {
   return (
     <>
-      <Navbar />
+
+     <Navbar /> 
       <Hero />
 
       <div className="bg-gray-50 text-black">
@@ -41,7 +42,7 @@ export default function Home() {
           İster kendin ister çocuğun için online danışmanlık alabilirsin
         </p>
 
-        <div className="flex   space-x-5  text-sm my-10">
+        <div className="flex flex-col sm:flex-row   sm:space-x-5  text-sm my-10">
           <div className="flex flex-col space-y-5 justify-center items-center text-center">
             <img src="Progress steps/f1.svg" />
             <h2 className="font-bold ">Değerlendirmeye gir</h2>
@@ -94,8 +95,8 @@ export default function Home() {
               Features Wellzone Öneri Kiti İle Tanıştın Mı?
             </h2>
 
-            <div className="flex space-x-24  ">
-              <div className="flex flex-col items-center ">
+            <div className="flex flex-col sm:flex-row sm:space-x-24  ">
+              <div className="flex  flex-col items-center ">
                 <img className="w-24  py-10" src="k1.svg" />
                 <h2 className=" font-semibold text-xl">
                 &quot;Çocuğum için onunla hangi aktiviteleri yapmayalım?&quot;
@@ -134,7 +135,7 @@ export default function Home() {
       </div>
 
       <div  className="text-black" style={{ backgroundColor: "#EEE1FD" }}>
-        <div className="container mx-auto  py-20 items-start  flex flex-col    ">
+        <div className="container mx-auto  py-20 items-center  flex flex-col  text-center   ">
           <h2 className="font-bold text-2xl leading-tight  ">
             Uzmanlık Alanlarımız{" "}
           </h2>
@@ -142,7 +143,7 @@ export default function Home() {
             Hangi uzmana danışacağını bulmak WellZone ile çok kolay!{" "}
           </p>
 
-          <div className="flex   space-x-5  text-sm my-10">
+          <div className="flex flex-col sm:flex-row   space-x-5  text-sm my-10">
             <div className="flex flex-col space-y-5 justify-center items-center text-center">
               <img src="Progress steps/f1.svg" />
               <h2 className="font-bold ">Değerlendirmeye gir</h2>
@@ -190,13 +191,13 @@ export default function Home() {
       </div>
 
       <div className="container mx-auto  flex py-20 items-center text-start ">
-        <div className="w-full flex flex-col space-y-10 ">
+        <div className="w-full flex flex-col space-y-10  items-center">
           <h2 className="font-bold text-2xl leading-tight  ">
             Online Eğitimler{" "}
           </h2>
 
-          <div className="flex space-x-5   ">
-            <div className="card w-96 bg-base-100 shadow-lg">
+          <div className="flex flex-col sm:flex-row space-y-5 sm:space-x-5   ">
+          <div className="card w-96 bg-base-100 shadow-lg">
               <figure className="p-5">
                 <img src="e4.svg" alt="Shoes" />
               </figure>
