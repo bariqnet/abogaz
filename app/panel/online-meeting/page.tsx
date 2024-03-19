@@ -1,6 +1,6 @@
 import React from 'react'
 
-const page = () => {
+const Page = () => {
   return (
     <main className="drawer-content bg-primary">
  
@@ -16,4 +16,4 @@ const page = () => {
   </main>  )
 }
 
-export default page
+export default Page

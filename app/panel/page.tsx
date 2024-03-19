@@ -31,12 +31,12 @@ export default function Home() {
           <div className="stat-desc">21% more than last month</div> */}
         </div>
       </section>
-  <section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
+  <section className="card col-span-12 overflow-hidden  shadow-sm xl:col-span-12">
 				
-				<div className="overflow-x-auto mx-5">
+				<div className="overflow-x-auto   ">
 
-					<div className="flex flex-row w-full   justify-between  my-10 " >
-					<table className="  m-5 table ">
+					<div className="flex flex-row w-full   justify-between  space-x-5   " >
+					<table  className="   table  bg-base-100">
 						<thead>
 							<tr>
 								<th> Ad</th>
@@ -116,8 +116,8 @@ export default function Home() {
 							</tr>
 						</tbody>
 					</table>
-					<div className="w-1/3">
-<div className="card-bordered w-full px-5 py-5  border-gray-200 rounded-3xl h-fit">
+					<div className="w-1/3 ">
+<div className="card-bordered w-full px-5 py-5  border-gray-200 bg-base-100 rounded-3xl h-fit">
                   <div className="card-title">
                     <h2 className="text-2xl">Eşleşen Danışanlar</h2>
                   </div>

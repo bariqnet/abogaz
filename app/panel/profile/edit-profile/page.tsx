@@ -7,7 +7,7 @@ import {
   FaSearch,
 } from "react-icons/fa";
 
-const page = () => {
+const Page = () => {
   return (
     <>
       <main className="drawer-content">
@@ -146,4 +146,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

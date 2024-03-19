@@ -2,7 +2,7 @@ import Link from 'next/link';
 import React from 'react'
 import { FaGlobe, FaInstagram, FaLayerGroup, FaLinkedin, FaPlay, FaUsers } from "react-icons/fa";
 
-const page = () => {
+const Page = () => {
   return (
     <div className='flex flex-col justify-center items-center space-y-2 h-screen bg-purple-600 px-10  ' style={{backgroundImage:'url(bb.png)',backgroundSize:'contain',backgroundRepeat:'no-repeat',backgroundPosition:'bottom' }}>
   <img height={50} width={200}  src='logo_footer.svg' />
@@ -25,4 +25,4 @@ Bizi takip etmeyi unutmayın!</div>
   )
 }
 
-export default page
+export default Page

@@ -1,7 +1,7 @@
 import React from 'react'
 import { FaEllipsisV, FaSearch } from 'react-icons/fa'
 
-const page = () => {
+const Page = () => {
   return (
 <>
 
@@ -38,7 +38,7 @@ const page = () => {
 								</tr>
 								</thead>
 							<tbody>
-							<tr>
+							{/* <tr>
 									<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
   <div className="bg-secondary text-primary rounded-md w-8">
     <span>SY</span>
@@ -52,63 +52,8 @@ const page = () => {
 
 <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
 
-								</tr><tr>
-									<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
-  <div className="bg-secondary text-primary rounded-md w-8">
-    <span>SY</span>
-  </div>
-</div> İrem Nur</div></td>
-									<td>Erenel</td>
-									<td>
-									eiremnur28@gmail.com
-									</td>
-									<td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
-
-									<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
-
-								</tr><tr>
-									<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
-  <div className="bg-secondary text-primary rounded-md w-8">
-    <span>SY</span>
-  </div>
-</div> İrem Nur</div></td>
-									<td>Erenel</td>
-									<td>
-									eiremnur28@gmail.com
-									</td>
-									<td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
-
-									<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
-
-								</tr><tr>
-									<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
-  <div className="bg-secondary text-primary rounded-md w-8">
-    <span>SY</span>
-  </div>
-</div> İrem Nur</div></td>
-									<td>Erenel</td>
-									<td>
-									eiremnur28@gmail.com
-									</td>
-									<td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
-
-<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
-
-								</tr><tr>
-									<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
-  <div className="bg-secondary text-primary rounded-md w-8">
-    <span>SY</span>
-  </div>
-</div> İrem Nur</div></td>
-									<td>Erenel</td>
-									<td>
-									eiremnur28@gmail.com
-									</td>
-									<td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
-
-<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
-
-								</tr>
+								</tr> */}
+							
 							</tbody>
 						</table>
 					</div>
@@ -124,4 +69,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page
