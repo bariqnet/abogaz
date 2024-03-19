@@ -1,5 +1,7 @@
+'use client'
+import { gql, useQuery } from "@apollo/client";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect } from "react";
 import {
   FaArrowAltCircleLeft,
   FaEllipsisV,
@@ -7,7 +9,58 @@ import {
   FaSearch,
 } from "react-icons/fa";
 
+
+interface Props {
+  id: string;
+}
+
+
+
+const getProductById = gql`
+  query getUserById($productId: String!) {
+    getUserById(id: $productId) {
+fullName
+    email
+    isActive
+    role
+    imgUrl
+    videoUrl
+    desc
+    title
+    type
+    }
+  }
+`;
+
+
+
 const Page = () => {
+
+  const {loading,data,error}  = useQuery(getProductById, {
+    variables: { productId: '658c13f2b6736678b2ebdb31' },
+  });
+
+  
+
+  
+const [user, setUser] = React.useState({});
+
+useEffect(() => {
+  if (data) {
+    setUser(data.getUserById[0]);
+
+  }
+}, [data]);
+
+  
+    if (loading)
+    return (
+      <>
+       loading
+        
+      </>
+    );
+
   return (
     <>
       <main className="drawer-content">
@@ -29,17 +82,17 @@ const Page = () => {
                   <div className="flex space-x-5">
                     <div className="avatar">
                       <div className="w-44 rounded-3xl ">
-                        <img src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
+                      <img src={'https://d2fjulk1ykgrr2.cloudfront.net/public/'+data.getUserById[0].imgUrl} className='rounded-2xl shadow-lg' width={300} height={1000} alt={""} />
                       </div>
                     </div>
 
                     <div className="card w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
                       <div className="card-title">
-                      <h2 className="text-2xl">İrem Nur Erenel</h2>
+                      <h2 className="text-2xl">{data && user&& user.fullName}</h2>
                       </div>
                       <div className="card-body px-0">
                         <div className="flex space-x-2">
-                          <span>                                bigwindadmin@mail.com
+                          <span>                                {user.email}
  </span>{" "}
                         
                         </div>
@@ -54,12 +107,19 @@ const Page = () => {
   <div className="label">
     <span className="label-text">Ad</span>
   </div>
-  <input type="text" placeholder="Type here" className="input  bg-gray-100 w-full " />
+  <input type="text" placeholder="Type here" className="input  bg-gray-100 w-full " 
+  
+  value={user.fullName}
+  onChange={(e) => {
+    setUser({ ...user, fullName: e.target.value });
+  }}
+
+  />
   <div className="label">
 
   </div>
 </label>
-<label className="form-control w-full ">
+{/* <label className="form-control w-full ">
   <div className="label">
     <span className="label-text">Soyad</span>
   </div>
@@ -67,7 +127,7 @@ const Page = () => {
   <div className="label">
 
   </div>
-</label>
+</label> */}
                 </div>
                 <div className="flex flex-row justify-between w-full space-x-10">
                 <label className="form-control w-full ">

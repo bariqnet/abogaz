@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import Sidebar from './components/Navbar/SideBar/Sidebar'
+import GraphQLProvider from './lib/provider';
 
 const inter = Plus_Jakarta_Sans({ subsets: ['latin'] })
 
@@ -21,7 +22,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-      {children}</body>
+      <GraphQLProvider>
+
+      {children}
+      </GraphQLProvider></body>
   
     </html>
   )
