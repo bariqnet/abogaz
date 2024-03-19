@@ -43,7 +43,17 @@ const Page = () => {
   
 
   
-const [user, setUser] = React.useState({});
+const [user, setUser] = React.useState({
+  fullName: "",
+  email: "",
+  isActive: false,
+  role: "",
+  imgUrl: "",
+  videoUrl: "",
+  desc: "",
+  title: "",
+  type: "",
+});
 
 useEffect(() => {
   if (data) {
