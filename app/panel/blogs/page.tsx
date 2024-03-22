@@ -9,7 +9,7 @@ const GET_Blogs = gql`
 
   query getBlogs {
 	getBlogs {
-    name
+    title
     img
     category
     isActive
@@ -73,11 +73,14 @@ const Page = () => {
 							{blogsList.data?.getBlogs.map((item: any,index:any) => (
 
 <tr key={index}>
-<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
-<div className="bg-secondary text-primary rounded-md w-8">
-<span className='uppercase'>   {item.title}</span>
-</div>
-</div>{item.category}</div></td>
+	
+	
+<td>
+{item.title}
+</td>	
+<td>
+{item.category}
+</td>
 <td>
 {item.createdAt}
 </td>
