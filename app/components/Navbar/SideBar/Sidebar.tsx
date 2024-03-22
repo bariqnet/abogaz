@@ -61,7 +61,7 @@ const Sidebar = () => {
 </defs>
 </svg>
 
-Blogs
+Makaleler
             </Link>
           </li>{" "}
           <li>

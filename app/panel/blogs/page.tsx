@@ -5,20 +5,16 @@ import React from 'react'
 import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
 
 
-const GET_User = gql`
+const GET_Blogs = gql`
 
-  query GetUsers {
-    getBlogs {
-      _id
-    fullName
-    email
+  query getBlogs {
+	getBlogs {
+    name
+    img
+    category
     isActive
-    role
-    imgUrl
-    videoUrl
-    desc
-    title
-
+    _id
+	createdAt
   }
   
 }
@@ -26,7 +22,7 @@ const GET_User = gql`
 
 `;
 const Page = () => {
-	const usersList = useQuery(GET_User);
+	const blogsList = useQuery(GET_Blogs);
 
 	
   return (
@@ -38,7 +34,7 @@ const Page = () => {
 		<div className='flex flex-row w-full   justify-between  my-10 ' >
 			<div>
 			<h2 className="card-title">
-							<a className="link-hover link text-4xl">Blogs</a>
+							<a className="link-hover link text-4xl">Makaleler</a>
 						</h2>
 			</div>
 
@@ -50,7 +46,7 @@ const Page = () => {
 </label>				<div className="flex space-x-5 ">
       
       <Link
-        href="/panel/consultants/new-consultant"
+        href="/panel/blogs/new-blog"
         className="btn btn-primary"
       >
      <FaPlus />
@@ -65,26 +61,25 @@ const Page = () => {
 						<table className="table ">
 							<thead>
 								<tr>
-									<th> Ad - Soyad</th>
-									<th>Unvan</th>
-									<th>E-posta</th>
+									<th> Unvan</th>
+									<th>Kategori</th>
+									<th>Tarih</th>
 									<th>Durum</th>
 									<th></th>
 
 								</tr>
 								</thead>
 							<tbody>
-							{usersList.data?.getUsers.map((item: any) => (
+							{blogsList.data?.getBlogs.map((item: any) => (
 
 <tr>
 <td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
 <div className="bg-secondary text-primary rounded-md w-8">
-<span className='uppercase'>   {item.fullName[0]}</span>
+<span className='uppercase'>   {item.title}</span>
 </div>
-</div>{item.fullName}</div></td>
-<td>{item.title}</td>
+</div>{item.category}</div></td>
 <td>
-{item.email}
+{item.createdAt}
 </td>
 <td> {item.isActive ? 'Aktif' : 'Pasif'}</td>
 <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>

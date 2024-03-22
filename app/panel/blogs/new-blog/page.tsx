@@ -28,8 +28,9 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
+import Blog from "@/models/blog";
 const Page = () => {
-  const [user, setUser] = useState<User>();
+  const [blog, setBlog] = useState<Blog>();
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -58,7 +59,7 @@ const Page = () => {
         }).result;
 
         console.log("Succeeded: ", result);
-        setUser({ ...user, imgUrl: result.key });
+        setBlog({ ...blog, imgUrl: result.key });
 
         setLoading(false);
       } catch (error) {
@@ -71,50 +72,15 @@ const Page = () => {
     }
   };
 
-  const handleFileChange = async (
-    
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setLoading(true);
-    const file = event.target.files && event.target.files[0];
-    setFile(file);
-    console.log("Logo:", file);
-    if (file) {
-      var FileDateString = "pdfs/" + Date.now().toString() + "_" + file.name;
 
-      try {
-        const result = await uploadData({
-          key: FileDateString,
 
-          data: file,
-
-          options: {
-            accessLevel: "guest", // defaults to `guest` but can be 'private' | 'protected' | 'guest'
-
-            //   onProgress // Optional progress callback.
-          },
-        }).result;
-
-        console.log("Succeeded: ", result);
-        setUser({ ...user, videoUrl: result.key });
-
-        setLoading(false);
-      } catch (error) {
-        console.log("Error : ", error);
-        setLoading(false);
-      }
-    } else {
-      console.log("Failed uploading");
-    }
-  };
-
-  var saveContainer = async () => {
-    console.log("customer", user);
+  var savehandler = async () => {
+    console.log("customer", blog);
     try {
       try {
         const response = await axios.post(
-          "https://cdyl1r6dqf.execute-api.eu-north-1.amazonaws.com/dev/containers",
-          user,
+          "https://hmms7d5t1b.execute-api.us-east-1.amazonaws.com/dev/blog",
+          blog,
           {
             headers: {
               "Content-Type": "application/json",
@@ -133,12 +99,12 @@ const Page = () => {
         } else {
           Swal.fire({
             title: "Success",
-            text: "Container created",
+            text: "Blog created",
             icon: "success",
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/containers";
+              window.location.href = "/panel/blogs";
             }
           });
         }
@@ -163,7 +129,7 @@ const Page = () => {
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">Create Container</a>
+                <a className="link-hover link text-4xl">Yeni Makale </a>
               </h2>
             </div>
           </div>
@@ -175,84 +141,35 @@ const Page = () => {
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                        Adı - Soyadı
+                      Unvan
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={user?.fullName}
+                        value={blog?.title}
                         onChange={(e) =>
-                          setUser({ ...user, fullName: e.target.value })
+                          setBlog({ ...blog, title: e.target.value })
                         }
                       />{" "}
                     </div>
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                        E-post
+                      kategori
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={user?.email}
+                        value={blog?.category}
                         onChange={(e) =>
-                          setUser({ ...user, email: e.target.value })
+                          setBlog({ ...blog, category: e.target.value })
                         }
                       />{" "}
                     </div>
 
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Şifre
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={user?.password}
-                        onChange={(e) =>
-                          setUser({ ...user, password: e.target.value })
-                        }
-                      />{" "}
-                    </div>
-
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegEnvelope />
-                        Unvan
-                      </h2>
-
-                      <select
-                        className="select select-bordered w-full max-w-lg"
-                        defaultValue="Select"
-                        value={user?.title}
-                        onChange={(e) =>
-                          setUser({ ...user, title: e.target.value })
-                        }
-                      >
-                        <option>Select</option>
-                        <option value="Ergoterapist">Ergoterapist</option>
-                        <option value="Psikolog">Psikolog</option>
-                        <option value="Psikolojik Danışman">
-                          Psikolojik Danışman
-                        </option>
-                        <option value="Klinik Psikolog">Klinik Psikolog</option>
-                        <option value="Çocuk Gelişim Uzmanı">
-                          Çocuk Gelişim Uzmanı
-                        </option>
-                        <option value="Aile Danışmanı">Aile Danışmanı</option>
-                        <option value="Dil ve Konuşma Terapisti">
-                          Dil ve Konuşma Terapisti
-                        </option>
-                        <option value="Emzirme Danışmanı">
-                          Emzirme Danışmanı
-                        </option>
-                        <option value="Ebe/Doula">Ebe/Doula</option>
-                      </select>
-                    </div>
+             
                   </div>
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
@@ -270,7 +187,7 @@ const Page = () => {
                     }}
                     initialValue=""
                     onChange={(e) => {
-                      setUser({ ...user, desc: e.target.getContent() });
+                      setBlog({ ...blog, text: e.target.getContent() });
                     }}
                   />
                   </div>
@@ -289,18 +206,7 @@ const Page = () => {
                       />{" "}
                     </div>
 
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Video
-                      </h2>
-                      <input
-                        type="file"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        onChange={handleFileChange}
-                      />{" "}
-                    </div>
+                 
                   </div>
                 </div>
               </div>
@@ -308,13 +214,13 @@ const Page = () => {
 
             <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
-                href={"/panel/containers"}
+                href={"/panel/blogs"}
                 className="btn btn-outline w-full sm:btn-wide "
               >
                 Cancels
               </Link>
               <button
-                onClick={() => saveContainer()}
+                onClick={() => savehandler()}
                 className="btn btn-primary w-full sm:btn-wide"
               >
                 Save
