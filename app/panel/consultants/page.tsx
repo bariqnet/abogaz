@@ -1,7 +1,34 @@
+'use client'
+import { gql, useQuery } from '@apollo/client';
+import Link from 'next/link';
 import React from 'react'
-import { FaEllipsisV, FaSearch } from 'react-icons/fa'
+import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
 
+
+const GET_User = gql`
+
+  query GetUsers {
+    getUsers {
+      _id
+    fullName
+    email
+    isActive
+    role
+    imgUrl
+    videoUrl
+    desc
+    title
+
+  }
+  
+}
+
+
+`;
 const Page = () => {
+	const usersList = useQuery(GET_User);
+
+	
   return (
 <>
 
@@ -11,16 +38,25 @@ const Page = () => {
 		<div className='flex flex-row w-full   justify-between  my-10 ' >
 			<div>
 			<h2 className="card-title">
-							<a className="link-hover link text-4xl">Danışanlarım</a>
+							<a className="link-hover link text-4xl">Danışmanlar</a>
 						</h2>
 			</div>
 
 
-						<div className="flex-none ">
+						<div className="flex space-x-5 ">
 						<label className="input  shadow-sm flex items-center gap-2">
 							<div className='text-primary'><FaSearch ></FaSearch> </div>
   <input type="text" className="grow" placeholder="Arama" />
-</label>							</div>
+</label>				<div className="flex space-x-5 ">
+      
+      <Link
+        href="/panel/consultants/new-consultant"
+        className="btn btn-primary"
+      >
+     <FaPlus />
+      </Link>
+    </div>			</div>
+
 		</div>
 		
 				<section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
@@ -29,15 +65,34 @@ const Page = () => {
 						<table className="table ">
 							<thead>
 								<tr>
-									<th> Ad</th>
-									<th>Soyadı</th>
-									<th>E-Posta</th>
-									<th>Değerlendirme Notları</th>
+									<th> Ad - Soyad</th>
+									<th>Unvan</th>
+									<th>E-posta</th>
+									<th>Durum</th>
 									<th></th>
 
 								</tr>
 								</thead>
 							<tbody>
+							{usersList.data?.getUsers.map((item: any) => (
+
+<tr>
+<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
+<div className="bg-secondary text-primary rounded-md w-8">
+<span className='uppercase'>   {item.fullName[0]}</span>
+</div>
+</div>{item.fullName}</div></td>
+<td>{item.title}</td>
+<td>
+{item.email}
+</td>
+<td> {item.isActive ? 'Aktif' : 'Pasif'}</td>
+<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
+
+</tr> 
+
+            
+                   ))}
 							{/* <tr>
 									<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
   <div className="bg-secondary text-primary rounded-md w-8">

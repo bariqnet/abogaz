@@ -10,8 +10,12 @@
   },
   "dependencies": {
     "@apollo/client": "^3.9.7",
+    "@aws-amplify/adapter-nextjs": "^1.0.21",
+    "@aws-amplify/storage": "^6.0.21",
     "@tailwindcss/typography": "^0.5.10",
-    "aws-amplify": "^6.0.10",
+    "@tinymce/tinymce-react": "^4.3.2",
+    "aws-amplify": "^6.0.21",
+    "axios": "^1.6.8",
     "graphql": "^16.8.1",
     "next": "13.5.6",
     "react": "^18",

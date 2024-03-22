@@ -3,6 +3,9 @@ import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import Sidebar from './components/Navbar/SideBar/Sidebar'
 import GraphQLProvider from './lib/provider';
+import { Amplify } from 'aws-amplify';
+import config from './aws-exports';
+Amplify.configure(config,{ ssr: true });
 
 const inter = Plus_Jakarta_Sans({ subsets: ['latin'] })
 
