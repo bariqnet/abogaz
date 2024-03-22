@@ -70,9 +70,9 @@ const Page = () => {
 								</tr>
 								</thead>
 							<tbody>
-							{blogsList.data?.getBlogs.map((item: any) => (
+							{blogsList.data?.getBlogs.map((item: any,index:any) => (
 
-<tr>
+<tr key={index}>
 <td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
 <div className="bg-secondary text-primary rounded-md w-8">
 <span className='uppercase'>   {item.title}</span>
