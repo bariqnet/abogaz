@@ -11,7 +11,8 @@ import Swal from "sweetalert2";
 var CdnPath = "https://d21qfi4r7vk66.cloudfront.net/public/";
 
 import { Amplify } from "aws-amplify";
-
+import config from '../aws-exports';
+Amplify.configure(config,{ ssr: true });
 
 // Amplify.configure(config,{ ssr: true });
 
