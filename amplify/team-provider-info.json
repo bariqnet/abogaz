@@ -1,0 +1,20 @@
+{
+  "staging": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-wellzone-staging-93701-authRole",
+      "UnauthRoleArn": "arn:aws:iam::009546489444:role/amplify-wellzone-staging-93701-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::009546489444:role/amplify-wellzone-staging-93701-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-wellzone-staging-93701-deployment",
+      "UnauthRoleName": "amplify-wellzone-staging-93701-unauthRole",
+      "StackName": "amplify-wellzone-staging-93701",
+      "StackId": "arn:aws:cloudformation:us-east-1:009546489444:stack/amplify-wellzone-staging-93701/6f845cb0-4a3d-11ee-a9f2-12ac83a61c19",
+      "AmplifyAppId": "d3a78uthta1fq6"
+    },
+    "categories": {
+      "auth": {
+        "wellzone": {}
+      }
+    }
+  }
+}

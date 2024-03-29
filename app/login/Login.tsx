@@ -87,6 +87,7 @@ const Login = () => {
                   var password = user.password;
                   try {
                     await signOut();
+                    console.log(username, password);
 
                     // const logout = await Auth.signOut();
                     // console.log("logout", logout);
@@ -96,6 +97,8 @@ const Login = () => {
                       username,
                       password,
                     });
+
+                    console.log(username, password);
 
                     if (true) {
                       switch (nextStep.signInStep) {
@@ -111,7 +114,7 @@ const Login = () => {
                           break;
                         case "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED":
                           const { isSignedIn, nextStep } = await confirmSignIn({
-                            challengeResponse: "Bariq1991??",
+                            challengeResponse: "wellzone19?",
                           });
 
                           break;

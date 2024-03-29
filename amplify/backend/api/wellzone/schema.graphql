@@ -1,0 +1,8 @@
+type UsersObject @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  name: String
+  surname: String
+  role: String
+  email: String
+  isActive: String
+}
