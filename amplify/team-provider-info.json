@@ -12,6 +12,12 @@
       "AmplifyAppId": "d3a78uthta1fq6"
     },
     "categories": {
+      "storage": {
+        "wellzonebdc08664": {
+          "bucketName": "wellzone",
+          "region": "us-east-1"
+        }
+      },
       "auth": {
         "wellzone": {}
       }

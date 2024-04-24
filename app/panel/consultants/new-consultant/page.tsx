@@ -113,7 +113,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://hmms7d5t1b.execute-api.us-east-1.amazonaws.com/dev/containers",
+          "https://hmms7d5t1b.execute-api.us-east-1.amazonaws.com/dev/users",
           user,
           {
             headers: {
@@ -138,7 +138,7 @@ const Page = () => {
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/containers";
+              window.location.href = "/panel/consultants";
             }
           });
         }
