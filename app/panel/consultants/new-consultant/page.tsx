@@ -29,7 +29,9 @@ import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
 const Page = () => {
-  const [user, setUser] = useState<User>();
+  const [user, setUser] = useState<User>({
+    type: "consultant"
+  });
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -155,15 +157,21 @@ const Page = () => {
       });
     }
   };
+ 
+  
 
   return (
     <>
+
+{loading && (<div className="absolute bg-black z-50 opacity-60 flex w-full h-screen justify-center items-center  "><span className="loading loading-ring loading-lg text-primary "></span></div>
+)}
       <main className="drawer-content">
         <div className="flex flex-col  w-screen sm:w-full p-10">
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">Create Container</a>
+                <a className="link-hover link text-4xl">Create Consultant {loading? "Loading" : "xx"}
+</a>
               </h2>
             </div>
           </div>

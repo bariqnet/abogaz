@@ -11,6 +11,7 @@
     desc?:string;
     title?:string;
     password?: string;
+    type?:string
   }
   
   export default User;

@@ -122,8 +122,17 @@ const Page = () => {
     }
   };
 
+  if (loading) {
+    <div className="flex w-full h-screen justify-center items-center  "><span className="loading loading-ring loading-lg text-primary "></span></div>
+  
+  }
+  
+
   return (
     <>
+
+                  
+
       <main className="drawer-content">
         <div className="flex flex-col  w-screen sm:w-full p-10">
           <div className="flex flex-row w-full   justify-between  my-10 ">

@@ -2,7 +2,7 @@
 import { gql, useQuery } from '@apollo/client';
 import Link from 'next/link';
 import React from 'react'
-import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { FaEllipsisV, FaPlus, FaSearch, FaTrash } from 'react-icons/fa'
 
 
 const GET_User = gql`
@@ -87,7 +87,7 @@ const Page = () => {
 {item.email}
 </td>
 <td> {item.isActive ? 'Aktif' : 'Pasif'}</td>
-<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
+<td><a onClick={()=>{}} className='text-primary'> <FaTrash></FaTrash> </a></td>
 
 </tr> 
 
