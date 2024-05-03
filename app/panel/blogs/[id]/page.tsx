@@ -1,5 +1,9 @@
 import React from "react";
 import { FaArrowAltCircleLeft, FaEllipsisV, FaSearch } from "react-icons/fa";
+import { Amplify } from "aws-amplify";
+import config from '../../../aws-exports';
+Amplify.configure(config,{ ssr: true });
+
 
 const Page = () => {
   return (

@@ -10,7 +10,7 @@ const GET_Blogs = gql`
   query getBlogs {
 	getBlogs {
     title
-    img
+    imgUrl
     category
     isActive
     _id

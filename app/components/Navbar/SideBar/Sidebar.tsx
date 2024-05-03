@@ -1,8 +1,93 @@
+'use client'
+
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
+
+import { Amplify } from "aws-amplify";
+import config from '../../../aws-exports';
+import UseAuthStore from "@/app/store";
+import { fetchAuthSession, fetchUserAttributes, getCurrentUser } from "aws-amplify/auth";
+import axios from "axios";
+Amplify.configure(config,{ ssr: true });
 
 const Sidebar = () => {
   
+  const userStore = UseAuthStore();
+  const [loading, setLoading] = useState(true);
+
+
+  useEffect(() => {
+
+    fetchAuthSession().then(async (session) => {
+      console.log("user..start2");
+      console.log(session);
+    }).catch((error) => {
+
+
+      console.log("user..start3");
+      console.log(error);
+      window.location.href = "/login";
+    });
+
+
+    
+    console.log("user..start");
+
+
+    getCurrentUser().then(async (user) => {
+
+      const userAttributes = await fetchUserAttributes();
+
+      console.log(userAttributes.email);
+      
+      setLoading(true);
+      console.log("user..0", user);
+      console.log("user..2", user.signInDetails?.loginId);
+      try {
+        console.log("user..1", user.signInDetails?.loginId);
+
+        const headers = {
+          "Content-Type": "application/json",
+        };
+
+        axios
+          .post(
+            "https://cdyl1r6dqf.execute-api.eu-north-1.amazonaws.com/dev/users/getuserbyemail",
+            {
+              email: userAttributes.email,
+            },
+            {
+              headers: headers,
+            }
+          )
+          .then((response) => {
+            // console.log("post-function");
+            // console.log(response.data[0]);
+            console.log("user ....");
+            console.log(JSON.parse(response.data.body)[0]);
+            userStore.setUser(JSON.parse(response.data.body)[0]);
+            setLoading(false);
+          })
+          .catch((error) => {
+            console.log("post-function");
+            setLoading(false);
+
+            console.log(error);
+          });
+      } catch (error) {
+        console.log("user..2..", error);
+        setLoading(false);
+
+        window.location.href = "/login";
+        return error;
+      }
+    });
+  }, []);
+  if (loading) {
+    return <div className="absolute flex h-full w-full  top-0 justify-center  bg-white z-50"><span className="loading loading-ring loading-lg text-primary "></span></div>;
+  }
+
+
   return (
     <div className="drawer-side">
       {" "}
