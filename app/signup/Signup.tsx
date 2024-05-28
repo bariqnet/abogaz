@@ -41,7 +41,7 @@ const Signup = () => {
 
                 <label className="form-control w-full max-w-xs">
             <div className="label mb-10">
-            <img src="../logoFooter.png" width={200} ></img>
+            <img src="../logo.png" width={200} ></img>
             </div>{" "}
             <div className="label">
             <span className="label-text font-bold text-3xl">Kaydolun</span>

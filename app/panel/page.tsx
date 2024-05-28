@@ -9,7 +9,7 @@ export default function Home() {
   
   
 	<section className="stats stats-vertical col-span-12 w-full  bg-base-200   justify-center items-center mt-60">
-	<img  src="../../logoFooter.png"   ></img>
+	<img  src="../../logo.png"   ></img>
   
   
 	</section>

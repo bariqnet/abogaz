@@ -138,7 +138,7 @@ const Page = () => {
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">Yeni Makale </a>
+                <a className="link-hover link text-4xl">New Blog </a>
               </h2>
             </div>
           </div>
@@ -150,7 +150,7 @@ const Page = () => {
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      Unvan
+                      Title
                       </h2>
                       <input
                         type="text"
@@ -165,7 +165,7 @@ const Page = () => {
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      kategori
+                      Category
                       </h2>
                       <input
                         type="text"
@@ -183,7 +183,7 @@ const Page = () => {
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
                       <FaRegUser />
-                      Detaylar
+                      Details
                     </h2>
                
                     <Editor
@@ -204,7 +204,7 @@ const Page = () => {
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                        Fotoğraf
+                        Images
                       </h2>
                       <input
                         type="file"

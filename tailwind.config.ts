@@ -20,8 +20,8 @@ const config: Config = {
 		themes: [
 			{
 				light: {
-					"primary": "#8D65DC",
-					"secondary": "#EEE1FD",
+					"primary": "#2b404d",
+					"secondary": "#bbf5ba",
 					"accent": "#ff301c",
 					"neutral": "#0f1023",
 					"base-100": "#fff",

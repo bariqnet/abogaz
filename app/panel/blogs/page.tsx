@@ -34,7 +34,7 @@ const Page = () => {
 		<div className='flex flex-row w-full   justify-between  my-10 ' >
 			<div>
 			<h2 className="card-title">
-							<a className="link-hover link text-4xl">Makaleler</a>
+							<a className="link-hover link text-4xl">Blogs</a>
 						</h2>
 			</div>
 
@@ -42,7 +42,7 @@ const Page = () => {
 						<div className="flex space-x-5 ">
 						<label className="input  shadow-sm flex items-center gap-2">
 							<div className='text-primary'><FaSearch ></FaSearch> </div>
-  <input type="text" className="grow" placeholder="Arama" />
+  <input type="text" className="grow" placeholder="Search" />
 </label>				<div className="flex space-x-5 ">
       
       <Link
@@ -61,10 +61,10 @@ const Page = () => {
 						<table className="table ">
 							<thead>
 								<tr>
-									<th> Unvan</th>
-									<th>Kategori</th>
-									<th>Tarih</th>
-									<th>Durum</th>
+									<th> Title</th>
+									<th>Category</th>
+									<th>Created Date</th>
+									<th>Status</th>
 									<th></th>
 
 								</tr>

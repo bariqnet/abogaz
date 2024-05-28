@@ -30,19 +30,17 @@ const Login = () => {
           <div className="flex flex-col justify-center h-screen w-full items-center text-black  space-y-5">
 
             <label className="form-control w-full max-w-xs">
-              <div className="label mb-16">
-              <img src="../logoFooter.png" width={200} ></img>
+              <div className="label mb-10">
+              <img src="../../logo.png" width={250} ></img>
               </div>{" "}
               <div className="label">
-                <span className="label-text font-bold text-4xl">Giriş yap</span>
+                <span className="label-text font-bold text-xl">If you are a member of the dream team , please Login </span>
               </div>{" "}
-              <div className="label">
-                <span className="label-text"> Tekrar hoş geldiniz! Lütfen bilgilerinizi giriniz.</span>
-              </div>
+          
             </label>
             <label className="form-control w-full max-w-xs">
               <div className="label">
-                <span className="label-text">E-posta</span>
+                <span className="label-text">Email</span>
               </div>
               <input
                 value={user.username}
@@ -58,7 +56,7 @@ const Login = () => {
             </label>
             <label className="form-control w-full max-w-xs">
               <div className="label">
-                <span className="label-text">Şifre </span>
+                <span className="label-text">Password </span>
               </div>
               <input
                 value={user.password}
@@ -73,14 +71,14 @@ const Login = () => {
               />
               <div className="label">
                 <span className="label-text-alt"> </span>
-                <a href="/eawe" className="label-text-alt text-purple-600">
-                Şifremi unuttum
+                <a href="/eawe" className="label-text-alt text-primary">
+            Forget your password ?
                 </a>
               </div>
             </label>
             <label className="form-control w-full max-w-xs">
               <button
-                className="  btn btn-ghost text-white w-full max-w-xs bg-purple-600 hover:bg-purple-700    "
+                className="  btn btn-ghost text-white w-full max-w-xs bg-primary hover:bg-blue-950    "
                 onClick={async (e) => {
                   e.preventDefault();
                   var username = user.username;
@@ -149,15 +147,14 @@ const Login = () => {
                   }
                 }}
               >
-         Oturum aç
-              </button>
+Login              </button>
             </label>
             <label className="form-control w-full max-w-xs">
               <div className="label">
                 <span className="label-text-alt"> </span>
-                <a href="/signup" className="label-text-alt text-purple-600">
+                {/* <a href="/signup" className="label-text-alt text-primary">
                 Hesabınız yok mu? Kaydolun
-                </a>
+                </a> */}
               </div>
             </label>{" "}
             {/* <label className="form-control w-full max-w-xs">
@@ -260,7 +257,7 @@ const Login = () => {
       <div
         className=" hidden  w-1/2  sm:flex justify-end p-5 "
         style={{
-          backgroundImage: "url('admin/login-back.png')",
+          backgroundImage: "url('loginback.jpeg')",
           backgroundRepeat: "no-repeat",
           backgroundSize: "cover",
         }}
