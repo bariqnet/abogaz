@@ -10,9 +10,9 @@ const Footer = () => {
     <p className='py-2'>Online terapi, aile danışmanlığı ve aktivite <br /> önerileri</p>
   </aside> 
   <nav>
-  <header className="footer-title capitalize text-xl" style={{color:"#241369"}}>WellZone</header> 
+  <header className="footer-title capitalize text-xl" style={{color:"#241369"}}>NoorAliraq</header> 
     <a className="link link-hover">Uzmanlarımız</a> 
-    <a className="link link-hover">WellZone Öneri Kiti</a> 
+    <a className="link link-hover">NoorAliraq Öneri Kiti</a> 
     <a className="link link-hover">S.S.S.</a> 
     <a className="link link-hover">İletişim</a>
     <a className="link link-hover">Terapist Başvurus</a>
@@ -36,7 +36,7 @@ const Footer = () => {
 <div className='py-5'   style={{backgroundColor:'#6C49BD'}} >
 <div className='container mx-auto flex justify-between  '  >
 
-<p style={{color:'#D6BBFB'}}>© 2023 WellZone. All rights reserved.</p>
+<p style={{color:'#D6BBFB'}}>© 2023 NoorAliraq. All rights reserved.</p>
 <div className='flex space-x-5'>
 
 <img    src='s2.svg' />

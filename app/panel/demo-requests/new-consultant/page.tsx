@@ -115,7 +115,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://hmms7d5t1b.execute-api.us-east-1.amazonaws.com/dev/users",
+          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/users",
           user,
           {
             headers: {

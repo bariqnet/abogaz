@@ -1,30 +1,22 @@
 'use client'
-import { gql, useQuery } from '@apollo/client';
-import Link from 'next/link';
-import React from 'react'
+import axios from 'axios';
+ import Link from 'next/link';
+import React, { useEffect, useState } from 'react'
 import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
 
-
-const GET_Blogs = gql`
-
-  query getBlogs {
-	getBlogs {
-    title
-    imgUrl
-    category
-    isActive
-    _id
-	createdAt
-  }
-  
-}
-
-
-`;
+ 
 const Page = () => {
-	const blogsList = useQuery(GET_Blogs);
+	const [blogsList, setBlogsList] = useState<any>([]);
 
-	
+	useEffect(() => {
+	 axios.get('https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blogs').then((response) => {
+		console.log(response.data)
+		setBlogsList(response.data);
+	}
+	);
+	}
+	, []);
+ 
   return (
 <>
 

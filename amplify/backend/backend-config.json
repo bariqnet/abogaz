@@ -1,29 +1,6 @@
 {
-  "api": {
-    "wellzone": {
-      "dependsOn": [],
-      "output": {
-        "authConfig": {
-          "additionalAuthenticationProviders": [
-            {
-              "authenticationType": "AWS_IAM"
-            }
-          ],
-          "defaultAuthentication": {
-            "apiKeyConfig": {
-              "apiKeyExpirationDays": 30,
-              "description": "api key description"
-            },
-            "authenticationType": "API_KEY"
-          }
-        }
-      },
-      "providerPlugin": "awscloudformation",
-      "service": "AppSync"
-    }
-  },
   "auth": {
-    "wellzone": {
+    "noorAliraqadmin": {
       "customAuth": false,
       "dependsOn": [],
       "frontendAuthConfig": {
@@ -52,30 +29,11 @@
       "service": "Cognito"
     }
   },
-  "parameters": {
-    "AMPLIFY_storage_wellzonebdc08664_bucketName": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "wellzonebdc08664"
-        }
-      ]
-    },
-    "AMPLIFY_storage_wellzonebdc08664_region": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "wellzonebdc08664"
-        }
-      ]
-    }
-  },
   "storage": {
-    "wellzonebdc08664": {
+    "s3nooraliraqadminstorage84a17bf2": {
       "dependsOn": [],
       "providerPlugin": "awscloudformation",
-      "service": "S3",
-      "serviceType": "imported"
+      "service": "S3"
     }
   }
 }

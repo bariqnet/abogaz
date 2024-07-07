@@ -1,0 +1,14 @@
+{
+  "resourceName": "s3nooraliraqadminstorage84a17bf2",
+  "bucketName": "nooraliraqadmin-storage-84a17bf2",
+  "policyUUID": "44f05877",
+  "storageAccess": "authAndGuest",
+  "guestAccess": [
+    "READ",
+    "CREATE_AND_UPDATE"
+  ],
+  "authAccess": [
+    "CREATE_AND_UPDATE",
+    "READ"
+  ]
+}

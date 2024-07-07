@@ -95,59 +95,64 @@ const Sidebar = () => {
       {/* <!-- sidebar menu --> */}
       <nav className="flex min-h-screen w-72 flex-col gap-2 overflow-y-auto bg-base-100 px-6 py-10">
         <div className="mx-4 flex items-center gap-2 font-black">
-        <img src="../../logo.png" width={150} ></img>
+        <img src="../../nooraliraq_logo.svg" width={150} ></img>
         </div>
 
 
        <ul className="menu">
         {/* <li className="mx-5 text-gray-400 mt-5">Dashboard</li> */}
-          <li>
-            <Link   className="my-1"href="/panel/" >
-        
-              Dashboard
-            </Link>
-          </li>
-       
-          <li>
+        <li>
             <Link  className="my-1"href="/panel/blogs">
 
 
 Blogs
             </Link>
           </li>{" "}
+       
           <li>
-            <Link  className="my-1"href="/panel/demo-requests">
+            <Link  className="my-1"href="/panel/gallery">
 
-Demo requests
+
+Gallery
+            </Link>
+          </li>{" "}
+          <li>
+            <Link  className="my-1"href="/panel/sliders">
+
+
+Sliders
+            </Link>
+          </li>{" "}
+          <li>
+            <Link  className="my-1"href="/panel/jobs">
+
+
+Jobs
+            </Link>
+          </li>{" "}
+          <li>
+            <Link  className="my-1"href="/panel/contact-request">
+
+
+Contact Requests
+            </Link>
+          </li>{" "}
+
+          <li>
+            <Link  className="my-1"href="/panel/email-subscriptions">
+
+Emails Subscriptions 
             </Link>     
           </li>
           <li>
-            <Link  className="my-1"href="/panel/customers">
+            <Link  className="my-1"href="/panel/settings">
 
-customers            </Link>     
+Settings            </Link>     
           </li>
           
           {" "}
        
-          {/* <li>
-                    <details>
-                        <summary>
-                            <svg
-                                data-src="https://unpkg.com/heroicons/20/solid/squares-2x2.svg"
-                                className="h-5 w-5"></svg>
-                            Products
-                        </summary>
-                        <ul>
-                            <li><a>All Products</a></li>
-                            <li><a>Add New</a></li>
-                            <li><a>Categories</a></li>
-                            <li><a>Tags</a></li>
-                            <li><a>Reports</a></li>
-                            <li><a>Archive</a></li>
-                        </ul>
-                    </details>
-                </li>
-                */}
+        
         </ul>
       </nav>
       {/* <!-- /sidebar menu --> */}

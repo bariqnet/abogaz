@@ -31,7 +31,7 @@ const Login = () => {
 
             <label className="form-control w-full max-w-xs">
               <div className="label mb-10">
-              <img src="../../logo.png" width={250} ></img>
+              <img src="../../nooraliraq_logo.svg" width={250} ></img>
               </div>{" "}
               <div className="label">
                 <span className="label-text font-bold text-xl">If you are a member of the dream team , please Login </span>
@@ -112,7 +112,7 @@ const Login = () => {
                           break;
                         case "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED":
                           const { isSignedIn, nextStep } = await confirmSignIn({
-                            challengeResponse: "wellzone19?",
+                            challengeResponse: "NoorAliraq19?",
                           });
 
                           break;
@@ -257,7 +257,7 @@ Login              </button>
       <div
         className=" hidden  w-1/2  sm:flex justify-end p-5 "
         style={{
-          backgroundImage: "url('loginback.jpeg')",
+          backgroundImage: "url('login1.jpg')",
           backgroundRepeat: "no-repeat",
           backgroundSize: "cover",
         }}

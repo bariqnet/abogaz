@@ -1,25 +1,22 @@
 {
   "staging": {
     "awscloudformation": {
-      "AuthRoleName": "amplify-wellzone-staging-93701-authRole",
-      "UnauthRoleArn": "arn:aws:iam::009546489444:role/amplify-wellzone-staging-93701-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::009546489444:role/amplify-wellzone-staging-93701-authRole",
+      "AuthRoleName": "amplify-nooraliraqadmin-staging-4de27-authRole",
+      "UnauthRoleArn": "arn:aws:iam::565040902642:role/amplify-nooraliraqadmin-staging-4de27-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::565040902642:role/amplify-nooraliraqadmin-staging-4de27-authRole",
       "Region": "us-east-1",
-      "DeploymentBucketName": "amplify-wellzone-staging-93701-deployment",
-      "UnauthRoleName": "amplify-wellzone-staging-93701-unauthRole",
-      "StackName": "amplify-wellzone-staging-93701",
-      "StackId": "arn:aws:cloudformation:us-east-1:009546489444:stack/amplify-wellzone-staging-93701/6f845cb0-4a3d-11ee-a9f2-12ac83a61c19",
-      "AmplifyAppId": "d3a78uthta1fq6"
+      "DeploymentBucketName": "amplify-nooraliraqadmin-staging-4de27-deployment",
+      "UnauthRoleName": "amplify-nooraliraqadmin-staging-4de27-unauthRole",
+      "StackName": "amplify-nooraliraqadmin-staging-4de27",
+      "StackId": "arn:aws:cloudformation:us-east-1:565040902642:stack/amplify-nooraliraqadmin-staging-4de27/8d52c6f0-3c4f-11ef-a99e-127ce02d7b79",
+      "AmplifyAppId": "d2anakijhuab1v"
     },
     "categories": {
-      "storage": {
-        "wellzonebdc08664": {
-          "bucketName": "wellzone",
-          "region": "us-east-1"
-        }
-      },
       "auth": {
-        "wellzone": {}
+        "noorAliraqadmin": {}
+      },
+      "storage": {
+        "s3nooraliraqadminstorage84a17bf2": {}
       }
     }
   }
