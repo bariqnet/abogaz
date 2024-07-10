@@ -91,7 +91,7 @@ const Page = () => {
 <td>
 {item.email}
 </td>
-<td> {item.isActive ? 'Aktif' : 'Pasif'}</td>
+<td> {item.isActive ? 'Active' : 'Pasif'}</td>
 <td><a onClick={()=>{}} className='text-primary'> <FaTrash></FaTrash> </a></td>
 
 </tr> 

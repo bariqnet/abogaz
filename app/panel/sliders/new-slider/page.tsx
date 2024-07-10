@@ -30,7 +30,7 @@ import axios from "axios";
 import User from "@/models/User";
 import Blog from "@/models/blog";
 const Page = () => {
-  const [blog, setBlog] = useState<Blog>();
+  const [blog, setBlog] = useState<any>();
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -79,7 +79,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blog",
+          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/sliders",
           blog,
           {
             headers: {
@@ -99,12 +99,12 @@ const Page = () => {
         } else {
           Swal.fire({
             title: "Success",
-            text: "Blog created",
+            text: "Item created successfully",
             icon: "success",
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/blogs";
+              window.location.href = "/panel/sliders";
             }
           });
         }
@@ -138,7 +138,7 @@ const Page = () => {
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">New Blog </a>
+                <a className="link-hover link text-4xl">New Slider </a>
               </h2>
             </div>
           </div>
@@ -146,7 +146,7 @@ const Page = () => {
             <div className=" ">
               <div className="sm:card-body flex-col  ">
                 <div className="flex  space-y-10 flex-col w-full">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
@@ -162,44 +162,46 @@ const Page = () => {
                         }
                       />{" "}
                     </div>
+               
+
+             
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      Category
+                      Type
+                      </h2>
+                    <select                         className="input input-bordered w-full max-w-lg"
+ onChange={(e)=>{
+                      setBlog({ ...blog, type: e.target.value })
+                    }} >
+                      <option value="desktop">Desktop</option>
+                      <option value="mobile">Mobile</option>
+                    </select>
+                    </div>
+               
+
+             
+                  </div>
+
+                  <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                  Link
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={blog?.category}
+                        value={blog?.href}
                         onChange={(e) =>
-                          setBlog({ ...blog, category: e.target.value })
+                          setBlog({ ...blog, href: e.target.value })
                         }
                       />{" "}
                     </div>
-
-             
-                  </div>
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Details
-                    </h2>
                
-                    <Editor
-                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                    init={{
-                      plugins:
-                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                      toolbar:
-                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                    }}
-                    initialValue=""
-                    onChange={(e) => {
-                      setBlog({ ...blog, text: e.target.getContent() });
-                    }}
-                  />
-                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
@@ -208,6 +210,7 @@ const Page = () => {
                       </h2>
                       <input
                         type="file"
+                        disabled={loading}
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
                         onChange={handleImageChange}
@@ -222,14 +225,14 @@ const Page = () => {
 
             <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
-                href={"/panel/blogs"}
+                href={"/panel/sliders"}
                 className="btn btn-outline w-full sm:btn-wide "
               >
                 Cancels
               </Link>
               <button
                 onClick={() => savehandler()}
-                className="btn btn-primary w-full sm:btn-wide"
+                className="btn btn-primary w-full sm:btn-wide" disabled={loading}
               >
                 Save
               </button>

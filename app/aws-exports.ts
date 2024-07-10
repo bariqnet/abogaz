@@ -3,14 +3,10 @@
 
 const awsmobile = {
     "aws_project_region": "us-east-1",
-    "aws_appsync_graphqlEndpoint": "https://pu77b667ofhkvehcav32yv3a6i.appsync-api.us-east-1.amazonaws.com/graphql",
-    "aws_appsync_region": "us-east-1",
-    "aws_appsync_authenticationType": "API_KEY",
-    "aws_appsync_apiKey": "da2-mwcdc4sh6ja2naqoveddq3oshq",
-    "aws_cognito_identity_pool_id": "us-east-1:07d241e9-c9d3-4a30-a29c-1282e4ff00f5",
+    "aws_cognito_identity_pool_id": "us-east-1:132819f2-4751-42fa-a2cb-fc1960bbe34b",
     "aws_cognito_region": "us-east-1",
-    "aws_user_pools_id": "us-east-1_2H8i8FE71",
-    "aws_user_pools_web_client_id": "70n72h1v3d38lp2r34nvk2pg3u",
+    "aws_user_pools_id": "us-east-1_DRhBSUV1t",
+    "aws_user_pools_web_client_id": "74bduk7cl9k9qhrhlpfvgpba42",
     "oauth": {},
     "aws_cognito_username_attributes": [
         "EMAIL"
@@ -32,7 +28,7 @@ const awsmobile = {
     "aws_cognito_verification_mechanisms": [
         "EMAIL"
     ],
-    "aws_user_files_s3_bucket": "NoorAliraq",
+    "aws_user_files_s3_bucket": "nooraliraqadmin-storage-84a17bf24de27-staging",
     "aws_user_files_s3_bucket_region": "us-east-1"
 };
 

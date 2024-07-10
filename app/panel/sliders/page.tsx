@@ -1,30 +1,22 @@
 'use client'
-import { gql, useQuery } from '@apollo/client';
-import Link from 'next/link';
-import React from 'react'
+import axios from 'axios';
+ import Link from 'next/link';
+import React, { useEffect, useState } from 'react'
 import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
 
-
-const GET_Blogs = gql`
-
-  query getBlogs {
-	getBlogs {
-    title
-    imgUrl
-    category
-    isActive
-    _id
-	createdAt
-  }
-  
-}
-
-
-`;
+ 
 const Page = () => {
-	const blogsList = useQuery(GET_Blogs);
+	const [blogsList, setBlogsList] = useState<any>([]);
 
-	
+	useEffect(() => {
+	 axios.get('https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/sliders').then((response) => {
+		console.log(JSON.parse(response.data.body))
+		setBlogsList(JSON.parse(response.data.body));
+	}
+	);
+	}
+	, []);
+ 
   return (
 <>
 
@@ -34,7 +26,7 @@ const Page = () => {
 		<div className='flex flex-row w-full   justify-between  my-10 ' >
 			<div>
 			<h2 className="card-title">
-							<a className="link-hover link text-4xl">Blogs</a>
+							<a className="link-hover link text-4xl">Sliders</a>
 						</h2>
 			</div>
 
@@ -46,7 +38,7 @@ const Page = () => {
 </label>				<div className="flex space-x-5 ">
       
       <Link
-        href="/panel/blogs/new-blog"
+        href="/panel/sliders/new-slider"
         className="btn btn-primary"
       >
      <FaPlus />
@@ -70,7 +62,7 @@ const Page = () => {
 								</tr>
 								</thead>
 							<tbody>
-							{blogsList.data?.getBlogs.map((item: any,index:any) => (
+							{blogsList .map((item: any,index:any) => (
 
 <tr key={index}>
 	
@@ -84,7 +76,7 @@ const Page = () => {
 <td>
 {item.createdAt}
 </td>
-<td> {item.isActive ? 'Aktif' : 'Pasif'}</td>
+<td> {item.isActive ? 'Active' : 'Pasif'}</td>
 <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
 
 </tr> 

@@ -66,7 +66,8 @@ export default function Home() {
 
 
   <section className="stats stats-vertical col-span-12 w-full  bg-base-200   justify-center items-center mt-60">
-  <img  src="../../logo.png"   ></img>
+  <img src="../../nooraliraq_logo.svg" width={250} ></img>
+
 
 
   </section>

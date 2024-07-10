@@ -79,7 +79,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blog",
+          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/gallery",
           blog,
           {
             headers: {
@@ -99,12 +99,12 @@ const Page = () => {
         } else {
           Swal.fire({
             title: "Success",
-            text: "Blog created",
+            text: "Item created",
             icon: "success",
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/blogs";
+              window.location.href = "/panel/gallery";
             }
           });
         }
@@ -138,7 +138,7 @@ const Page = () => {
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">New Blog </a>
+                <a className="link-hover link text-4xl">New Photo </a>
               </h2>
             </div>
           </div>
@@ -162,10 +162,15 @@ const Page = () => {
                         }
                       />{" "}
                     </div>
-                    <div className="flex-col w-full space-y-2 ">
+               
+
+             
+                  </div>
+
+                  <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      Category
+                     Sub-title
                       </h2>
                       <input
                         type="text"
@@ -178,28 +183,8 @@ const Page = () => {
                       />{" "}
                     </div>
 
+                    
              
-                  </div>
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Details
-                    </h2>
-               
-                    <Editor
-                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                    init={{
-                      plugins:
-                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                      toolbar:
-                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                    }}
-                    initialValue=""
-                    onChange={(e) => {
-                      setBlog({ ...blog, text: e.target.getContent() });
-                    }}
-                  />
-                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
@@ -222,7 +207,7 @@ const Page = () => {
 
             <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
-                href={"/panel/blogs"}
+                href={"/panel/gallery"}
                 className="btn btn-outline w-full sm:btn-wide "
               >
                 Cancels

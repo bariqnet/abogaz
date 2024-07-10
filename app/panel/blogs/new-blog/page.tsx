@@ -79,7 +79,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blog",
+          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blogs",
           blog,
           {
             headers: {
@@ -134,6 +134,8 @@ const Page = () => {
                   
 
       <main className="drawer-content">
+
+        
         <div className="flex flex-col  w-screen sm:w-full p-10">
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
@@ -207,11 +209,14 @@ const Page = () => {
                         Images
                       </h2>
                       <input
+                      disabled={loading}
                         type="file"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
                         onChange={handleImageChange}
                       />{" "}
+
+                      
                     </div>
 
                  
@@ -230,6 +235,7 @@ const Page = () => {
               <button
                 onClick={() => savehandler()}
                 className="btn btn-primary w-full sm:btn-wide"
+                disabled={loading}
               >
                 Save
               </button>

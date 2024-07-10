@@ -52,7 +52,7 @@ const Sidebar = () => {
 
         axios
           .post(
-            "https://cdyl1r6dqf.execute-api.eu-north-1.amazonaws.com/dev/users/getuserbyemail",
+            "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/users/getusersbyid",
             {
               email: userAttributes.email,
             },

@@ -30,48 +30,19 @@ import axios from "axios";
 import User from "@/models/User";
 import Blog from "@/models/blog";
 const Page = () => {
-  const [blog, setBlog] = useState<Blog>();
+  const [blog, setBlog] = useState<any>({
+    title: "",
+    category: "",
+    location: "",
+    type: "full time",
+    desc: "",
+    text: "",
+  });
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const handleImageChange = async (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setLoading(true);
-    const file = event.target.files && event.target.files[0];
-    setFile(file);
-    console.log("Logo:", file);
-    if (file) {
-      var FileDateString = "images/" + Date.now().toString() + "_" + file.name;
-
-      try {
-        const result = await uploadData({
-          key: FileDateString,
-
-          data: file,
-
-          options: {
-            accessLevel: "guest", // defaults to `guest` but can be 'private' | 'protected' | 'guest'
-
-            //   onProgress // Optional progress callback.
-          },
-        }).result;
-
-        console.log("Succeeded: ", result);
-        setBlog({ ...blog, imgUrl: result.key });
-
-        setLoading(false);
-      } catch (error) {
-        console.log("Error : ", error);
-        setLoading(false);
-      }
-    } else {
-      console.log("Failed uploading");
-      setLoading(false);
-    }
-  };
-
+ 
 
 
   var savehandler = async () => {
@@ -79,7 +50,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blog",
+          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/jobs",
           blog,
           {
             headers: {
@@ -99,12 +70,12 @@ const Page = () => {
         } else {
           Swal.fire({
             title: "Success",
-            text: "Blog created",
+            text: "Item created successfully",
             icon: "success",
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/blogs";
+              window.location.href = "/panel/jobs";
             }
           });
         }
@@ -138,7 +109,7 @@ const Page = () => {
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">New Blog </a>
+                <a className="link-hover link text-4xl">New Job </a>
               </h2>
             </div>
           </div>
@@ -178,8 +149,56 @@ const Page = () => {
                       />{" "}
                     </div>
 
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                      Type
+                      </h2>
+                      <select onChange={(e)=>{
+                        setBlog({ ...blog, type: e.target.value })
+                      }}
+                                              className="input input-bordered w-full max-w-lg"
+>
+                      <option  value="full time">Full Time</option>
+                      <option value="part time">Part Time</option>
+                      </select>
+                  
+                    </div>
+
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                      Location
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={blog?.location}
+                        onChange={(e) =>
+                          setBlog({ ...blog, location: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+
              
                   </div>
+                  <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                      Description
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full "
+                        value={blog?.desc}
+                        onChange={(e) =>
+                          setBlog({ ...blog, desc: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+                  
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
                       <FaRegUser />
@@ -200,22 +219,8 @@ const Page = () => {
                     }}
                   />
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Images
-                      </h2>
-                      <input
-                        type="file"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        onChange={handleImageChange}
-                      />{" "}
-                    </div>
-
-                 
-                  </div>
+                
+                
                 </div>
               </div>
             </div>

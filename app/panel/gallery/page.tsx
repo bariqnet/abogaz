@@ -10,8 +10,8 @@ const Page = () => {
 
 	useEffect(() => {
 	 axios.get('https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blogs').then((response) => {
-		console.log(response.data)
-		setBlogsList(response.data);
+		console.log(JSON.parse(response.data.body))
+		setBlogsList(JSON.parse(response.data.body));
 	}
 	);
 	}
@@ -38,7 +38,7 @@ const Page = () => {
 </label>				<div className="flex space-x-5 ">
       
       <Link
-        href="/panel/blogs/new-blog"
+        href="/panel/gallery/new-gallery"
         className="btn btn-primary"
       >
      <FaPlus />
@@ -62,7 +62,7 @@ const Page = () => {
 								</tr>
 								</thead>
 							<tbody>
-							{blogsList.data?.getBlogs.map((item: any,index:any) => (
+							{blogsList .map((item: any,index:any) => (
 
 <tr key={index}>
 	
@@ -76,7 +76,7 @@ const Page = () => {
 <td>
 {item.createdAt}
 </td>
-<td> {item.isActive ? 'Aktif' : 'Pasif'}</td>
+<td> {item.isActive ? 'Active' : 'Pasif'}</td>
 <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
 
 </tr> 
