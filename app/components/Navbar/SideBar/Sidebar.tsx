@@ -124,7 +124,7 @@ Sliders
             </Link>
           </li>{" "}
           <li>
-            <Link  className="my-1"href="/panel/jobs">
+            <Link  className="my-1"href="/panel/career">
 
 
 Jobs

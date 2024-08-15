@@ -50,7 +50,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/jobs",
+          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/career",
           blog,
           {
             headers: {
@@ -75,7 +75,7 @@ const Page = () => {
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/jobs";
+              window.location.href = "/panel/career";
             }
           });
         }
