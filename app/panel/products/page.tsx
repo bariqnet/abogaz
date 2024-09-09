@@ -38,7 +38,7 @@ const Page = () => {
 </label>				<div className="flex space-x-5 ">
       
       <Link
-        href="/panel/blogs/new-blog"
+        href="/panel/products/new-product"
         className="btn btn-primary"
       >
      <FaPlus />

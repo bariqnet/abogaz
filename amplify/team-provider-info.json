@@ -1,15 +1,15 @@
 {
-  "staging": {
+  "master": {
     "awscloudformation": {
-      "AuthRoleName": "amplify-nooraliraqadmin-staging-4de27-authRole",
-      "UnauthRoleArn": "arn:aws:iam::565040902642:role/amplify-nooraliraqadmin-staging-4de27-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::565040902642:role/amplify-nooraliraqadmin-staging-4de27-authRole",
+      "AuthRoleName": "amplify-nooriraqecommerceadm-master-d186d-authRole",
+      "UnauthRoleArn": "arn:aws:iam::025066237724:role/amplify-nooriraqecommerceadm-master-d186d-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::025066237724:role/amplify-nooriraqecommerceadm-master-d186d-authRole",
       "Region": "us-east-1",
-      "DeploymentBucketName": "amplify-nooraliraqadmin-staging-4de27-deployment",
-      "UnauthRoleName": "amplify-nooraliraqadmin-staging-4de27-unauthRole",
-      "StackName": "amplify-nooraliraqadmin-staging-4de27",
-      "StackId": "arn:aws:cloudformation:us-east-1:565040902642:stack/amplify-nooraliraqadmin-staging-4de27/8d52c6f0-3c4f-11ef-a99e-127ce02d7b79",
-      "AmplifyAppId": "d2anakijhuab1v"
+      "DeploymentBucketName": "amplify-nooriraqecommerceadm-master-d186d-deployment",
+      "UnauthRoleName": "amplify-nooriraqecommerceadm-master-d186d-unauthRole",
+      "StackName": "amplify-nooriraqecommerceadm-master-d186d",
+      "StackId": "arn:aws:cloudformation:us-east-1:025066237724:stack/amplify-nooriraqecommerceadm-master-d186d/6165a040-6e94-11ef-aa3b-0ee3aa63ac53",
+      "AmplifyAppId": "d3bw9695zz44do"
     },
     "categories": {
       "auth": {

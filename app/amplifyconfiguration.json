@@ -1,9 +1,9 @@
 {
   "aws_project_region": "us-east-1",
-  "aws_cognito_identity_pool_id": "us-east-1:132819f2-4751-42fa-a2cb-fc1960bbe34b",
+  "aws_cognito_identity_pool_id": "us-east-1:2fa23e84-6bd7-4ab2-89cf-278490535ef6",
   "aws_cognito_region": "us-east-1",
-  "aws_user_pools_id": "us-east-1_DRhBSUV1t",
-  "aws_user_pools_web_client_id": "74bduk7cl9k9qhrhlpfvgpba42",
+  "aws_user_pools_id": "us-east-1_uoFVzTiUA",
+  "aws_user_pools_web_client_id": "gute6eas1puq3iuast8liisgu",
   "oauth": {},
   "aws_cognito_username_attributes": [
     "EMAIL"
@@ -25,6 +25,6 @@
   "aws_cognito_verification_mechanisms": [
     "EMAIL"
   ],
-  "aws_user_files_s3_bucket": "nooraliraqadmin-storage-84a17bf24de27-staging",
+  "aws_user_files_s3_bucket": "nooraliraqadmin-storage-84a17bf2d186d-master",
   "aws_user_files_s3_bucket_region": "us-east-1"
 }
