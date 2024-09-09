@@ -28,9 +28,32 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
-import Blog from "@/models/blog";
-const Page = () => {
-  const [blog, setBlog] = useState<Blog>();
+import Product from "@/models/product";
+ const Page = () => {
+  const [product, setProduct] = useState<Product>(
+    {
+      title: "",
+      subtitle: "",
+      guaranteeCount: 0,
+      depotCount: 0,
+      buyPrice: "",
+      price: "",
+      priceBeforeDiscount: "",
+      proPrice: "",
+      proPlusPrice: "",
+      description: "",
+      instruction: "",
+      activeIngredients: "",
+      catId: "66ddd85b60991c600aafb49a",
+      subCatId: "66ddd85b60991c600aafb49a",
+      brandId: "66ddd85b60991c600aafb49a",
+      supplierId: "66ddd85b60991c600aafb49a",
+      img: [],
+      isActive: false,
+      depoStatus: false,
+      stock: 0,
+    }
+  );
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -43,7 +66,7 @@ const Page = () => {
     setFile(file);
     console.log("Logo:", file);
     if (file) {
-      var FileDateString = "images/" + Date.now().toString() + "_" + file.name;
+      var FileDateString = "images/products/" + Date.now().toString() + "_" + file.name;
 
       try {
         const result = await uploadData({
@@ -59,7 +82,7 @@ const Page = () => {
         }).result;
 
         console.log("Succeeded: ", result);
-        setBlog({ ...blog, imgUrl: result.key });
+        setProduct({ ...product! , img: [result.key!] });
 
         setLoading(false);
       } catch (error) {
@@ -75,12 +98,12 @@ const Page = () => {
 
 
   var savehandler = async () => {
-    console.log("customer", blog);
+    console.log("customer", product);
     try {
       try {
         const response = await axios.post(
-          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blogs",
-          blog,
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/products",
+          product,
           {
             headers: {
               "Content-Type": "application/json",
@@ -99,12 +122,12 @@ const Page = () => {
         } else {
           Swal.fire({
             title: "Success",
-            text: "Blog created",
+            text: "Product created",
             icon: "success",
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/blogs";
+              window.location.href = "/panel/products";
             }
           });
         }
@@ -149,7 +172,7 @@ const Page = () => {
               <div className="sm:card-body flex-col  ">
                 <div className="flex  space-y-10 flex-col w-full">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex-col w-full space-y-2 ">
+                    <div className="flex-col w-full space-y-2  col-span-2">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
                       Title
@@ -157,52 +180,122 @@ const Page = () => {
                       <input
                         type="text"
                         placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={blog?.title}
+                        className="input input-bordered w-full  "
+                        value={product?.title}
                         onChange={(e) =>
-                          setBlog({ ...blog, title: e.target.value })
+                          setProduct({ ...product, title: e.target.value })
                         }
                       />{" "}
                     </div>
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      Category
+                      Buy Price
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={blog?.category}
+                        value={product?.buyPrice}
                         onChange={(e) =>
-                          setBlog({ ...blog, category: e.target.value })
+                          setProduct({ ...product, buyPrice: e.target.value })
                         }
                       />{" "}
                     </div>
 
-             
-                  </div>
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Details
-                    </h2>
-               
-                    <Editor
-                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                    init={{
-                      plugins:
-                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                      toolbar:
-                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                    }}
-                    initialValue=""
-                    onChange={(e) => {
-                      setBlog({ ...blog, text: e.target.getContent() });
-                    }}
-                  />
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                   Price
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.price}
+                        onChange={(e) =>
+                          setProduct({ ...product, price: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                      Pharmacy Price
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.proPrice}
+                        onChange={(e) =>
+                          setProduct({ ...product, proPrice: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                      Stock
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.stock}
+                        onChange={(e) =>
+                          setProduct({ ...product, stock: parseInt(e.target.value) })
+                        }
+                      />{" "}
+                    </div>
+
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+              Brand
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.brandId}
+                        onChange={(e) =>
+                          setProduct({ ...product, brandId: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                 Category
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.catId}
+                        onChange={(e) =>
+                          setProduct({ ...product, catId: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                      Sub-category
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.subCatId}
+                        onChange={(e) =>
+                          setProduct({ ...product, subCatId: e.target.value })
+                        }
+                      />{" "}
+                    </div>
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
@@ -218,8 +311,67 @@ const Page = () => {
 
                       
                     </div>
-
-                 
+                  </div>
+                
+                  <div className="flex-col w-full space-y-2 ">
+                    <h2 className="card-title text-lg">
+                      <FaRegUser />
+                   Description
+                    </h2>
+               
+                    <Editor
+                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
+                    init={{
+                      plugins:
+                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
+                      toolbar:
+                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
+                    }}
+                    initialValue=""
+                    onChange={(e) => {
+                      setProduct({ ...product, description: e.target.getContent() });
+                    }}
+                  />
+                  </div>
+                  <div className="flex-col w-full space-y-2 ">
+                    <h2 className="card-title text-lg">
+                      <FaRegUser />
+                      Active ingredients 
+                    </h2>
+               
+                    <Editor
+                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
+                    init={{
+                      plugins:
+                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
+                      toolbar:
+                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
+                    }}
+                    initialValue=""
+                    onChange={(e) => {
+                      setProduct({ ...product, activeIngredients: e.target.getContent() });
+                    }}
+                  />
+                  </div>
+                  <div className="flex-col w-full space-y-2 ">
+                    <h2 className="card-title text-lg">
+                      <FaRegUser />
+                      Instruction 
+                    </h2>
+               
+                    <Editor
+                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
+                    init={{
+                      plugins:
+                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
+                      toolbar:
+                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
+                    }}
+                    initialValue=""
+                    onChange={(e) => {
+                      setProduct({ ...product, instruction: e.target.getContent() });
+                    }}
+                  />
                   </div>
                 </div>
               </div>
@@ -227,10 +379,10 @@ const Page = () => {
 
             <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
-                href={"/panel/blogs"}
+                href={"/panel/products"}
                 className="btn btn-outline w-full sm:btn-wide "
               >
-                Cancels
+                Cancel
               </Link>
               <button
                 onClick={() => savehandler()}
