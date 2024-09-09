@@ -102,36 +102,59 @@ const Sidebar = () => {
        <ul className="menu">
         {/* <li className="mx-5 text-gray-400 mt-5">Dashboard</li> */}
         <li>
-            <Link  className="my-1"href="/panel/blogs">
+            <Link  className="my-1"href="/panel/products">
 
 
-Blogs
+Products
+            </Link>
+          </li>{" "}
+
+          <li>
+            <Link  className="my-1"href="/panel/orders">
+
+
+Orders
+            </Link>
+          </li>{" "}
+          <li>
+            <Link  className="my-1"href="/panel/pharmacies">
+
+
+Pharmacies 
             </Link>
           </li>{" "}
        
           <li>
-            <Link  className="my-1"href="/panel/gallery">
-
-
-Gallery
-            </Link>
-          </li>{" "}
-          <li>
             <Link  className="my-1"href="/panel/sliders">
 
 
-Sliders
+Categories 
             </Link>
           </li>{" "}
           <li>
-            <Link  className="my-1"href="/panel/career">
+            <Link  className="my-1"href="/panel/categories">
 
 
-Jobs
+Brands 
             </Link>
           </li>{" "}
           <li>
-            <Link  className="my-1"href="/panel/contact-request">
+            <Link  className="my-1"href="/panel/brands">
+
+
+Customers 
+            </Link>
+          </li>{" "}
+       
+          <li>
+            <Link  className="my-1"href="/panel/customers">
+
+
+Users
+            </Link>
+          </li>{" "}
+          <li>
+            <Link  className="my-1"href="/panel/users">
 
 
 Contact Requests
@@ -139,7 +162,7 @@ Contact Requests
           </li>{" "}
 
           <li>
-            <Link  className="my-1"href="/panel/email-subscriptions">
+            <Link  className="my-1"href="/panel/contact-requests">
 
 Emails Subscriptions 
             </Link>     
