@@ -28,9 +28,8 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
-import Blog from "@/models/blog";
-const Page = () => {
-  const [blog, setBlog] = useState<Blog>();
+ const Page = () => {
+  const [category, setCategory] = useState<any>();
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -43,7 +42,7 @@ const Page = () => {
     setFile(file);
     console.log("Logo:", file);
     if (file) {
-      var FileDateString = "images/" + Date.now().toString() + "_" + file.name;
+      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
 
       try {
         const result = await uploadData({
@@ -59,7 +58,7 @@ const Page = () => {
         }).result;
 
         console.log("Succeeded: ", result);
-        setBlog({ ...blog, imgUrl: result.key });
+        setCategory({ ...category, img: result.key });
 
         setLoading(false);
       } catch (error) {
@@ -75,12 +74,12 @@ const Page = () => {
 
 
   var savehandler = async () => {
-    console.log("customer", blog);
+    console.log("customer", category);
     try {
       try {
         const response = await axios.post(
-          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blogs",
-          blog,
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories",
+          category,
           {
             headers: {
               "Content-Type": "application/json",
@@ -99,12 +98,12 @@ const Page = () => {
         } else {
           Swal.fire({
             title: "Success",
-            text: "Blog created",
+            text: "Item created successfully",
             icon: "success",
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/blogs";
+              window.location.href = "/panel/categories";
             }
           });
         }
@@ -134,13 +133,11 @@ const Page = () => {
                   
 
       <main className="drawer-content">
-
-        
         <div className="flex flex-col  w-screen sm:w-full p-10">
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">New Vategory </a>
+                <a className="link-hover link text-4xl">New Category</a>
               </h2>
             </div>
           </div>
@@ -148,60 +145,49 @@ const Page = () => {
             <div className=" ">
               <div className="sm:card-body flex-col  ">
                 <div className="flex  space-y-10 flex-col w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                      Title (Ar)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={category?.title}
+                        onChange={(e) =>
+                          setCategory({ ...category, nameAr: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      Title
+                      Title (En)
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={blog?.title}
+                        value={category?.title}
                         onChange={(e) =>
-                          setBlog({ ...blog, title: e.target.value })
+                          setCategory({ ...category, nameEn: e.target.value })
                         }
                       />{" "}
                     </div>
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                      Category
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={blog?.category}
-                        onChange={(e) =>
-                          setBlog({ ...blog, category: e.target.value })
-                        }
-                      />{" "}
-                    </div>
+               
 
              
                   </div>
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Details
-                    </h2>
-               
-                    <Editor
-                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                    init={{
-                      plugins:
-                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                      toolbar:
-                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                    }}
-                    initialValue=""
-                    onChange={(e) => {
-                      setBlog({ ...blog, text: e.target.getContent() });
-                    }}
-                  />
-                  </div>
+
+
+                  
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
@@ -209,14 +195,12 @@ const Page = () => {
                         Images
                       </h2>
                       <input
-                      disabled={loading}
                         type="file"
+                        disabled={loading}
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
                         onChange={handleImageChange}
                       />{" "}
-
-                      
                     </div>
 
                  
@@ -227,15 +211,14 @@ const Page = () => {
 
             <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
-                href={"/panel/blogs"}
+                href={"/panel/sliders"}
                 className="btn btn-outline w-full sm:btn-wide "
               >
                 Cancels
               </Link>
               <button
                 onClick={() => savehandler()}
-                className="btn btn-primary w-full sm:btn-wide"
-                disabled={loading}
+                className="btn btn-primary w-full sm:btn-wide" disabled={loading}
               >
                 Save
               </button>

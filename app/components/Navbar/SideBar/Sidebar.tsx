@@ -52,7 +52,7 @@ const Sidebar = () => {
 
         axios
           .post(
-            "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/users/getusersbyid",
+            "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/users/getusersbyid",
             {
               email: userAttributes.email,
             },
@@ -125,14 +125,14 @@ Pharmacies
           </li>{" "}
        
           <li>
-            <Link  className="my-1"href="/panel/sliders">
+            <Link  className="my-1"href="/panel/categories">
 
 
 Categories 
             </Link>
           </li>{" "}
           <li>
-            <Link  className="my-1"href="/panel/categories">
+            <Link  className="my-1"href="/panel/brands">
 
 
 Brands 

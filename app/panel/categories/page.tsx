@@ -9,9 +9,9 @@ const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
-	 axios.get('https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blogs').then((response) => {
-		console.log(JSON.parse(response.data.body) )
-		setBlogsList(JSON.parse(response.data.body) );
+	 axios.post('https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories').then((response) => {
+ 
+		setBlogsList( response.data.body) ;
 	}
 	);
 	}
@@ -38,7 +38,7 @@ const Page = () => {
 </label>				<div className="flex space-x-5 ">
       
       <Link
-        href="/panel/blogs/new-blog"
+        href="/panel/categories/new-category"	
         className="btn btn-primary"
       >
      <FaPlus />
@@ -54,9 +54,9 @@ const Page = () => {
 							<thead>
 								<tr>
 									<th> Title</th>
-									<th>Category</th>
-									<th>Created Date</th>
-									<th>Status</th>
+					 
+					 
+							 
 									<th></th>
 
 								</tr>
@@ -68,15 +68,9 @@ const Page = () => {
 	
 	
 <td>
-{item.title}
+{item.nameEn} - {item.nameAr}
 </td>	
-<td>
-{item.category}
-</td>
-<td>
-{item.createdAt}
-</td>
-<td> {item.isActive ? 'Active' : 'Pasif'}</td>
+ 
 {/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
 
 </tr> 

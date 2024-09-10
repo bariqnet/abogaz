@@ -50,7 +50,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/career",
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/career",
           blog,
           {
             headers: {
