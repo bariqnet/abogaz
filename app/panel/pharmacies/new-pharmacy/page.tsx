@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   FaBox,
   FaEllipsisV,
@@ -28,12 +28,14 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
-import Blog from "@/models/blog";
-const Page = () => {
-  const [blog, setBlog] = useState<Blog>();
+ const Page = () => {
+  const [pharmacy, setPharmacy] = useState<any>({
+    city:"66e032697696fab6551805b2"
+  });
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
+  const [areas, setAreas] = useState<any>([]);
 
   const handleImageChange = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -43,7 +45,7 @@ const Page = () => {
     setFile(file);
     console.log("Logo:", file);
     if (file) {
-      var FileDateString = "images/" + Date.now().toString() + "_" + file.name;
+      var FileDateString = "images/pharmacies" + Date.now().toString() + "_" + file.name;
 
       try {
         const result = await uploadData({
@@ -59,7 +61,7 @@ const Page = () => {
         }).result;
 
         console.log("Succeeded: ", result);
-        setBlog({ ...blog, imgUrl: result.key });
+        setPharmacy({ ...pharmacy, img: result.key });
 
         setLoading(false);
       } catch (error) {
@@ -73,14 +75,32 @@ const Page = () => {
   };
 
 
+  useEffect(() => {
+    try{
+
+    
+    setLoading(true);
+    axios
+      .post("https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/brands/areas/getareas")
+      .then((response) => {
+        console.log("response.data.body");
+        console.log(response.data.body);
+        setAreas(response.data.body);
+        setLoading(false);
+      });
+    }catch(error){
+      console.log(error);
+      setLoading(false);
+    }
+  }, []);
 
   var savehandler = async () => {
-    console.log("customer", blog);
+    console.log("customer", pharmacy);
     try {
       try {
         const response = await axios.post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/blogs",
-          blog,
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/pharmacies",
+          pharmacy,
           {
             headers: {
               "Content-Type": "application/json",
@@ -99,12 +119,12 @@ const Page = () => {
         } else {
           Swal.fire({
             title: "Success",
-            text: "Blog created",
+            text: "Item created successfully",
             icon: "success",
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/blogs";
+              window.location.href = "/panel/pharmacies";
             }
           });
         }
@@ -134,13 +154,11 @@ const Page = () => {
                   
 
       <main className="drawer-content">
-
-        
         <div className="flex flex-col  w-screen sm:w-full p-10">
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">New pharmacy </a>
+                <a className="link-hover link text-4xl">New Pharmacy</a>
               </h2>
             </div>
           </div>
@@ -148,94 +166,112 @@ const Page = () => {
             <div className=" ">
               <div className="sm:card-body flex-col  ">
                 <div className="flex  space-y-10 flex-col w-full">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      Title
+                      Title (Ar)
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={blog?.title}
+                        value={pharmacy?.title}
                         onChange={(e) =>
-                          setBlog({ ...blog, title: e.target.value })
+                          setPharmacy({ ...pharmacy, nameAr: e.target.value })
                         }
                       />{" "}
                     </div>
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                      Category
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={blog?.category}
-                        onChange={(e) =>
-                          setBlog({ ...blog, category: e.target.value })
-                        }
-                      />{" "}
-                    </div>
+               
 
              
                   </div>
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Details
-                    </h2>
-               
-                    <Editor
-                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                    init={{
-                      plugins:
-                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                      toolbar:
-                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                    }}
-                    initialValue=""
-                    onChange={(e) => {
-                      setBlog({ ...blog, text: e.target.getContent() });
-                    }}
-                  />
-                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                        Images
+                      Title (En)
                       </h2>
                       <input
-                      disabled={loading}
-                        type="file"
+                        type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        onChange={handleImageChange}
+                        value={pharmacy?.title}
+                        onChange={(e) =>
+                          setPharmacy({ ...pharmacy, nameEn: e.target.value })
+                        }
                       />{" "}
-
-                      
                     </div>
+               
 
-                 
+             
                   </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                 City 
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value='Baghdad'
+          
+                        
+                    
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
+
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+            Area
+                      </h2>
+                      
+                      <select                         className="input input-bordered w-full max-w-lg"
+
+                      onClick={
+                        (e:any)=>{
+                         setPharmacy({ ...pharmacy, area: e.target.value })
+                        }
+                      } >
+                        <option value='' disabled >Select Area</option>
+                        {areas.map((item:any,index:any)=>(
+                          <option key={index} value={item._id} >{item.name_en}</option>
+                        ))}
+                    
+                      </select>
+                    </div>
+               
+
+             
+                  </div>
+
+
+
+               
                 </div>
               </div>
             </div>
 
             <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
-                href={"/panel/blogs"}
+                href={"/panel/sliders"}
                 className="btn btn-outline w-full sm:btn-wide "
               >
                 Cancels
               </Link>
               <button
                 onClick={() => savehandler()}
-                className="btn btn-primary w-full sm:btn-wide"
-                disabled={loading}
+                className="btn btn-primary w-full sm:btn-wide" disabled={loading}
               >
                 Save
               </button>
