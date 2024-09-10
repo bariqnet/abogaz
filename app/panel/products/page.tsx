@@ -9,9 +9,11 @@ const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
-	 axios.get('https://jivydjymm1.execute-api.us-east-1.amazonaws.com/dev/blogs').then((response) => {
-		console.log(JSON.parse(response.data.body) )
-		setBlogsList(JSON.parse(response.data.body) );
+	 axios.post(          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
+	 ).then((response) => {
+		console.log( "response.data.body") 
+		console.log( response.data )
+	  setBlogsList( response.data.body) ;
 	}
 	);
 	}
@@ -58,6 +60,7 @@ const Page = () => {
 									<th>Created Date</th>
 									<th>Status</th>
 									<th></th>
+									<th></th>
 
 								</tr>
 								</thead>
@@ -66,7 +69,7 @@ const Page = () => {
 
 <tr key={index}>
 	
-	
+	<td className='flex justify-center w-full'><img   style={{height:'100px'}} src={'https://de5dsmebjb2nb.cloudfront.net/public/'+item.img}></img></td>
 <td>
 {item.title}
 </td>	
