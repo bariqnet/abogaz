@@ -1,126 +1,490 @@
-import React from "react";
-import { FaArrowAltCircleLeft, FaEllipsisV, FaSearch } from "react-icons/fa";
-import { Amplify } from "aws-amplify";
-import config from '../../../aws-exports';
-Amplify.configure(config,{ ssr: true });
+"use client";
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
+import {
+  FaBox,
+  FaEllipsisV,
+  FaGlobe,
+  FaMapMarked,
+  FaMapPin,
+  FaPhone,
+  FaPhoneAlt,
+  FaPlus,
+  FaRegAddressBook,
+  FaRegAddressCard,
+  FaRegBookmark,
+  FaRegEnvelope,
+  FaRegMap,
+  FaRegUser,
+  FaSearch,
+  FaSuitcase,
+  FaUser,
+  FaUserAlt,
+} from "react-icons/fa";
+import { Editor } from "@tinymce/tinymce-react";
+
+import { uploadData } from "aws-amplify/storage";
+
+import Swal from "sweetalert2";
+import axios from "axios";
+import User from "@/models/User";
+import { useParams } from "next/navigation";
+ const Page = () => {
+  const [category, setCategory] = useState<any>();
+  const [subList, setSubList] = useState<any>([]);
+  const [image, setImage] = useState<File | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [newSubCategory, setNewSubCategory] = useState<any>();
+  const [openSubcategry, setOpenSubcategry] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const { id } = useParams();
+  const handleImageChange = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+
+  
+    setLoading(true);
+    const file = event.target.files && event.target.files[0];
+    setFile(file);
+    console.log("Logo:", file);
+    if (file) {
+      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
+
+      try {
+        const result = await uploadData({
+          key: FileDateString,
+
+          data: file,
+
+          options: {
+            accessLevel: "guest", // defaults to `guest` but can be 'private' | 'protected' | 'guest'
+
+            //   onProgress // Optional progress callback.
+          },
+        }).result;
+
+        console.log("Succeeded: ", result);
+        setCategory({ ...category, img: result.key });
+
+        setLoading(false);
+      } catch (error) {
+        console.log("Error : ", error);
+        setLoading(false);
+      }
+    } else {
+      console.log("Failed uploading");
+      setLoading(false);
+    }
+  };
 
 
-const Page = () => {
+  const handleImageChangeSubcatgoy = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+
+  
+    setLoading(true);
+    const file = event.target.files && event.target.files[0];
+    setFile(file);
+    console.log("Logo:", file);
+    if (file) {
+      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
+
+      try {
+        const result = await uploadData({
+          key: FileDateString,
+
+          data: file,
+
+          options: {
+            accessLevel: "guest", // defaults to `guest` but can be 'private' | 'protected' | 'guest'
+
+            //   onProgress // Optional progress callback.
+          },
+        }).result;
+
+        console.log("Succeeded: ", result);
+        setNewSubCategory({ ...newSubCategory, img: result.key });
+
+        setLoading(false);
+      } catch (error) {
+        console.log("Error : ", error);
+        setLoading(false);
+      }
+    } else {
+      console.log("Failed uploading");
+      setLoading(false);
+    }
+  };
+
+
+  useEffect(() => {
+    try {
+    axios.post("https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",{id:id}).then((response) => {
+      console.log(response.data.body[0]);
+      setCategory(response.data.body[0]);
+      setSubList(response.data.body[0].subCategories);
+      setNewSubCategory({...newSubCategory, catId:response.data.body[0]._id});
+      setLoading(false);
+    }
+    );
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+ var saveSubCategory = async () => {
+    console.log("customerx", newSubCategory);
+    try {
+      try {
+        const response = await axios.post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+          newSubCategory,
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        console.log(response.data);
+        if (response.data.statusCode !== 200) {
+          Swal.fire({
+            title: "Error",
+            text: "An error occured",
+            icon: "error",
+            confirmButtonText: "Ok",
+          });
+          return;
+        } else {
+          Swal.fire({
+            title: "Success",
+            text: "Item created successfully",
+            icon: "success",
+            confirmButtonText: "Ok",
+          }).then((result) => {
+            if (result.isConfirmed) {
+setOpenSubcategry(false);            }
+          });
+        }
+      } catch (error) {
+        console.error(error);
+        console.log(error);
+      }
+    } catch (error) {
+      Swal.fire({
+        title: "Error",
+        text: "An error occured",
+        icon: "error",
+        confirmButtonText: "Ok",
+      });
+    }
+  }
+
+  var savehandler = async () => {
+    console.log("customer", category);
+    try {
+      try {
+        const response = await axios.post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories",
+          category,
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        console.log(response.data);
+        if (response.data.statusCode !== 200) {
+          Swal.fire({
+            title: "Error",
+            text: "An error occured",
+            icon: "error",
+            confirmButtonText: "Ok",
+          });
+          return;
+        } else {
+          Swal.fire({
+            title: "Success",
+            text: "Item created successfully",
+            icon: "success",
+            confirmButtonText: "Ok",
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = "/panel/categories";
+            }
+          });
+        }
+      } catch (error) {
+        console.error(error);
+        console.log(error);
+      }
+    } catch (error) {
+      Swal.fire({
+        title: "Error",
+        text: "An error occured",
+        icon: "error",
+        confirmButtonText: "Ok",
+      });
+    }
+  };
+
+  if (loading) {
+    <div className="flex w-full h-screen justify-center items-center  "><span className="loading loading-ring loading-lg text-primary "></span></div>
+  
+  }
+  
+
   return (
     <>
+
+                  
+
       <main className="drawer-content">
         <div className="flex flex-col  w-screen sm:w-full p-10">
-          <div className="card bg-white p-5">
-            <div className="card-title">
-              <div className="flex space-x-1 items-baseline">
-                <div className="text-lg text-gray-500">
-                  <FaArrowAltCircleLeft></FaArrowAltCircleLeft>
-                </div>
-                <h2 className="card-title">
-                  <a className="link-hover link text-2xl">Danışanlarım</a>
-                </h2>
-              </div>
-            </div>
-            <div className="card-body ">
-                <div className="flex w-full space-x-5">
-                <div className="flex flex-col w-2/3 space-y-5">
-                <div className="flex space-x-5">
-                <div className="avatar">
-                  <div className="w-44 rounded-3xl ">
-                    <img src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
-                  </div>
-                </div>
-
-                <div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">İrem Nur Erenel</h2>
-                  </div>
-                  <div className="card-body px-0">
-                    <div className="flex flex-col space-y-2">
-                      <div>
-                        <div className="flex space-x-5">
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/ageIcon.svg"></img>
-
-                            <h2 className="text-lg">23</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/femaleIcon.svg"></img>
-
-                            <h2 className="text-lg">Kadın</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/uniIcon.svg"></img>
-
-                            <h2 className="text-lg">Lisans</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/jobIcon.svg"></img>
-
-                            <h2 className="text-lg">Tasarımcı</h2>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <br />
-              <div className="flex space-x-5">
-              <div className="card-bordered px-10 py-5 border-gray-200 rounded-3xl h-fit w-1/4">
-                  <div className="card-title px-">
-                    <h2 className="text-2xl">Seanslar </h2>
-                  </div>
-             <div className=" card-body px-0 flex flex-col space-y-2 font-bold">
-             <a href="#">01.01.2024</a>
-                  <a href="#">01.01.2024</a>
-                  <a href="#">01.01.2024</a>
-                  <a href="#" className="text-primary ">01.01.2024 </a>
-                  <a href="#">01.01.2024</a>      <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>
-             </div>
-         
-                </div>
-
-                <div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">Seanslar Detayları</h2>
-                  </div>
-                  <div className="card-body px-0">
-             <p>Seanslar detayları burada olacak</p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-                
-                <div className="flex w-full justify-end">
-                <a className="btn btn-primary btn-dm  float-right w-fit">Ödev Ekle</a>
-
-                </div>
-                
-                  </div>
-                </div>
-              </div>
-
-</div>                <div className="w-1/3">
-<div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">Eşleşme Formu</h2>
-                  </div>
-                  <div className="card-body px-0">
-             <p>Seanslar detayları burada olacak</p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-         
-                
-           
-                
-                  </div>
-                </div>
-                </div>
-                </div>
-           
+          <div className="flex flex-row w-full   justify-between  my-10 ">
+            <div>
+            
             </div>
           </div>
+
+          <div className=" flex w-full" >
+          <div className="flex flex-col space-y-10 w-full">
+            <div className="w-full ">
+              <div className="sm:card-body flex-col w-full  ">
+                <div className="flex  space-y-10 flex-col w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 w-full">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                      Title (Ar)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg "
+                        value={category?.nameAr}
+                        onChange={(e) =>
+                          setCategory({ ...category, nameAr: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                      Title (En)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={category?.nameEn}
+                        onChange={(e) =>
+                          setCategory({ ...category, nameEn: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
+
+
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                        Images
+                      </h2>
+                      <input
+                        type="file"
+                        disabled={loading}
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        onChange={handleImageChange}
+                      />{" "}
+                    </div>
+
+                 
+                  </div>
+                </div>
+              </div>
+            </div>
+
+           
+          </div>
+          <div className="divider divider-horizontal"></div>
+
+          <section className="flex flex-col w-full">
+
+<div className="flex w-full  justify-between">
+<h2>Sub Categories</h2>
+  <button onClick={()=>{setOpenSubcategry(!openSubcategry)} }className="btn btn-xs btn-primary rounded-none"><FaPlus></FaPlus> </button>
+  </div>           
+
+{openSubcategry ? 
+
+   <div className="w-full bordered border-black card bg-[#eef1f7] my-5 ">
+              <div className=" p-2 py-5 m-2 flex-col w-full  rounded-md   border-emerald-700 ">
+                <div className="flex  space-y-5  flex-col w-full   ">
+          
+
+                  <h2 className=""> Add new Sub-category</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-1   w-full">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                      Title (Ar)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg "
+                        value={newSubCategory?.nameAr}
+                        onChange={(e) =>
+                          setNewSubCategory({ ...newSubCategory, nameAr: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                      Title (En)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={newSubCategory?.nameEn}
+                        onChange={(e) =>
+                          setNewSubCategory({ ...newSubCategory, nameEn: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
+
+
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                        Images
+                      </h2>
+                      <input
+                        type="file"
+                        disabled={loading}
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        onChange={handleImageChangeSubcatgoy}
+                      />{" "}
+                    </div>
+
+                 
+                  </div>
+
+                  <div className="flex  flex-col  space-y-2 ">
+                  <button
+                onClick={() => setOpenSubcategry(false)}
+                className="btn btn-sm btn-outline w-full  " disabled={loading}
+              >
+               Cancel
+              </button>
+              <button
+                onClick={() => saveSubCategory()}
+                className="btn btn-sm btn-primary w-full " disabled={loading}
+              >
+                Save
+              </button>
+            </div>
+                </div>
+              </div>
+            </div>
+
+            :
+				
+        <div className="overflow-x-auto">
+          <table className="table ">
+            <thead>
+              <tr >
+                <th> Title</th>
+         
+         
+             
+                <th></th>
+
+              </tr>
+              </thead>
+            <tbody>
+            {subList.map((item: any,index:any) => (
+
+<tr  onClick={()=>{
+              location.href= '/panel/categories/'+item._id;
+              }} key={index}>
+
+
+<td>
+{item.nameEn} - {item.nameAr}
+</td>	
+
+{/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
+
+</tr> 
+
+          
+                 ))}
+            {/* <tr>
+                <td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
+<div className="bg-secondary text-primary rounded-md w-8">
+  <span>SY</span>
+</div>
+</div> İrem Nur</div></td>
+                <td>Erenel</td>
+                <td>
+                eiremnur28@gmail.com
+                </td>
+                <td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
+
+<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
+
+              </tr> */}
+            
+            </tbody>
+          </table>
         </div>
+  
+            }
+    </section>
+          </div>
+         
+        </div>
+         <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
+              <Link
+                href={"/panel/sliders"}
+                className="btn btn-outline w-full sm:btn-wide "
+              >
+                Cancels
+              </Link>
+              <button
+                onClick={() => savehandler()}
+                className="btn btn-primary w-full sm:btn-wide" disabled={loading}
+              >
+                Save
+              </button>
+            </div>
       </main>
     </>
   );

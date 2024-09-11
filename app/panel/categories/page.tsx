@@ -1,11 +1,13 @@
 'use client'
 import axios from 'axios';
  import Link from 'next/link';
+import Router from 'next/router';
 import React, { useEffect, useState } from 'react'
 import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
 
  
 const Page = () => {
+	const router = Router;
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
@@ -52,7 +54,7 @@ const Page = () => {
 					<div className="overflow-x-auto">
 						<table className="table ">
 							<thead>
-								<tr>
+								<tr >
 									<th> Title</th>
 					 
 					 
@@ -64,7 +66,9 @@ const Page = () => {
 							<tbody>
 							{blogsList.map((item: any,index:any) => (
 
-<tr key={index}>
+<tr  onClick={()=>{
+								location.href= '/panel/categories/'+item._id;
+								}} key={index}>
 	
 	
 <td>
