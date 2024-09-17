@@ -67,7 +67,9 @@ const Page = () => {
 							<tbody>
 							{blogsList.map((item: any,index:any) => (
 
-<tr key={index}>
+<tr onClick={()=>{
+	window.location.href = '/panel/products/'+item._id
+}} key={index}>
 	
 	<td className='flex justify-center w-full'><img   style={{height:'100px'}} src={'https://de5dsmebjb2nb.cloudfront.net/public/'+item.img}></img></td>
 <td>
