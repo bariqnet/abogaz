@@ -334,6 +334,9 @@ const Page = () => {
                         name=""
                         id=""
                       >
+                        <option disabled value="">
+                          Select Brand
+                        </option>
                         {brandsList.map((brand,index:any) => (
                           <option key={index} value={brand._id}>{brand.nameEn}</option>
                         ))}
@@ -350,6 +353,7 @@ const Page = () => {
                         onChange={(e) =>
                           setProduct({ ...product, catId: e.target.value })
                         } >
+                          <option disabled value="">Select Category</option>
                         {categoriesList.map((cat,index:any) => (
                           <option key={index} value={cat._id}>{cat.nameEn}</option>
                         ))}
@@ -367,6 +371,7 @@ const Page = () => {
                         onChange={(e) =>
                           setProduct({ ...product, subCatId: e.target.value })
                         } >
+                          <option disabled value="">Select Sub-category</option>
                         {subCategoriesList?.map((cat,index:any) => (
                           <option key={index} value={cat._id}>{cat.nameEn}</option>
                         ))}
