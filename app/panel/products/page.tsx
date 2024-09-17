@@ -76,7 +76,7 @@ const Page = () => {
 {item.title}
 </td>	
 <td>
-{item.category}
+{item.category.nameEn}
 </td>
 <td>
 {item.createdAt}
