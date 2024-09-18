@@ -37,7 +37,8 @@ const Page = () => {
 
   const [product, setProduct] = useState<Product>({
     title: "",
-    subtitle: "",
+    subtitleEn: "",
+    subtitleAr: "",
     guaranteeCount: 0,
     depotCount: 0,
     buyPrice: "",
@@ -253,6 +254,38 @@ const Page = () => {
                         }
                       />{" "}
                     </div>
+                    <div className="flex-col w-full space-y-2   ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+            Sub-Title (En)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.subtitleEn}
+                        onChange={(e) =>
+                          setProduct({ ...product, subtitleEn: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+
+                    <div className="flex-col w-full space-y-2   ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+            Sub-Title (Ar)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.subtitleAr}
+                        onChange={(e) =>
+                          setProduct({ ...product, subtitleAr: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
@@ -391,14 +424,14 @@ const Page = () => {
                         onChange={handleImageChange}
                       />{" "}
                     </div>
-                  </div>
+                    <div className="divider col-span-2"></div>
 
-                  <div className="flex-col w-full space-y-2 ">
+                    <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
                       <FaRegUser />
-                      Description
+                      Description (En)
                     </h2>
- <textarea className="input input-bordered w-full "
+ <textarea className="input input-bordered w-full max-w-lg  "
                         value={product?.description}
                         onChange={(e) =>
                           setProduct({ ...product, description: e.target.value })
@@ -409,21 +442,55 @@ const Page = () => {
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
                       <FaRegUser />
-                      Active ingredients
+                      Description (Ar)
+                    </h2>
+ <textarea className="input input-bordered w-full max-w-lg  "
+                        value={product?.description}
+                        onChange={(e) =>
+                          setProduct({ ...product, description: e.target.value })
+                        }
+                      ></textarea>{" "}
+                  
+                  </div>
+               
+                  <div className="divider col-span-2"></div>
+
+             
+                  <div className="flex-col w-full space-y-2 ">
+                    <h2 className="card-title text-lg">
+                      <FaRegUser />
+                      Active ingredients (En)
                     </h2>
 
                   
-                    <textarea className="input input-bordered w-full "
+                    <textarea className="input input-bordered w-full max-w-lg "
                         value={product?.activeIngredients}
                         onChange={(e) =>
                           setProduct({ ...product, activeIngredients: e.target.value })
                         }
                       ></textarea>{" "}
                   </div>
+
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
                       <FaRegUser />
-                      Instruction
+                      Active ingredients (Ar)
+                    </h2>
+
+                  
+                    <textarea className="input input-bordered w-full  max-w-lg "
+                        value={product?.activeIngredients}
+                        onChange={(e) =>
+                          setProduct({ ...product, activeIngredients: e.target.value })
+                        }
+                      ></textarea>{" "}
+                  </div>
+
+                  <div className="divider col-span-2"></div>
+                  <div className="flex-col w-full space-y-2  max-w-lg ">
+                    <h2 className="card-title text-lg">
+                      <FaRegUser />
+                      Instruction (En)
                     </h2>
 
 <textarea className="input input-bordered w-full "
@@ -434,6 +501,20 @@ const Page = () => {
                       ></textarea>{" "}
                
                   </div>
+                  <div className="flex-col w-full space-y-2 max-w-lg ">
+                    <h2 className="card-title text-lg">
+                      <FaRegUser />
+                      Instruction (Ar)
+                    </h2>
+
+<textarea className="input input-bordered w-full "
+                        value={product?.instruction}
+                        onChange={(e) =>
+                          setProduct({ ...product, instruction: e.target.value })
+                        }
+                      ></textarea>{" "}
+               
+                  </div>   </div>
                 </div>
               </div>
             </div>

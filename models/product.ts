@@ -3,7 +3,9 @@
 interface Product {
   _id?: string;
   title: string;
-  subtitle?: string;
+ 
+  subtitleEn?: string;
+  subtitleAr?: string;
   guaranteeCount?: number;
   depotCount?: number;
   buyPrice?: string;

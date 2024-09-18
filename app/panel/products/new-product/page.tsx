@@ -33,7 +33,8 @@ import Product from "@/models/product";
   const [product, setProduct] = useState<Product>(
     {
       title: "",
-      subtitle: "",
+      subtitleEn: "",
+      subtitleAr: "",
       guaranteeCount: 0,
       depotCount: 0,
       buyPrice: "",
@@ -224,7 +225,7 @@ import Product from "@/models/product";
               <div className="sm:card-body flex-col  ">
                 <div className="flex  space-y-10 flex-col w-full">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex-col w-full space-y-2  col-span-2">
+                  <div className="flex-col w-full space-y-2  col-span-2">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
                       Title
@@ -239,6 +240,41 @@ import Product from "@/models/product";
                         }
                       />{" "}
                     </div>
+
+                    <div className="flex-col w-full space-y-2   ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+            Sub-Title (En)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.subtitleEn}
+                        onChange={(e) =>
+                          setProduct({ ...product, subtitleEn: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+
+                    <div className="flex-col w-full space-y-2   ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+            Sub-Title (Ar)
+                      </h2>
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.subtitleAr}
+                        onChange={(e) =>
+                          setProduct({ ...product, subtitleAr: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+
+
+
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
