@@ -398,23 +398,13 @@ const Page = () => {
                       <FaRegUser />
                       Description
                     </h2>
-
-                    <Editor
-                      apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                      init={{
-                        plugins:
-                          "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                        toolbar:
-                          "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                      }}
-                      initialValue=""
-                      onChange={(e) => {
-                        setProduct({
-                          ...product,
-                          description: e.target.getContent(),
-                        });
-                      }}
-                    />
+ <textarea className="input input-bordered w-full "
+                        value={product?.description}
+                        onChange={(e) =>
+                          setProduct({ ...product, description: e.target.value })
+                        }
+                      ></textarea>{" "}
+                  
                   </div>
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
@@ -422,22 +412,13 @@ const Page = () => {
                       Active ingredients
                     </h2>
 
-                    <Editor
-                      apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                      init={{
-                        plugins:
-                          "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                        toolbar:
-                          "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                      }}
-                      initialValue=""
-                      onChange={(e) => {
-                        setProduct({
-                          ...product,
-                          activeIngredients: e.target.getContent(),
-                        });
-                      }}
-                    />
+                  
+                    <textarea className="input input-bordered w-full "
+                        value={product?.activeIngredients}
+                        onChange={(e) =>
+                          setProduct({ ...product, activeIngredients: e.target.value })
+                        }
+                      ></textarea>{" "}
                   </div>
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
@@ -445,22 +426,13 @@ const Page = () => {
                       Instruction
                     </h2>
 
-                    <Editor
-                      apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                      init={{
-                        plugins:
-                          "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                        toolbar:
-                          "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                      }}
-                      initialValue=""
-                      onChange={(e) => {
-                        setProduct({
-                          ...product,
-                          instruction: e.target.getContent(),
-                        });
-                      }}
-                    />
+<textarea className="input input-bordered w-full "
+                        value={product?.instruction}
+                        onChange={(e) =>
+                          setProduct({ ...product, instruction: e.target.value })
+                        }
+                      ></textarea>{" "}
+               
                   </div>
                 </div>
               </div>

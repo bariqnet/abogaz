@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   FaBox,
   FaEllipsisV,
@@ -57,6 +57,10 @@ import Product from "@/models/product";
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
+  const [brandsList, setBrandsList] = useState<any[]>([]);
+  const [categoriesList, setCategoriesList] = useState<any[]>([]);
+  const [subCategoriesList, setSubCategoriesList] = useState<any[]>([]);
+
 
   const handleImageChange = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -145,6 +149,54 @@ import Product from "@/models/product";
     }
   };
 
+ 
+
+
+
+  useEffect(() => {
+    axios
+      .post(
+        "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      )
+      .then((response) => {
+        console.log("brands", response.data.body);
+        setBrandsList(response.data.body);
+      });
+  }, []);
+
+  useEffect(() => {
+    axios
+      .post(
+        "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      )
+      .then((response) => {
+        console.log("categories", response.data.body);
+        setCategoriesList(response.data.body);
+      });
+  }, []);
+
+  useEffect(() => {
+    console.log("product.catId", product.catId);  
+    console.log("categoriesList",   categoriesList.filter((cat) => cat._id === product.catId)[0]
+    ?.subCategories);
+    setSubCategoriesList(
+      categoriesList.filter((cat) => cat._id === product.catId)[0]
+        ?.subCategories
+    );
+  }, [product.catId]);
+
+
+  
   if (loading) {
     <div className="flex w-full h-screen justify-center items-center  "><span className="loading loading-ring loading-lg text-primary "></span></div>
   
@@ -254,47 +306,60 @@ import Product from "@/models/product";
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-              Brand
+                        Brand
                       </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
+                      <select
+                        value={product.brandId}
+                        onChange={(e) => {
+                          setProduct({ ...product, brandId: e.target.value });
+                        }}
                         className="input input-bordered w-full max-w-lg"
-                        value={product?.brandId}
-                        onChange={(e) =>
-                          setProduct({ ...product, brandId: e.target.value })
-                        }
-                      />{" "}
+                        name=""
+                        id=""
+                      >
+                        <option disabled value="">
+                          Select Brand
+                        </option>
+                        {brandsList.map((brand,index:any) => (
+                          <option key={index} value={brand._id}>{brand.nameEn}</option>
+                        ))}
+                      </select>
+                 
                     </div>
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                 Category
+                        Category
                       </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
+                      <select    className="input input-bordered w-full max-w-lg"
                         value={product?.catId}
                         onChange={(e) =>
                           setProduct({ ...product, catId: e.target.value })
-                        }
-                      />{" "}
+                        } >
+                          <option disabled value="">Select Category</option>
+                        {categoriesList.map((cat,index:any) => (
+                          <option key={index} value={cat._id}>{cat.nameEn}</option>
+                        ))}
+                        </select>
+                      
+      
                     </div>
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      Sub-category
+                        Sub-category
                       </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
+                      <select    className="input input-bordered w-full max-w-lg"
                         value={product?.subCatId}
                         onChange={(e) =>
                           setProduct({ ...product, subCatId: e.target.value })
-                        }
-                      />{" "}
+                        } >
+                          <option disabled value="">Select Sub-category</option>
+                        {subCategoriesList?.map((cat,index:any) => (
+                          <option key={index} value={cat._id}>{cat.nameEn}</option>
+                        ))}
+                        </select>
+                  
                     </div>
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
@@ -313,65 +378,47 @@ import Product from "@/models/product";
                     </div>
                   </div>
                 
+            
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
                       <FaRegUser />
-                   Description
+                      Description
                     </h2>
-               
-                    <Editor
-                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                    init={{
-                      plugins:
-                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                      toolbar:
-                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                    }}
-                    initialValue=""
-                    onChange={(e) => {
-                      setProduct({ ...product, description: e.target.getContent() });
-                    }}
-                  />
+ <textarea className="input input-bordered w-full "
+                        value={product?.description}
+                        onChange={(e) =>
+                          setProduct({ ...product, description: e.target.value })
+                        }
+                      ></textarea>{" "}
+                  
                   </div>
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
                       <FaRegUser />
-                      Active ingredients 
+                      Active ingredients
                     </h2>
-               
-                    <Editor
-                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                    init={{
-                      plugins:
-                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                      toolbar:
-                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                    }}
-                    initialValue=""
-                    onChange={(e) => {
-                      setProduct({ ...product, activeIngredients: e.target.getContent() });
-                    }}
-                  />
+
+                  
+                    <textarea className="input input-bordered w-full "
+                        value={product?.activeIngredients}
+                        onChange={(e) =>
+                          setProduct({ ...product, activeIngredients: e.target.value })
+                        }
+                      ></textarea>{" "}
                   </div>
                   <div className="flex-col w-full space-y-2 ">
                     <h2 className="card-title text-lg">
                       <FaRegUser />
-                      Instruction 
+                      Instruction
                     </h2>
+
+<textarea className="input input-bordered w-full "
+                        value={product?.instruction}
+                        onChange={(e) =>
+                          setProduct({ ...product, instruction: e.target.value })
+                        }
+                      ></textarea>{" "}
                
-                    <Editor
-                    apiKey="y4ouz326d98u33htbiktyn57uea9gqdog5b12it7hmnf9ubz"
-                    init={{
-                      plugins:
-                        "anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount",
-                      toolbar:
-                        "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                    }}
-                    initialValue=""
-                    onChange={(e) => {
-                      setProduct({ ...product, instruction: e.target.getContent() });
-                    }}
-                  />
                   </div>
                 </div>
               </div>
