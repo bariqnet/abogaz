@@ -46,9 +46,12 @@ const Page = () => {
     priceBeforeDiscount: "",
     proPrice: "",
     proPlusPrice: "",
-    description: "",
-    instruction: "",
-    activeIngredients: "",
+    descriptionEn: "",
+    descriptionAr: "",
+    instructionEn: "",
+    instructionAr: "",
+    activeIngredientsEn: "",
+    activeIngredientsAr: "",
     catId: "",
     subCatId: "",
     brandId: "",
@@ -431,10 +434,10 @@ const Page = () => {
                       <FaRegUser />
                       Description (En)
                     </h2>
- <textarea className="input input-bordered w-full max-w-lg  "
-                        value={product?.description}
+ <textarea className=" h-40 input input-bordered w-full max-w-lg  "
+                        value={product?.descriptionEn}
                         onChange={(e) =>
-                          setProduct({ ...product, description: e.target.value })
+                          setProduct({ ...product, descriptionEn: e.target.value })
                         }
                       ></textarea>{" "}
                   
@@ -444,10 +447,10 @@ const Page = () => {
                       <FaRegUser />
                       Description (Ar)
                     </h2>
- <textarea className="input input-bordered w-full max-w-lg  "
-                        value={product?.description}
+ <textarea className=" h-40 input input-bordered w-full max-w-lg  "
+                        value={product?.descriptionAr}
                         onChange={(e) =>
-                          setProduct({ ...product, description: e.target.value })
+                          setProduct({ ...product, descriptionAr: e.target.value })
                         }
                       ></textarea>{" "}
                   
@@ -463,10 +466,10 @@ const Page = () => {
                     </h2>
 
                   
-                    <textarea className="input input-bordered w-full max-w-lg "
-                        value={product?.activeIngredients}
+                    <textarea className=" h-40 input input-bordered w-full max-w-lg "
+                        value={product?.activeIngredientsEn}
                         onChange={(e) =>
-                          setProduct({ ...product, activeIngredients: e.target.value })
+                          setProduct({ ...product, activeIngredientsEn: e.target.value })
                         }
                       ></textarea>{" "}
                   </div>
@@ -478,10 +481,10 @@ const Page = () => {
                     </h2>
 
                   
-                    <textarea className="input input-bordered w-full  max-w-lg "
-                        value={product?.activeIngredients}
+                    <textarea className=" h-40 input input-bordered w-full  max-w-lg "
+                        value={product?.activeIngredientsAr}
                         onChange={(e) =>
-                          setProduct({ ...product, activeIngredients: e.target.value })
+                          setProduct({ ...product, activeIngredientsAr: e.target.value })
                         }
                       ></textarea>{" "}
                   </div>
@@ -493,10 +496,10 @@ const Page = () => {
                       Instruction (En)
                     </h2>
 
-<textarea className="input input-bordered w-full "
-                        value={product?.instruction}
+<textarea className="    input input-bordered w-full  h-40"
+                        value={product?.instructionEn}
                         onChange={(e) =>
-                          setProduct({ ...product, instruction: e.target.value })
+                          setProduct({ ...product, instructionEn: e.target.value })
                         }
                       ></textarea>{" "}
                
@@ -507,10 +510,10 @@ const Page = () => {
                       Instruction (Ar)
                     </h2>
 
-<textarea className="input input-bordered w-full "
-                        value={product?.instruction}
+<textarea className="   input input-bordered w-full  h-40"
+                        value={product?.instructionAr}
                         onChange={(e) =>
-                          setProduct({ ...product, instruction: e.target.value })
+                          setProduct({ ...product, instructionAr: e.target.value })
                         }
                       ></textarea>{" "}
                

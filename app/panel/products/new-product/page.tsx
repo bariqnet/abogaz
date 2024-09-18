@@ -42,9 +42,12 @@ import Product from "@/models/product";
       priceBeforeDiscount: "",
       proPrice: "",
       proPlusPrice: "",
-      description: "",
-      instruction: "",
-      activeIngredients: "",
+      descriptionEn: "",
+      descriptionAr: "",
+      instructionEn: "",
+      instructionAr: "",
+      activeIngredientsEn: "",
+      activeIngredientsAr: "",
       catId: "66ddd85b60991c600aafb49a",
       subCatId: "66ddd85b60991c600aafb49a",
       brandId: "66ddd85b60991c600aafb49a",
@@ -414,48 +417,97 @@ import Product from "@/models/product";
                     </div>
                   </div>
                 
-            
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Description
-                    </h2>
- <textarea className="input input-bordered w-full "
-                        value={product?.description}
-                        onChange={(e) =>
-                          setProduct({ ...product, description: e.target.value })
-                        }
-                      ></textarea>{" "}
-                  
-                  </div>
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Active ingredients
-                    </h2>
+                  <div className="divider col-span-2"></div>
 
-                  
-                    <textarea className="input input-bordered w-full "
-                        value={product?.activeIngredients}
-                        onChange={(e) =>
-                          setProduct({ ...product, activeIngredients: e.target.value })
-                        }
-                      ></textarea>{" "}
-                  </div>
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Instruction
-                    </h2>
+<div className="flex-col w-full space-y-2 ">
+<h2 className="card-title text-lg">
+  <FaRegUser />
+  Description (En)
+</h2>
+<textarea className=" h-40 input input-bordered w-full max-w-lg  "
+    value={product?.descriptionEn}
+    onChange={(e) =>
+      setProduct({ ...product, descriptionEn: e.target.value })
+    }
+  ></textarea>{" "}
 
-<textarea className="input input-bordered w-full "
-                        value={product?.instruction}
-                        onChange={(e) =>
-                          setProduct({ ...product, instruction: e.target.value })
-                        }
-                      ></textarea>{" "}
-               
-                  </div>
+</div>
+<div className="flex-col w-full space-y-2 ">
+<h2 className="card-title text-lg">
+  <FaRegUser />
+  Description (Ar)
+</h2>
+<textarea className=" h-40 input input-bordered w-full max-w-lg  "
+    value={product?.descriptionAr}
+    onChange={(e) =>
+      setProduct({ ...product, descriptionAr: e.target.value })
+    }
+  ></textarea>{" "}
+
+</div>
+
+<div className="divider col-span-2"></div>
+
+
+<div className="flex-col w-full space-y-2 ">
+<h2 className="card-title text-lg">
+  <FaRegUser />
+  Active ingredients (En)
+</h2>
+
+
+<textarea className=" h-40 input input-bordered w-full max-w-lg "
+    value={product?.activeIngredientsEn}
+    onChange={(e) =>
+      setProduct({ ...product, activeIngredientsEn: e.target.value })
+    }
+  ></textarea>{" "}
+</div>
+
+<div className="flex-col w-full space-y-2 ">
+<h2 className="card-title text-lg">
+  <FaRegUser />
+  Active ingredients (Ar)
+</h2>
+
+
+<textarea className=" h-40 input input-bordered w-full  max-w-lg "
+    value={product?.activeIngredientsAr}
+    onChange={(e) =>
+      setProduct({ ...product, activeIngredientsAr: e.target.value })
+    }
+  ></textarea>{" "}
+</div>
+
+<div className="divider col-span-2"></div>
+<div className="flex-col w-full space-y-2  max-w-lg ">
+<h2 className="card-title text-lg">
+  <FaRegUser />
+  Instruction (En)
+</h2>
+
+<textarea className=" h-40 input input-bordered w-full "
+    value={product?.instructionEn}
+    onChange={(e) =>
+      setProduct({ ...product, instructionEn: e.target.value })
+    }
+  ></textarea>{" "}
+
+</div>
+<div className="flex-col w-full space-y-2 max-w-lg ">
+<h2 className="card-title text-lg">
+  <FaRegUser />
+  Instruction (Ar)
+</h2>
+
+<textarea className=" h-40 input input-bordered w-full "
+    value={product?.instructionAr}
+    onChange={(e) =>
+      setProduct({ ...product, instructionAr: e.target.value })
+    }
+  ></textarea>{" "}
+
+</div> 
                 </div>
               </div>
             </div>

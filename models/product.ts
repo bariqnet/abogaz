@@ -13,9 +13,12 @@ interface Product {
   priceBeforeDiscount?: string;
   proPrice?: string;
   proPlusPrice?: string;
-  description?: string;
-  instruction?: string;
-  activeIngredients?: string;
+  descriptionEn?: string;
+  descriptionAr?: string;
+  instructionEn?: string;
+  instructionAr?: string;
+  activeIngredientsEn?: string;
+  activeIngredientsAr?: string;
   catId?: string;
   subCatId?: string;
   brandId?: string;

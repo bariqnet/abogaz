@@ -28,7 +28,7 @@ const Page = () => {
 		<div className='flex flex-row w-full   justify-between  my-10 ' >
 			<div>
 			<h2 className="card-title">
-							<a className="link-hover link text-4xl">Products</a>
+							<a className="link-hover link text-4xl">Products ({blogsList.length})</a>
 						</h2>
 			</div>
 
