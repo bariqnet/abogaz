@@ -345,12 +345,13 @@ setOpenSubcategry(false);            }
   }
 
   var updateSubCategory = async () => {
-    console.log("customerx", newSubCategory);
+    console.log(          {"_id": id,"data": subCategory},   
+    );
     try {
       try {
         const response = await axios.put(
           "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/subcategory",
-          {"_id": id,"data": subCategory},   
+          {"_id": subCategory._id,"data": subCategory},   
           {
             headers: {
               "Content-Type": "application/json",
