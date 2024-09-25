@@ -53,10 +53,15 @@ const Page = () => {
 						<table className="table ">
 							<thead>
 								<tr>
-									<th> Title</th>
-									<th>Category</th>
-									<th>Created Date</th>
+									<th> No.</th>
+					
+									<th>Customer Name</th>
+									<th>Pharmacy</th>
+									<th>Total Price</th>
+									<th>Address</th>
 									<th>Status</th>
+									<th>Created Date</th>
+
 									<th></th>
 
 								</tr>

@@ -34,6 +34,47 @@ import User from "@/models/User";
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const handleHoverImageChange = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+
+  
+    setLoading(true);
+    const file = event.target.files && event.target.files[0];
+    setFile(file);
+    console.log("Logo:", file);
+    if (file) {
+      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
+
+      try {
+        const result = await uploadData({
+          key: FileDateString,
+
+          data: file,
+
+          options: {
+            accessLevel: "guest", // defaults to `guest` but can be 'private' | 'protected' | 'guest'
+
+            //   onProgress // Optional progress callback.
+          },
+        }).result;
+
+        console.log("Succeeded: ", result);
+        setCategory({ ...category, hoverImg: result.key });
+
+        setLoading(false);
+      } catch (error) {
+        console.log("Error : ", error);
+        setLoading(false);
+      }
+    } else {
+      console.log("Failed uploading");
+      setLoading(false);
+    }
+  };
+
+
+  
   const handleImageChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -200,6 +241,25 @@ import User from "@/models/User";
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
                         onChange={handleImageChange}
+                      />{" "}
+                    </div>
+
+                 
+                  </div>
+
+
+                  <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                       Hover Images
+                      </h2>
+                      <input
+                        type="file"
+                        disabled={loading}
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg"
+                        onChange={handleHoverImageChange}
                       />{" "}
                     </div>
 
