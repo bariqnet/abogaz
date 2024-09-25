@@ -344,6 +344,54 @@ setOpenSubcategry(false);            }
     }
   }
 
+  var updateSubCategory = async () => {
+    console.log("customerx", newSubCategory);
+    try {
+      try {
+        const response = await axios.put(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+          {"_id": id,"data": subCategory},   
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        console.log(response.data);
+        if (response.data.statusCode !== 200) {
+          Swal.fire({
+            title: "Error",
+            text: "An error occured",
+            icon: "error",
+            confirmButtonText: "Ok",
+          });
+          return;
+        } else {
+          Swal.fire({
+            title: "Success",
+            text: "Item created successfully",
+            icon: "success",
+            confirmButtonText: "Ok",
+          }).then((result) => {
+            if (result.isConfirmed) {
+setOpenSubcategry(false);            }
+          });
+        }
+      } catch (error) {
+        console.error(error);
+        console.log(error);
+      }
+    } catch (error) {
+      Swal.fire({
+        title: "Error",
+        text: "An error occured",
+        icon: "error",
+        confirmButtonText: "Ok",
+      });
+    }
+  }
+
+
   var savehandler = async () => {
     setLoading(true); 
     console.log("customer", category);
@@ -836,7 +884,7 @@ setOpenSubcategry(false);            }
               </button>   </div>  
               <div className="w-full">
               <button
-                onClick={() => saveSubCategory()}
+                onClick={() => updateSubCategory()}
                 className="btn   btn-primary w-full " disabled={loading}
               >
                 Save
