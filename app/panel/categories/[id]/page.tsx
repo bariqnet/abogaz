@@ -265,12 +265,13 @@ setOpenSubcategry(false);            }
   }
 
   var savehandler = async () => {
+    setLoading(true); 
     console.log("customer", category);
     try {
       try {
-        const response = await axios.post(
+        const response = await axios.put(
           "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories",
-          category,
+          {"_id": id,"data": category},   
           {
             headers: {
               "Content-Type": "application/json",
@@ -279,6 +280,8 @@ setOpenSubcategry(false);            }
         );
         console.log(response.data);
         if (response.data.statusCode !== 200) {
+          setLoading(false); 
+
           Swal.fire({
             title: "Error",
             text: "An error occured",
@@ -287,6 +290,8 @@ setOpenSubcategry(false);            }
           });
           return;
         } else {
+          setLoading(false); 
+
           Swal.fire({
             title: "Success",
             text: "Item created successfully",
@@ -299,10 +304,14 @@ setOpenSubcategry(false);            }
           });
         }
       } catch (error) {
+        setLoading(false); 
+
         console.error(error);
         console.log(error);
       }
     } catch (error) {
+      setLoading(false); 
+
       Swal.fire({
         title: "Error",
         text: "An error occured",
