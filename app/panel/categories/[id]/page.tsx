@@ -375,7 +375,8 @@ setOpenSubcategry(false);            }
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-setOpenSubcategry(false);            }
+setOpenSubcategry(false);      
+setOpenSubcategryUpdate(false);      }
           });
         }
       } catch (error) {
