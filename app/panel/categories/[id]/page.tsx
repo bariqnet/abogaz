@@ -93,7 +93,7 @@ import { useParams } from "next/navigation";
     setFile(file);
     console.log("Logo:", file);
     if (file) {
-      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
+      var FileDateString = "images/categories/" + Date.now().toString() + "_" + file.name;
 
       try {
         const result = await uploadData({
@@ -135,7 +135,7 @@ import { useParams } from "next/navigation";
     setFile(file);
     console.log("Logo:", file);
     if (file) {
-      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
+      var FileDateString = "images/categories/" + Date.now().toString() + "_" + file.name;
 
       try {
         const result = await uploadData({
@@ -174,7 +174,7 @@ import { useParams } from "next/navigation";
     setFile(file);
     console.log("Logo:", file);
     if (file) {
-      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
+      var FileDateString = "images/categories/" + Date.now().toString() + "_" + file.name;
 
       try {
         const result = await uploadData({
@@ -190,7 +190,7 @@ import { useParams } from "next/navigation";
         }).result;
 
         console.log("Succeeded: ", result);
-        setNewSubCategory({ ...subCategory, hoverImg: result.key });
+        setSubCategory({ ...subCategory, hoverImg: result.key });
 
         setLoading(false);
       } catch (error) {
@@ -212,7 +212,7 @@ import { useParams } from "next/navigation";
     setFile(file);
     console.log("Logo:", file);
     if (file) {
-      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
+      var FileDateString = "images/categories/" + Date.now().toString() + "_" + file.name;
 
       try {
         const result = await uploadData({
@@ -252,7 +252,7 @@ import { useParams } from "next/navigation";
     setFile(file);
     console.log("Logo:", file);
     if (file) {
-      var FileDateString = "images/categories" + Date.now().toString() + "_" + file.name;
+      var FileDateString = "images/categories/" + Date.now().toString() + "_" + file.name;
 
       try {
         const result = await uploadData({
