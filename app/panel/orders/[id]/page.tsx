@@ -1,125 +1,170 @@
-import React from "react";
-import { FaArrowAltCircleLeft, FaEllipsisV, FaSearch } from "react-icons/fa";
+'use client';
+import React, { use, useEffect, useState } from "react";
+import { FaArrowAltCircleLeft, FaCalendar, FaEllipsisV, FaSearch } from "react-icons/fa";
 import { Amplify } from "aws-amplify";
 import config from '../../../aws-exports';
+import { useParams } from "next/navigation";
+ 
+import { format } from 'date-fns';
+import axios from "axios";
+
 Amplify.configure(config,{ ssr: true });
 
 
 const Page = () => {
+  const { id } = useParams();
+  const [order, setOrder] = useState<any>({});
+
+  useEffect(() => {
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          { id: id }
+        )
+        .then((response) => {
+          console.log('orders:',response.data.body[0] );
+          setOrder(response.data.body[0]);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+
+  }
+  , [id]);
+
+  const formatDate = (dateString:any) => {
+		const date = new Date(dateString);
+		return format(date, 'dd.MM.yyyy - H:mm ');
+	  };
+
   return (
     <>
       <main className="drawer-content">
-        <div className="flex flex-col  w-screen sm:w-full p-10">
-          <div className="card bg-white p-5">
-            <div className="card-title">
-              <div className="flex space-x-1 items-baseline">
-                <div className="text-lg text-gray-500">
-                  <FaArrowAltCircleLeft></FaArrowAltCircleLeft>
-                </div>
-                <h2 className="card-title">
-                  <a className="link-hover link text-2xl">Danışanlarım</a>
-                </h2>
-              </div>
-            </div>
-            <div className="card-body ">
-                <div className="flex w-full space-x-5">
-                <div className="flex flex-col w-2/3 space-y-5">
-                <div className="flex space-x-5">
-                <div className="avatar">
-                  <div className="w-44 rounded-3xl ">
-                    <img src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
-                  </div>
-                </div>
+        <div className="flex flex-col   w-screen sm:w-full p-10 space-y-5">
+        <div className="p-8">
+      {/* Order Info */}
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <h2 className="text-xl font-semibold">Order ID: 3453012</h2>
+          <p className="text-gray-500">Wed, Aug 13, 2022, 4:34PM</p>
+        </div>
+        <button className="btn btn-primary">Change status</button>
+      </div>
 
-                <div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">İrem Nur Erenel</h2>
-                  </div>
-                  <div className="card-body px-0">
-                    <div className="flex flex-col space-y-2">
-                      <div>
-                        <div className="flex space-x-5">
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/ageIcon.svg"></img>
+      {/* Main Information */}
+      <div className="grid grid-cols-3 gap-8 mb-8">
+        {/* Customer Info */}
+        <div className="card bg-base-100 shadow-lg p-6">
+          <h3 className="font-bold text-lg mb-4">Customer</h3>
+          <p>John Alexander</p>
+          <p>alex@example.com</p>
+          <p>+998 99 22123456</p>
+          <a href="#" className="text-primary">View profile</a>
+        </div>
 
-                            <h2 className="text-lg">23</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/femaleIcon.svg"></img>
+        {/* Order Info */}
+        <div className="card bg-base-100 shadow-lg p-6">
+          <h3 className="font-bold text-lg mb-4">Order Info</h3>
+          <p>Shipping: Fargo express</p>
+          <p>Pay method: Card</p>
+          <p>Status: New</p>
+          <a href="#" className="text-primary">Download info</a>
+        </div>
 
-                            <h2 className="text-lg">Kadın</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/uniIcon.svg"></img>
+        {/* Delivery Info */}
+        <div className="card bg-base-100 shadow-lg p-6">
+          <h3 className="font-bold text-lg mb-4">Deliver to</h3>
+          <p>City: Tashkent, Uzbekistan</p>
+          <p>Block A, House 123, Floor 2</p>
+          <p>Po Box 10000</p>
+          <a href="#" className="text-primary">View profile</a>
+        </div>
+      </div>
 
-                            <h2 className="text-lg">Lisans</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/jobIcon.svg"></img>
+      {/* Product Details */}
+      <div className="overflow-x-auto">
+        <table className="table w-full">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Unit Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>T-shirt blue, XXL size</td>
+              <td>$44.25</td>
+              <td>2</td>
+              <td>$99.50</td>
+            </tr>
+            <tr>
+              <td>Winter jacket for men</td>
+              <td>$7.50</td>
+              <td>2</td>
+              <td>$15.00</td>
+            </tr>
+            <tr>
+              <td>Jeans wear for men</td>
+              <td>$43.50</td>
+              <td>2</td>
+              <td>$102.04</td>
+            </tr>
+            <tr>
+              <td>Product name color and size</td>
+              <td>$99.00</td>
+              <td>3</td>
+              <td>$297.00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colSpan={3} className="text-right font-bold">Subtotal:</td>
+              <td>$973.35</td>
+            </tr>
+            <tr>
+              <td colSpan={3}  className="text-right font-bold">Shipping cost:</td>
+              <td>$10.00</td>
+            </tr>
+            <tr>
+              <td colSpan={3} className="text-right font-bold">Grand total:</td>
+              <td>$983.00</td>
+            </tr>
+            <tr>
+              <td colSpan={3} className="text-right font-bold">Status:</td>
+              <td className="text-green-500">Payment done</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
 
-                            <h2 className="text-lg">Tasarımcı</h2>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <br />
-              <div className="flex space-x-5">
-              <div className="card-bordered px-10 py-5 border-gray-200 rounded-3xl h-fit w-1/4">
-                  <div className="card-title px-">
-                    <h2 className="text-2xl">Seanslar </h2>
-                  </div>
-             <div className=" card-body px-0 flex flex-col space-y-2 font-bold">
-             <a href="#">01.01.2024</a>
-                  <a href="#">01.01.2024</a>
-                  <a href="#">01.01.2024</a>
-                  <a href="#" className="text-primary ">01.01.2024 </a>
-                  <a href="#">01.01.2024</a>      <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>
-             </div>
-         
-                </div>
+      {/* Payment Info and Notes */}
+      <div className="grid grid-cols-2 gap-8 mt-8">
+        {/* Payment Info */}
+        <div className="card bg-base-100 shadow-lg p-6">
+          <h3 className="font-bold text-lg mb-4">Payment Info</h3>
+          <p>Master Card **** **** 4768</p>
+          <p>Business name: Grand Market LLC</p>
+          <p>Phone: +1 (800) 555-154-52</p>
+        </div>
 
-                <div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">Seanslar Detayları</h2>
-                  </div>
-                  <div className="card-body px-0">
-             <p>Seanslar detayları burada olacak</p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-                
-                <div className="flex w-full justify-end">
-                <a className="btn btn-primary btn-dm  float-right w-fit">Ödev Ekle</a>
+        {/* Notes */}
+        <div className="card bg-base-100 shadow-lg p-6">
+          <h3 className="font-bold text-lg mb-4">Notes</h3>
+          <textarea
+            className="textarea textarea-bordered w-full"
+            placeholder="Type some note"
+          ></textarea>
+          <button className="btn btn-secondary mt-4">Save note</button>
+        </div>
+      </div>
 
-                </div>
-                
-                  </div>
-                </div>
-              </div>
-
-</div>                <div className="w-1/3">
-<div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">Eşleşme Formu</h2>
-                  </div>
-                  <div className="card-body px-0">
-             <p>Seanslar detayları burada olacak</p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-         
-                
-           
-                
-                  </div>
-                </div>
-                </div>
-                </div>
-           
-            </div>
-          </div>
+      <div className="mt-8">
+        <button className="btn btn-primary">View Order Tracking</button>
+      </div>
+    </div>
         </div>
       </main>
     </>

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import {
   FaBox,
   FaEllipsisV,
@@ -28,79 +28,94 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
- const Page = () => {
-  const [pharmacy, setPharmacy] = useState<any>({
-    city:"66e032697696fab6551805b2"
-  });
-  const [image, setImage] = useState<File | null>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [loading, setLoading] = useState(false);
+import { useParams } from "next/navigation";
+const Page = () => {
+  const [pharmacy, setPharmacy] = useState<any>();
+  const [citiesList, setCitiesList] = useState<any>([]);
   const [areas, setAreas] = useState<any>([]);
+  const [orders, setOrders] = useState<any>([]);
 
-  const handleImageChange = async (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setLoading(true);
-    const file = event.target.files && event.target.files[0];
-    setFile(file);
-    console.log("Logo:", file);
-    if (file) {
-      var FileDateString = "images/pharmacies" + Date.now().toString() + "_" + file.name;
-
-      try {
-        const result = await uploadData({
-          key: FileDateString,
-
-          data: file,
-
-          options: {
-            accessLevel: "guest", // defaults to `guest` but can be 'private' | 'protected' | 'guest'
-
-            //   onProgress // Optional progress callback.
-          },
-        }).result;
-
-        console.log("Succeeded: ", result);
-        setPharmacy({ ...pharmacy, img: result.key });
-
-        setLoading(false);
-      } catch (error) {
-        console.log("Error : ", error);
-        setLoading(false);
-      }
-    } else {
-      console.log("Failed uploading");
-      setLoading(false);
-    }
-  };
-
+  const [loading, setLoading] = useState(false);
+  const { id } = useParams();
 
   useEffect(() => {
-    try{
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          { pharmacyId: id }
+        )
+        .then((response) => {
+          console.log(response.data.body[0]);
+          setOrders(response.data.body);
 
-    
-    setLoading(true);
-    axios
-      .post("https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/brands/areas/getareas")
-      .then((response) => {
-        console.log("response.data.body");
-        console.log(response.data.body);
-        setAreas(response.data.body);
-        setLoading(false);
-      });
-    }catch(error){
-      console.log(error);
-      setLoading(false);
+          setLoading(false);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
+          { id: id }
+        )
+        .then((response) => {
+          console.log(response.data.body[0]);
+          setPharmacy(response.data.body[0]);
+
+          setLoading(false);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
+        )
+        .then((response) => {
+          console.log(response.data.body);
+          setCitiesList(response.data.body);
+
+          setLoading(false);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/areas/getareas"
+        )
+        .then((response) => {
+          console.log(response.data.body);
+          setAreas(response.data.body);
+
+          setLoading(false);
+        });
+    } catch (error) {
+      console.error(error);
     }
   }, []);
 
   var savehandler = async () => {
+    setLoading(true);
     console.log("customer", pharmacy);
     try {
       try {
-        const response = await axios.post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/pharmacies",
-          pharmacy,
+        const response = await axios.put(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories",
+          { _id: id, data: pharmacy },
           {
             headers: {
               "Content-Type": "application/json",
@@ -109,6 +124,8 @@ import User from "@/models/User";
         );
         console.log(response.data);
         if (response.data.statusCode !== 200) {
+          setLoading(false);
+
           Swal.fire({
             title: "Error",
             text: "An error occured",
@@ -117,6 +134,8 @@ import User from "@/models/User";
           });
           return;
         } else {
+          setLoading(false);
+
           Swal.fire({
             title: "Success",
             text: "Item created successfully",
@@ -124,15 +143,19 @@ import User from "@/models/User";
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/pharmacies";
+              window.location.href = "/panel/categories";
             }
           });
         }
       } catch (error) {
+        setLoading(false);
+
         console.error(error);
         console.log(error);
       }
     } catch (error) {
+      setLoading(false);
+
       Swal.fire({
         title: "Error",
         text: "An error occured",
@@ -143,140 +166,110 @@ import User from "@/models/User";
   };
 
   if (loading) {
-    <div className="flex w-full h-screen justify-center items-center  "><span className="loading loading-ring loading-lg text-primary "></span></div>
-  
+    <div className="flex w-full h-screen justify-center items-center  ">
+      <span className="loading loading-ring loading-lg text-primary "></span>
+    </div>;
   }
-  
 
   return (
     <>
-
-                  
-
       <main className="drawer-content">
         <div className="flex flex-col  w-screen sm:w-full p-10">
-          <div className="flex flex-row w-full   justify-between  my-10 ">
-            <div>
-              <h2 className="card-title">
-                <a className="link-hover link text-4xl">New Pharmacy</a>
-              </h2>
-            </div>
-          </div>
-          <div className="flex flex-col space-y-10">
-            <div className=" ">
-              <div className="sm:card-body flex-col  ">
-                <div className="flex  space-y-10 flex-col w-full">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                      Title (Ar)
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={pharmacy?.title}
-                        onChange={(e) =>
-                          setPharmacy({ ...pharmacy, nameAr: e.target.value })
-                        }
-                      />{" "}
+          <div className=" flex w-full">
+            <div className="flex flex-col space-y-10 w-full">
+              <div className="w-full ">
+                <div className="sm:card-body flex-col w-full  ">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
+                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 w-full">
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg font-normal">
+                          Title (Ar)
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg "
+                          value={pharmacy?.nameAr}
+                          onChange={(e) =>
+                            setPharmacy({ ...pharmacy, nameAr: e.target.value })
+                          }
+                        />{" "}
+                      </div>
                     </div>
-               
-
-             
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                      Title (En)
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={pharmacy?.title}
-                        onChange={(e) =>
-                          setPharmacy({ ...pharmacy, nameEn: e.target.value })
-                        }
-                      />{" "}
+                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg font-normal">
+                          Title (En)
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={pharmacy?.nameEn}
+                          onChange={(e) =>
+                            setPharmacy({ ...pharmacy, nameEn: e.target.value })
+                          }
+                        />{" "}
+                      </div>
                     </div>
-               
 
-             
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                 City 
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value='Baghdad'
-          
-                        
-                    
-                      />{" "}
+                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg font-normal">City</h2>
+                        <select
+                          className="input input-bordered w-full max-w-lg"
+                          value={pharmacy?.city}
+                          onChange={(e) =>
+                            setPharmacy({ ...pharmacy, city: e.target.value })
+                          }
+                        />
+                      </div>
                     </div>
-               
 
-             
-                  </div>
-
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-            Area
-                      </h2>
-                      
-                      <select                         className="input input-bordered w-full max-w-lg"
-
-                      onClick={
-                        (e:any)=>{
-                         setPharmacy({ ...pharmacy, area: e.target.value })
-                        }
-                      } >
-                        <option value='' disabled >Select Area</option>
-                        {areas.map((item:any,index:any)=>(
-                          <option key={index} value={item._id} >{item.name_en}</option>
-                        ))}
-                    
-                      </select>
+                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg font-normal">Area</h2>
+                        <select
+                          className="input input-bordered w-full max-w-lg"
+                          value={pharmacy?.area}
+                          onChange={(e) =>
+                            setPharmacy({ ...pharmacy, area: e.target.value })
+                          }
+                        />
+                      </div>
                     </div>
-               
-
-             
                   </div>
-
-
-
-               
                 </div>
               </div>
             </div>
-
-            <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
-              <Link
-                href={"/panel/sliders"}
-                className="btn btn-outline w-full sm:btn-wide "
-              >
-                Cancels
-              </Link>
-              <button
-                onClick={() => savehandler()}
-                className="btn btn-primary w-full sm:btn-wide" disabled={loading}
-              >
-                Save
-              </button>
-            </div>
           </div>
+
+           <div role="tablist" className="tabs tabs-bordered">
+            <a role="tab" className="tab">
+              Tab 1
+            </a>
+            <a role="tab" className="tab tab-active">
+              Tab 2
+            </a>
+            <a role="tab" className="tab">
+              Tab 3
+            </a>
+          </div>
+        </div>
+        <div className="sm:card-body flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
+          <Link
+            href={"/panel/sliders"}
+            className="btn btn-outline w-full sm:btn-wide "
+          >
+            Cancels
+          </Link>
+          <button
+            onClick={() => savehandler()}
+            className="btn btn-primary w-full sm:btn-wide"
+            disabled={loading}
+          >
+            Save
+          </button>
         </div>
       </main>
     </>

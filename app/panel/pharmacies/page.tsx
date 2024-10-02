@@ -2,7 +2,8 @@
 import axios from 'axios';
  import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
-import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { FaEllipsisV, FaInfo, FaPlus, FaSearch, FaTrash } from 'react-icons/fa'
+import Swal from 'sweetalert2';
 
  
 const Page = () => {
@@ -10,7 +11,7 @@ const Page = () => {
 
 	useEffect(() => {
 	 axios.post('https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies').then((response) => {
- 
+ console.log('pharmacies:',response.data.body )	
 		setBlogsList( response.data.body) ;
 	}
 	);
@@ -55,7 +56,8 @@ const Page = () => {
 								<tr>
 								<th> Title</th>
 								<th> Address</th>
-					 
+								<th> -</th>
+				 
 					 
 							 
 									<th></th>
@@ -71,6 +73,55 @@ const Page = () => {
 <td>
 {item.nameEn} - {item.nameAr}
 </td>	
+
+<td>
+{item.cities[0].nameEn} - {item.areas[0].nameEn}
+</td>	
+<td className='flex space-x-1'>
+<Link
+
+		href={`/panel/pharmacies/${item.id}`}
+		className="btn btn-outline rounded-sm btn-xs"
+	  >
+	<FaInfo />
+	  </Link>
+	  <button onClick={()=>{
+		try{
+		axios.put('https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/pharmacies/',{id:item.id}).then((response) => {
+			console.log('pharmacies:',response.data.body )
+			setBlogsList( response.data.body) ;
+			Swal.fire(
+							'Deleted!',
+							'Your file has been deleted.',
+							'success'
+						  )
+
+		},(error)=>{
+			console.log('error:',error )
+			Swal.fire(
+				'Error!',
+				'An error occured',
+				'error'
+			  )
+		}
+		);
+	}catch(error){
+		console.error(error);
+		Swal.fire
+		(
+			'Error!',
+			'An error occured',
+			'error'
+		)
+		
+	}
+
+	  }} className="btn btn-outline rounded-sm btn-xs">
+														<FaTrash />
+													</button>
+</td>
+
+
  
 {/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
 

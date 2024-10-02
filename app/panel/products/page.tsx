@@ -3,6 +3,7 @@ import axios from 'axios';
  import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
 import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { format } from 'date-fns';
 
  
 const Page = () => {
@@ -19,6 +20,11 @@ const Page = () => {
 	}
 	, []);
  
+	const formatDate = (dateString:any) => {
+		const date = new Date(dateString);
+		return format(date, 'dd.MM.yyyy - H:mm ');
+	  };
+
   return (
 <>
 
@@ -55,9 +61,11 @@ const Page = () => {
 						<table className="table ">
 							<thead>
 								<tr>
-									<th> Title</th>
-									<th>Category</th>
-									<th>Created Date</th>
+								<th> </th>
+								<th> Title</th>
+								<th>Brand</th>
+								<th>Category</th>
+									{/* <th>Created Date</th> */}
 									<th>Status</th>
 									<th></th>
 									<th></th>
@@ -76,33 +84,21 @@ const Page = () => {
 {item.title}
 </td>	
 <td>
-{item.category.nameEn}
+{item.brands[0].nameEn}
+</td><td>
+{item.category[0].nameEn}
 </td>
-<td>
-{item.createdAt}
-</td>
-<td> {item.isActive ? 'Active' : 'Pasif'}</td>
+{/* <td>
+{ formatDate(item.createdAt)}
+</td> */}
+<td > <a href="#" className='badge badge-success badge-md rounded-sm'>{item.isActive ? '' : 'Active'}</a> </td>
 {/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
 
 </tr> 
 
             
                    ))}
-							{/* <tr>
-									<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
-  <div className="bg-secondary text-primary rounded-md w-8">
-    <span>SY</span>
-  </div>
-</div> İrem Nur</div></td>
-									<td>Erenel</td>
-									<td>
-									eiremnur28@gmail.com
-									</td>
-									<td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
-
-<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
-
-								</tr> */}
+						 
 							
 							</tbody>
 						</table>

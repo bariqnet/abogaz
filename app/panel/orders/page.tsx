@@ -3,19 +3,27 @@ import axios from 'axios';
  import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
 import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { format } from 'date-fns';
+import { Router } from 'next/router';
 
  
 const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
-	 axios.get('https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/blogs').then((response) => {
-		console.log(JSON.parse(response.data.body) )
-		setBlogsList(JSON.parse(response.data.body) );
+	 axios.post('https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/orders/getorders').then((response) => {
+		console.log('orders:',response.data.body )
+		setBlogsList(response.data.body );
 	}
 	);
 	}
 	, []);
+
+	const formatDate = (dateString:any) => {
+		const date = new Date(dateString);
+		return format(date, 'dd.MM.yyyy - H:mm ');
+	  };
+
  
   return (
 <>
@@ -69,40 +77,32 @@ const Page = () => {
 							<tbody>
 							{blogsList.map((item: any,index:any) => (
 
-<tr key={index}>
+<tr key={index} onClick={()=>window.location.href='/panel/orders/'+item._id}>
 	
 	
+<td>
+{item.no}
+</td>
 <td>
 {item.title}
 </td>	
 <td>
-{item.category}
+{item.address}
 </td>
 <td>
-{item.createdAt}
+{item.pharmacies.length > 0 ? item.pharmacies[0].nameEn : 'No Pharmacy'}
 </td>
 <td> {item.isActive ? 'Active' : 'Pasif'}</td>
 {/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
 
+<td>{item.address}</td>
+<td><div className='badge badge-primary rounded-md text-xs'>{item.status}</div></td>
+<td>{formatDate(item.createdAt)}</td>
 </tr> 
 
             
                    ))}
-							{/* <tr>
-									<td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
-  <div className="bg-secondary text-primary rounded-md w-8">
-    <span>SY</span>
-  </div>
-</div> İrem Nur</div></td>
-									<td>Erenel</td>
-									<td>
-									eiremnur28@gmail.com
-									</td>
-									<td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
-
-<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
-
-								</tr> */}
+							
 							
 							</tbody>
 						</table>

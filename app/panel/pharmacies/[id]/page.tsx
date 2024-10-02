@@ -1,125 +1,333 @@
-import React from "react";
-import { FaArrowAltCircleLeft, FaEllipsisV, FaSearch } from "react-icons/fa";
-import { Amplify } from "aws-amplify";
-import config from '../../../aws-exports';
-Amplify.configure(config,{ ssr: true });
+"use client";
+import Link from "next/link";
+import React, { use, useEffect, useState } from "react";
+import {
+  FaBox,
+  FaEllipsisV,
+  FaGlobe,
+  FaMapMarked,
+  FaMapPin,
+  FaPhone,
+  FaPhoneAlt,
+  FaPlus,
+  FaRegAddressBook,
+  FaRegAddressCard,
+  FaRegBookmark,
+  FaRegEnvelope,
+  FaRegMap,
+  FaRegUser,
+  FaSearch,
+  FaSuitcase,
+  FaUser,
+  FaUserAlt,
+} from "react-icons/fa";
+import { format } from 'date-fns';
+import { Editor } from "@tinymce/tinymce-react";
 
+import { uploadData } from "aws-amplify/storage";
 
+import Swal from "sweetalert2";
+import axios from "axios";
+import User from "@/models/User";
+import { useParams } from "next/navigation";
 const Page = () => {
+  const [pharmacy, setPharmacy] = useState<any>();
+  const [citiesList, setCitiesList] = useState<any>([]);
+  const [areas, setAreas] = useState<any>([]);
+  const [orders, setOrders] = useState<any>([]);
+
+  const [loading, setLoading] = useState(false);
+  const { id } = useParams();
+
+  useEffect(() => {
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          { pharmacyId: id }
+        )
+        .then((response) => {
+          console.log(response.data.body[0]);
+          setOrders(response.data.body);
+
+          setLoading(false);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
+          { id: id }
+        )
+        .then((response) => {
+          console.log(response.data.body[0]);
+          setPharmacy(response.data.body[0]);
+
+          setLoading(false);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
+        )
+        .then((response) => {
+          console.log(response.data.body);
+          setCitiesList(response.data.body);
+
+          setLoading(false);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      axios
+        .post(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/areas/getareas"
+        )
+        .then((response) => {
+          console.log(response.data.body);
+          setAreas(response.data.body);
+
+          setLoading(false);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+  var savehandler = async () => {
+    setLoading(true);
+    console.log("customer", pharmacy);
+    try {
+      try {
+        const response = await axios.put(
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories",
+          { _id: id, data: pharmacy },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        console.log(response.data);
+        if (response.data.statusCode !== 200) {
+          setLoading(false);
+
+          Swal.fire({
+            title: "Error",
+            text: "An error occured",
+            icon: "error",
+            confirmButtonText: "Ok",
+          });
+          return;
+        } else {
+          setLoading(false);
+
+          Swal.fire({
+            title: "Success",
+            text: "Item created successfully",
+            icon: "success",
+            confirmButtonText: "Ok",
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = "/panel/categories";
+            }
+          });
+        }
+      } catch (error) {
+        setLoading(false);
+
+        console.error(error);
+        console.log(error);
+      }
+    } catch (error) {
+      setLoading(false);
+
+      Swal.fire({
+        title: "Error",
+        text: "An error occured",
+        icon: "error",
+        confirmButtonText: "Ok",
+      });
+    }
+  };
+
+  const formatDate = (dateString:any) => {
+    const date = new Date(dateString);
+    return format(date, 'dd.MM.yyyy - H:mm ');
+  };
+
+
+  if (loading) {
+    <div className="flex w-full h-screen justify-center items-center  ">
+      <span className="loading loading-ring loading-lg text-primary "></span>
+    </div>;
+  }
+
   return (
     <>
       <main className="drawer-content">
         <div className="flex flex-col  w-screen sm:w-full p-10">
-          <div className="card bg-white p-5">
-            <div className="card-title">
-              <div className="flex space-x-1 items-baseline">
-                <div className="text-lg text-gray-500">
-                  <FaArrowAltCircleLeft></FaArrowAltCircleLeft>
-                </div>
-                <h2 className="card-title">
-                  <a className="link-hover link text-2xl">Danışanlarım</a>
-                </h2>
-              </div>
-            </div>
-            <div className="card-body ">
-                <div className="flex w-full space-x-5">
-                <div className="flex flex-col w-2/3 space-y-5">
-                <div className="flex space-x-5">
-                <div className="avatar">
-                  <div className="w-44 rounded-3xl ">
-                    <img src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
-                  </div>
-                </div>
+          <div className=" flex w-full">
+            <div className="flex flex-col space-y-10 w-full">
+              <div className="w-full ">
+                <div className="sm:card-body flex-col w-full  ">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
+                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 w-full">
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg font-normal">
+                          Title (Ar)
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg "
+                          value={pharmacy?.nameAr}
+                          onChange={(e) =>
+                            setPharmacy({ ...pharmacy, nameAr: e.target.value })
+                          }
+                        />{" "}
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg font-normal">
+                          Title (En)
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={pharmacy?.nameEn}
+                          onChange={(e) =>
+                            setPharmacy({ ...pharmacy, nameEn: e.target.value })
+                          }
+                        />{" "}
+                      </div>
+                    </div>
 
-                <div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">İrem Nur Erenel</h2>
-                  </div>
-                  <div className="card-body px-0">
-                    <div className="flex flex-col space-y-2">
-                      <div>
-                        <div className="flex space-x-5">
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/ageIcon.svg"></img>
+                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg font-normal">City</h2>
+                        <select
+                          className="input input-bordered w-full max-w-lg"
+                          value={pharmacy?.city}
+                          onChange={(e) =>
+                            setPharmacy({ ...pharmacy, city: e.target.value })
+                          }
+                        />
+                      </div>
+                    </div>
 
-                            <h2 className="text-lg">23</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/femaleIcon.svg"></img>
-
-                            <h2 className="text-lg">Kadın</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/uniIcon.svg"></img>
-
-                            <h2 className="text-lg">Lisans</h2>
-                          </div>
-                          <div className="flex space-x-2">
-                            <img src="/admin/icons/jobIcon.svg"></img>
-
-                            <h2 className="text-lg">Tasarımcı</h2>
-                          </div>
-                        </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg font-normal">Area</h2>
+                        <select
+                          className="input input-bordered w-full max-w-lg"
+                          value={pharmacy?.area}
+                          onChange={(e) =>
+                            setPharmacy({ ...pharmacy, area: e.target.value })
+                          }
+                        />
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <br />
-              <div className="flex space-x-5">
-              <div className="card-bordered px-10 py-5 border-gray-200 rounded-3xl h-fit w-1/4">
-                  <div className="card-title px-">
-                    <h2 className="text-2xl">Seanslar </h2>
-                  </div>
-             <div className=" card-body px-0 flex flex-col space-y-2 font-bold">
-             <a href="#">01.01.2024</a>
-                  <a href="#">01.01.2024</a>
-                  <a href="#">01.01.2024</a>
-                  <a href="#" className="text-primary ">01.01.2024 </a>
-                  <a href="#">01.01.2024</a>      <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>     <a href="#">01.01.2024</a>
-             </div>
-         
-                </div>
-
-                <div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">Seanslar Detayları</h2>
-                  </div>
-                  <div className="card-body px-0">
-             <p>Seanslar detayları burada olacak</p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-                
-                <div className="flex w-full justify-end">
-                <a className="btn btn-primary btn-dm  float-right w-fit">Ödev Ekle</a>
-
-                </div>
-                
-                  </div>
-                </div>
-              </div>
-
-</div>                <div className="w-1/3">
-<div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
-                  <div className="card-title">
-                    <h2 className="text-2xl">Eşleşme Formu</h2>
-                  </div>
-                  <div className="card-body px-0">
-             <p>Seanslar detayları burada olacak</p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-             <p>Lorem ipsum dolor sit amet consectetur. Sed nunc scelerisque quis convallis. Magna sagittis commodo arcu pellentesque mauris lobortis arcu leo. Sed risus diam eleifend sagittis tellus. Arcu nisl facilisis lectus lorem vulputate ultricies. Amet sit hendrerit duis pellentesque. </p>
-         
-                
-           
-                
-                  </div>
-                </div>
-                </div>
-                </div>
-           
             </div>
           </div>
+
+          <div className="divider"></div>
+        
+          <section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
+				
+        <div className="overflow-x-auto">
+          <table className="table ">
+            <thead>
+              <tr>
+                <th> No.</th>
+        
+                <th>Customer Name</th>
+                 <th>Total Price</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Created Date</th>
+
+                <th></th>
+
+              </tr>
+              </thead>
+            <tbody>
+            {orders.map((item: any,index:any) => (
+
+<tr key={index}>
+
+
+<td>
+{item.title}
+</td>	
+<td>
+{item.category}
+</td>
+ 
+<td> {item.isActive ? 'Active' : 'Pasif'}</td>
+{/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
+
+</tr> 
+
+          
+                 ))}
+            {/* <tr>
+                <td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
+<div className="bg-secondary text-primary rounded-md w-8">
+  <span>SY</span>
+</div>
+</div> İrem Nur</div></td>
+                <td>Erenel</td>
+                <td>
+                eiremnur28@gmail.com
+                </td>
+                <td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
+
+<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
+
+              </tr> */}
+            
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+        </div>
+        <div className="sm:card-body flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
+          <Link
+            href={"/panel/sliders"}
+            className="btn btn-outline w-full sm:btn-wide "
+          >
+            Cancels
+          </Link>
+          <button
+            onClick={() => savehandler()}
+            className="btn btn-primary w-full sm:btn-wide"
+            disabled={loading}
+          >
+            Save
+          </button>
         </div>
       </main>
     </>
