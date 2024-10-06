@@ -1,15 +1,20 @@
-'use client';
+"use client";
 import React, { use, useEffect, useState } from "react";
-import { FaArrowAltCircleLeft, FaCalendar, FaEllipsisV, FaSearch } from "react-icons/fa";
+import {
+  FaArrowAltCircleLeft,
+  FaCalendar,
+  FaEllipsisV,
+  FaPrint,
+  FaSearch,
+} from "react-icons/fa";
 import { Amplify } from "aws-amplify";
-import config from '../../../aws-exports';
+import config from "../../../aws-exports";
 import { useParams } from "next/navigation";
- 
-import { format } from 'date-fns';
+
+import { format } from "date-fns";
 import axios from "axios";
 
-Amplify.configure(config,{ ssr: true });
-
+Amplify.configure(config, { ssr: true });
 
 const Page = () => {
   const { id } = useParams();
@@ -23,148 +28,156 @@ const Page = () => {
           { id: id }
         )
         .then((response) => {
-          console.log('orders:',response.data.body[0] );
+          console.log("orders:", response.data.body[0]);
           setOrder(response.data.body[0]);
         });
     } catch (error) {
       console.error(error);
     }
+  }, [id]);
 
-  }
-  , [id]);
-
-  const formatDate = (dateString:any) => {
-		const date = new Date(dateString);
-		return format(date, 'dd.MM.yyyy - H:mm ');
-	  };
+  const formatDate = (dateString: any) => {
+    const date = new Date(dateString);
+    return format(date, "dd.MM.yyyy - H:mm ");
+  };
 
   return (
     <>
       <main className="drawer-content">
         <div className="flex flex-col   w-screen sm:w-full p-10 space-y-5">
-        <div className="p-8">
-      {/* Order Info */}
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h2 className="text-xl font-semibold">Order ID: 3453012</h2>
-          <p className="text-gray-500">Wed, Aug 13, 2022, 4:34PM</p>
-        </div>
-        <button className="btn btn-primary">Change status</button>
-      </div>
+          <div className="p-8 flex flex-col space-y-5">
+            {/* Order Info */}
+            <div className="flex justify-between items-center mb-6">
+              <div>
+                <h2 className="text-xl font-semibold text-primary">
+                  Order Details
+                </h2>
+                <p className="text-gray-500">Wed, Aug 13, 2022, 4:34PM</p>
+              </div>
+              <button className="btn btn-primary btn-outline">
+                <FaPrint></FaPrint> Print Invoice
+              </button>
+            </div>
 
-      {/* Main Information */}
-      <div className="grid grid-cols-3 gap-8 mb-8">
-        {/* Customer Info */}
-        <div className="card bg-base-100 shadow-lg p-6">
-          <h3 className="font-bold text-lg mb-4">Customer</h3>
-          <p>John Alexander</p>
-          <p>alex@example.com</p>
-          <p>+998 99 22123456</p>
-          <a href="#" className="text-primary">View profile</a>
-        </div>
+            <div className="flex flex-col  w-full bg-white p-8 rounded-lg shadow-sm space-y-5">
+              <h2 className="font-bold">Order information </h2>
 
-        {/* Order Info */}
-        <div className="card bg-base-100 shadow-lg p-6">
-          <h3 className="font-bold text-lg mb-4">Order Info</h3>
-          <p>Shipping: Fargo express</p>
-          <p>Pay method: Card</p>
-          <p>Status: New</p>
-          <a href="#" className="text-primary">Download info</a>
-        </div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
+                <div className="flex flex-col w-full space-y-2">
+                  <h2>order No.</h2>
+                  <input
+                    type="text"
+                    className="input input-bordered rounded-none bordered max-w-xs "
+                    value={order.id}
+                  />
+                </div>
 
-        {/* Delivery Info */}
-        <div className="card bg-base-100 shadow-lg p-6">
-          <h3 className="font-bold text-lg mb-4">Deliver to</h3>
-          <p>City: Tashkent, Uzbekistan</p>
-          <p>Block A, House 123, Floor 2</p>
-          <p>Po Box 10000</p>
-          <a href="#" className="text-primary">View profile</a>
-        </div>
-      </div>
+                <div className="flex flex-col w-full space-y-2">
+                  <h2>Customer Name</h2>
+                  <input
+                    type="text"
+                    className="input input-bordered rounded-none bordered max-w-xs "
+                    value={order.id}
+                  />
+                </div>
 
-      {/* Product Details */}
-      <div className="overflow-x-auto">
-        <table className="table w-full">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Unit Price</th>
-              <th>Quantity</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>T-shirt blue, XXL size</td>
-              <td>$44.25</td>
-              <td>2</td>
-              <td>$99.50</td>
-            </tr>
-            <tr>
-              <td>Winter jacket for men</td>
-              <td>$7.50</td>
-              <td>2</td>
-              <td>$15.00</td>
-            </tr>
-            <tr>
-              <td>Jeans wear for men</td>
-              <td>$43.50</td>
-              <td>2</td>
-              <td>$102.04</td>
-            </tr>
-            <tr>
-              <td>Product name color and size</td>
-              <td>$99.00</td>
-              <td>3</td>
-              <td>$297.00</td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <td colSpan={3} className="text-right font-bold">Subtotal:</td>
-              <td>$973.35</td>
-            </tr>
-            <tr>
-              <td colSpan={3}  className="text-right font-bold">Shipping cost:</td>
-              <td>$10.00</td>
-            </tr>
-            <tr>
-              <td colSpan={3} className="text-right font-bold">Grand total:</td>
-              <td>$983.00</td>
-            </tr>
-            <tr>
-              <td colSpan={3} className="text-right font-bold">Status:</td>
-              <td className="text-green-500">Payment done</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+                <div className="flex flex-col w-full space-y-2">
+                  <h2>Pharmacy</h2>
+                 
+                  <h2>{order.pharmacies&& order.pharmacies.length > 0 ? order.pharmacies[0].nameEn : 'No Pharmacy'}
+                  </h2>
 
-      {/* Payment Info and Notes */}
-      <div className="grid grid-cols-2 gap-8 mt-8">
-        {/* Payment Info */}
-        <div className="card bg-base-100 shadow-lg p-6">
-          <h3 className="font-bold text-lg mb-4">Payment Info</h3>
-          <p>Master Card **** **** 4768</p>
-          <p>Business name: Grand Market LLC</p>
-          <p>Phone: +1 (800) 555-154-52</p>
-        </div>
+                </div>
 
-        {/* Notes */}
-        <div className="card bg-base-100 shadow-lg p-6">
-          <h3 className="font-bold text-lg mb-4">Notes</h3>
-          <textarea
-            className="textarea textarea-bordered w-full"
-            placeholder="Type some note"
-          ></textarea>
-          <button className="btn btn-secondary mt-4">Save note</button>
-        </div>
-      </div>
+                <div className="flex flex-col w-full space-y-2">
+                  <h2>Total Price</h2>
+                  <input
+                    type="text"
+                    className="input input-bordered rounded-none bordered max-w-xs "
+                    value={order.id}
+                  />
+                </div>
 
-      <div className="mt-8">
-        <button className="btn btn-primary">View Order Tracking</button>
-      </div>
-    </div>
+                <div className="flex flex-col w-full col-span-4 space-y-2">
+                  <h2>Address</h2>
+                  <textarea
+                    className="input input-bordered rounded-none bordered  w-full"
+                    value={order.id}
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full"></div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
+                <div className="flex flex-col w-full space-y-2">
+                  <h2>Status</h2>
+                  <h2>{ order.status}</h2>
+
+                </div>
+
+                <div className="flex flex-col w-full space-y-2">
+                  <h2>Payment Type</h2>
+                  <h2>{ order.paymentType}</h2>
+
+                </div>
+
+                <div className="flex flex-col w-full space-y-2">
+                  <h2>Created Date</h2>
+                  <h2>{ order.createdAt}</h2>
+
+                </div>
+
+                <div className="flex flex-col w-full space-y-2">
+                  <h2>Expected Delivery Date</h2>
+                 <h2>{ order.createdAt}</h2>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col  w-full bg-white p-8 rounded-lg shadow-sm space-y-5">
+              <h2 className="font-bold">Order Details </h2>
+
+              <table className="table table-zebra w-full">
+                <thead>
+                  {order.items &&
+                    order.items.map((product: any, index: number) => (
+                      <tr key={index}>
+                        <td>{product.name}</td>
+                        <td>{product.quantity}</td>
+                        <td>{product.price}</td>
+                        <td>{product.total}</td>
+                      </tr>
+                    ))}
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Product Name</td>
+                    <td>1</td>
+                    <td>100</td>
+                    <td>100</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="flex flex-col  w-full bg-white p-8 rounded-lg shadow-sm space-y-5">
+              <h2 className="font-bold">Customer Notes</h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
+                <div className="flex flex-col w-full col-span-4 space-y-2">
+                  <textarea
+                    className="input input-bordered rounded-none bordered  w-full"
+                    value={order.id}
+                  />  
+                </div>
+              </div>
+            </div>
+
+            <div className=" w-full flex space-x-5   justify-end">
+            <button className="btn btn-wide btn-outline">cancel</button>
+            <button className="btn btn-wide btn-primary">Save</button>
+              
+                    
+            </div>
+          </div>
         </div>
       </main>
     </>

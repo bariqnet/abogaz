@@ -40,6 +40,15 @@ const Page = () => {
   const { id } = useParams();
 
   useEffect(() => {
+    axios.post('https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies',{id:id}).then((response) => {
+  console.log('pharmacies:',response.data.body [0])	
+     setPharmacy( response.data.body[0]) ;
+   }
+   );
+   }
+   , [id]);
+
+  useEffect(() => {
     try {
       axios
         .post(
@@ -82,7 +91,7 @@ const Page = () => {
           "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
         )
         .then((response) => {
-          console.log(response.data.body);
+          console.log('cities',response.data.body);
           setCitiesList(response.data.body);
 
           setLoading(false);
@@ -96,10 +105,10 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/areas/getareas"
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/brands/areas/getareas"
         )
         .then((response) => {
-          console.log(response.data.body);
+          console.log('area',response.data.body);
           setAreas(response.data.body);
 
           setLoading(false);
@@ -115,7 +124,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.put(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories",
+          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/pharmacies",
           { _id: id, data: pharmacy },
           {
             headers: {
@@ -144,7 +153,7 @@ const Page = () => {
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = "/panel/categories";
+              window.location.href = "/panel/pharmacies";
             }
           });
         }
@@ -229,7 +238,12 @@ const Page = () => {
                           onChange={(e) =>
                             setPharmacy({ ...pharmacy, city: e.target.value })
                           }
-                        />
+                        >
+                          <option value="">Select City</option>
+                          {citiesList.map((item: any) => (
+                            <option value={item._id}>{item.nameEn}</option>
+                          ))}
+                        </select>
                       </div>
                     </div>
 
@@ -242,7 +256,12 @@ const Page = () => {
                           onChange={(e) =>
                             setPharmacy({ ...pharmacy, area: e.target.value })
                           }
-                        />
+                        >
+                          <option value="">Select Area</option>
+                          {areas.map((item: any) =>  (
+                            <option value={item._id}>{item.name_en}</option>
+                          ))}
+                        </select>
                       </div>
                     </div>
                   </div>
@@ -253,64 +272,7 @@ const Page = () => {
 
           <div className="divider"></div>
         
-          <section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
-				
-        <div className="overflow-x-auto">
-          <table className="table ">
-            <thead>
-              <tr>
-                <th> No.</th>
-        
-                <th>Customer Name</th>
-                 <th>Total Price</th>
-                <th>Address</th>
-                <th>Status</th>
-                <th>Created Date</th>
-
-                <th></th>
-
-              </tr>
-              </thead>
-            <tbody>
-            {orders.map((item: any,index:any) => (
-
-<tr key={index}>
-
-
-<td>
-{item.title}
-</td>	
-<td>
-{item.category}
-</td>
  
-<td> {item.isActive ? 'Active' : 'Pasif'}</td>
-{/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
-
-</tr> 
-
-          
-                 ))}
-            {/* <tr>
-                <td> <div className='flex flex-row items-center '> <div className="mx-2 avatar placeholder">
-<div className="bg-secondary text-primary rounded-md w-8">
-  <span>SY</span>
-</div>
-</div> İrem Nur</div></td>
-                <td>Erenel</td>
-                <td>
-                eiremnur28@gmail.com
-                </td>
-                <td><a href='/panel/myusers/irem' className='link-primary   underline'> Detaylar</a> </td>
-
-<td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td>
-
-              </tr> */}
-            
-            </tbody>
-          </table>
-        </div>
-      </section>
 
 
         </div>

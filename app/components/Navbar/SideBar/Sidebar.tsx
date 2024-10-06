@@ -99,11 +99,20 @@ const Sidebar = () => {
         </div>
 
 
-       <ul className="menu">
+       <ul className="menu mt-10">
         {/* <li className="mx-5 text-gray-400 mt-5">Dashboard</li> */}
         <li>
             <Link  className="my-1"href="/panel/products">
 
+<img src="../../../icons/home.svg"></img>
+Home
+            </Link>
+          </li>{" "}
+
+          <li>
+            <Link  className="my-1"href="/panel/products">
+
+            <img src="../../../icons/products.svg"></img>
 
 Products
             </Link>
@@ -112,6 +121,7 @@ Products
           <li>
             <Link  className="my-1"href="/panel/orders">
 
+            <img src="../../../icons/orders.svg"></img>
 
 Orders
             </Link>
@@ -119,6 +129,7 @@ Orders
           <li>
             <Link  className="my-1"href="/panel/pharmacies">
 
+            <img src="../../../icons/pharmacy.svg"></img>
 
 Pharmacies 
             </Link>
@@ -126,6 +137,7 @@ Pharmacies
        
           <li>
             <Link  className="my-1"href="/panel/categories">
+            <img src="../../../icons/categories.svg"></img>
 
 
 Categories 
@@ -133,7 +145,7 @@ Categories
           </li>{" "}
           <li>
             <Link  className="my-1"href="/panel/brands">
-
+            <img src="../../../icons/brands.svg"></img>
 
 Brands 
             </Link>
@@ -141,6 +153,7 @@ Brands
           <li>
             <Link  className="my-1"href="/panel/brands">
 
+            <img src="../../../icons/customers.svg"></img>
 
 Customers 
             </Link>
@@ -148,6 +161,7 @@ Customers
        
           <li>
             <Link  className="my-1"href="/panel/customers">
+            <img src="../../../icons/users.svg"></img>
 
 
 Users
@@ -155,6 +169,7 @@ Users
           </li>{" "}
           <li>
             <Link  className="my-1"href="/panel/users">
+            <img src="../../../icons/contact.svg"></img>
 
 
 Contact Requests
@@ -163,12 +178,14 @@ Contact Requests
 
           <li>
             <Link  className="my-1"href="/panel/contact-requests">
+            <img src="../../../icons/email.svg"></img>
 
 Emails Subscriptions 
             </Link>     
           </li>
           <li>
             <Link  className="my-1"href="/panel/settings">
+            <img src="../../../icons/home.svg"></img>
 
 Settings            </Link>     
           </li>

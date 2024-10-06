@@ -84,15 +84,14 @@ const Page = () => {
 {item.no}
 </td>
 <td>
-{item.title}
+{item.customers}
 </td>	
-<td>
-{item.address}
-</td>
+
 <td>
 {item.pharmacies.length > 0 ? item.pharmacies[0].nameEn : 'No Pharmacy'}
 </td>
-<td> {item.isActive ? 'Active' : 'Pasif'}</td>
+<td> {item.totalPrice}</td>
+
 {/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
 
 <td>{item.address}</td>
