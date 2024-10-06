@@ -240,8 +240,8 @@ const Page = () => {
                           }
                         >
                           <option value="">Select City</option>
-                          {citiesList.map((item: any) => (
-                            <option value={item._id}>{item.nameEn}</option>
+                          {citiesList.map((item: any,index:any) =>  (
+                            <option key={index}  value={item._id}>{item.nameEn}</option>
                           ))}
                         </select>
                       </div>
@@ -258,8 +258,8 @@ const Page = () => {
                           }
                         >
                           <option value="">Select Area</option>
-                          {areas.map((item: any) =>  (
-                            <option value={item._id}>{item.name_en}</option>
+                          {areas.map((item: any,index:any) =>  (
+                            <option key={index} value={item._id}>{item.name_en}</option>
                           ))}
                         </select>
                       </div>
