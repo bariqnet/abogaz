@@ -1,0 +1,15 @@
+{
+  "staging": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-samaadmin-staging-c7a8e-authRole",
+      "UnauthRoleArn": "arn:aws:iam::025066237724:role/amplify-samaadmin-staging-c7a8e-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::025066237724:role/amplify-samaadmin-staging-c7a8e-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-samaadmin-staging-c7a8e-deployment",
+      "UnauthRoleName": "amplify-samaadmin-staging-c7a8e-unauthRole",
+      "StackName": "amplify-samaadmin-staging-c7a8e",
+      "StackId": "arn:aws:cloudformation:us-east-1:025066237724:stack/amplify-samaadmin-staging-c7a8e/b00cce40-b7a9-11ef-8866-128d8d112f9d",
+      "AmplifyAppId": "deipogco4yze5"
+    }
+  }
+}
