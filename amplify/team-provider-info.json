@@ -10,6 +10,11 @@
       "StackName": "amplify-samaadmin-staging-c7a8e",
       "StackId": "arn:aws:cloudformation:us-east-1:025066237724:stack/amplify-samaadmin-staging-c7a8e/b00cce40-b7a9-11ef-8866-128d8d112f9d",
       "AmplifyAppId": "deipogco4yze5"
+    },
+    "categories": {
+      "auth": {
+        "samaadmin": {}
+      }
     }
   }
 }
