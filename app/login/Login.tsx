@@ -31,7 +31,7 @@ const Login = () => {
 
             <label className="form-control w-full max-w-xs">
               <div className="label mb-10">
-              <img src="../../nooraliraq_logo.svg" width={250} ></img>
+              <img src="../../logo.svg" width={250} ></img>
               </div>{" "}
               <div className="label">
                 <span className="label-text font-bold text-xl">If you are a member of the dream team , please Login </span>

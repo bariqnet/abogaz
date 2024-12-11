@@ -2,7 +2,8 @@
 
 interface Product {
   _id?: string;
-  title: string;
+  nameEn: string;
+  nameAr: string;
  
   subtitleEn?: string;
   subtitleAr?: string;
@@ -13,14 +14,15 @@ interface Product {
   priceBeforeDiscount?: string;
   proPrice?: string;
   proPlusPrice?: string;
-  descriptionEn?: string;
-  descriptionAr?: string;
+  descEn?: string;
+  descAr?: string;
   instructionEn?: string;
   instructionAr?: string;
   activeIngredientsEn?: string;
   activeIngredientsAr?: string;
   catId?: string;
   subCatId?: string;
+  thirdSubCatId?: string;
   brandId?: string;
   supplierId?: string;
   img?: string[];  // Assuming `img` is an array of image URLs

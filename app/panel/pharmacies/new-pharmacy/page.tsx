@@ -42,7 +42,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
           { pharmacyId: id }
         )
         .then((response) => {
@@ -60,7 +60,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
           { id: id }
         )
         .then((response) => {
@@ -78,7 +78,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
         )
         .then((response) => {
           console.log(response.data.body);
@@ -95,7 +95,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/areas/getareas"
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/areas/getareas"
         )
         .then((response) => {
           console.log(response.data.body);
@@ -114,7 +114,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.put(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category",
           { _id: id, data: pharmacy },
           {
             headers: {

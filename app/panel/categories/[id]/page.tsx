@@ -3,8 +3,13 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import {
   FaBox,
+  FaBoxOpen,
+  FaEdit,
   FaEllipsisV,
   FaGlobe,
+  FaInfo,
+  FaList,
+  FaListOl,
   FaMapMarked,
   FaMapPin,
   FaPhone,
@@ -18,8 +23,11 @@ import {
   FaRegUser,
   FaSearch,
   FaSuitcase,
+  FaTrash,
+  FaTrashAlt,
   FaUser,
   FaUserAlt,
+  FaXing,
 } from "react-icons/fa";
 import { Editor } from "@tinymce/tinymce-react";
 
@@ -29,6 +37,7 @@ import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
 import { useParams } from "next/navigation";
+import { Router } from "next/router";
  const Page = () => {
   const [category, setCategory] = useState<any>();
   const [subList, setSubList] = useState<any>([]);
@@ -284,7 +293,7 @@ import { useParams } from "next/navigation";
 
   useEffect(() => {
     try {
-    axios.post("https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",{id:id}).then((response) => {
+    axios.post("https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",{id:id}).then((response) => {
       console.log(response.data.body[0]);
       setCategory(response.data.body[0]);
       setSubList(response.data.body[0].subCategories);
@@ -302,7 +311,7 @@ import { useParams } from "next/navigation";
     try {
       try {
         const response = await axios.post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/subcategory",
           newSubCategory,
           {
             headers: {
@@ -350,7 +359,7 @@ setOpenSubcategry(false);            }
     try {
       try {
         const response = await axios.put(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/subcategory",
           {"_id": subCategory._id,"data": subCategory},   
           {
             headers: {
@@ -400,7 +409,7 @@ setOpenSubcategryUpdate(false);      }
     try {
       try {
         const response = await axios.put(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category",
           {"_id": id,"data": category},   
           {
             headers: {
@@ -464,18 +473,18 @@ setOpenSubcategryUpdate(false);      }
 
       <main className="drawer-content">
         <div className="flex flex-col  w-screen sm:w-full p-10">
-          <div className="flex flex-row w-full   justify-between  my-10 ">
-            <div>
-            
-            </div>
+          <div className="flex flex-row w-full  text-2xl  justify-between  my-5 ">
+    
+            {category?.nameEn} - {category?.nameAr}
+    
           </div>
 
-          <div className=" flex w-full" >
+          <div className=" flex flex-col w-full" >
           <div className="flex flex-col space-y-10 w-full">
             <div className="w-full ">
               <div className="sm:card-body flex-col w-full  ">
-                <div className="flex  space-y-10 flex-col w-full">
-                <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 w-full">
+              <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 w-full">
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg font-normal">
                         
@@ -516,6 +525,48 @@ setOpenSubcategryUpdate(false);      }
              
                   </div>
 
+
+                  <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 w-full">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                      Description (Ar)
+                      </h2>
+                   <textarea
+                        placeholder="Type here"
+                        rows={3}
+                        className="textarea textarea-bordered w-full max-w-lg "
+                        value={category?.descAr}
+                        onChange={(e) =>
+                          setCategory({ ...category, descAr: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg font-normal">
+                        
+                      Description (En)
+                      </h2>
+                      <textarea
+                     
+                        placeholder="Type here"
+                   rows={3}
+                        className="textarea textarea-bordered w-full max-w-lg "
+                        value={category?.descEn}
+                        onChange={(e) =>
+                          setCategory({ ...category, descEn: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
 
                   
                   <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
@@ -560,12 +611,12 @@ setOpenSubcategryUpdate(false);      }
 
            
           </div>
-          <div className="divider divider-horizontal"></div>
+          <div className="divider "></div>
 
           <section className="flex flex-col w-full">
 
-<div className="flex w-full  justify-between">
-<h2>Sub Categories</h2>
+<div className="flex w-full  justify-between my-5">
+<h2 className="font-bold">Sub Categories</h2>
   <button onClick={()=>{setOpenSubcategry(!openSubcategry)} }className="btn btn-xs btn-primary rounded-none"><FaPlus></FaPlus> </button>
   </div>           
 
@@ -573,7 +624,7 @@ setOpenSubcategryUpdate(false);      }
 
    
 				
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto card bg-white">
           <table className="table ">
             <thead>
               <tr >
@@ -581,25 +632,116 @@ setOpenSubcategryUpdate(false);      }
          
          
              
-                <th></th>
+                <th> # </th>
 
               </tr>
               </thead>
             <tbody>
             {subList.map((item: any,index:any) => (
 
-<tr  onClick={()=>{
- 
- setSubCategory(item);
- setOpenSubcategryUpdate(true);
- 
- 
- }} key={index}>
+<tr  key={index}>
 
 
 <td>
 {item.nameEn} - {item.nameAr}
 </td>	
+<td className=" flex space-x-1">
+  <Link    href={'/panel/sub-categories/'+item._id}
+  className='link-primary'><FaList></FaList></Link>
+
+
+  <a href='#'  onClick={()=>{
+ 
+ setSubCategory(item);
+ setOpenSubcategryUpdate(true);
+ 
+ 
+ }} className='link-primary'><FaEdit></FaEdit></a>
+  <button onClick={()=>{
+
+   
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'You will not be able to recover this item!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'No, keep it'
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+
+   
+      try {
+        try {
+          console.log(    {"_id": item._id,"data": {...item,isActive:false}})
+          const response = await axios.put(
+            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+            {"_id": item._id,"data": {...item,isActive:false}},   
+            {
+              headers: {
+                "Content-Type": "application/json",
+              },
+            }
+          );
+          console.log(response.data);
+          if (response.data.statusCode !== 200) {
+            Swal.fire({
+              title: "Error",
+              text: "An error occured",
+              icon: "error",
+              confirmButtonText: "Ok",
+            });
+            return;
+          } else {
+            Swal.fire({
+              title: "Success",
+              text: "Item created successfully",
+              icon: "success",
+              confirmButtonText: "Ok",
+            }).then((result) => {
+              if (result.isConfirmed) {
+
+  // setOpenSubcategry(false);      
+  // setOpenSubcategryUpdate(false);    
+
+}
+            });
+          }
+        } catch (error) {
+          console.error(error);
+          console.log(error);
+        }
+      } catch (error) {
+        Swal.fire({
+          title: "Error",
+          text: "An error occured",
+          icon: "error",
+          confirmButtonText: "Ok",
+        });
+      }
+
+        Swal.fire(
+          'Deleted!',
+          'Your item has been deleted.',
+          'success'
+        )
+      } else if (result.dismiss === Swal.DismissReason.cancel) {
+        Swal.fire(
+          
+          'Cancelled',
+          ' ',
+          'error'
+        )
+      }
+    }
+    );
+  }}
+
+
+    
+
+   className='link-primary'><FaTrashAlt></FaTrashAlt></button>
+</td>
 
 {/* <td><a href='/panel/myusers/irem'> <FaEllipsisV></FaEllipsisV> </a></td> */}
 

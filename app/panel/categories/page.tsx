@@ -11,7 +11,7 @@ const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
-	 axios.post('https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories').then((response) => {
+	 axios.post('https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories').then((response) => {
  
 		setBlogsList( response.data.body) ;
 	}

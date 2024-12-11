@@ -9,7 +9,7 @@ const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
-	 axios.get('https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/career').then((response) => {
+	 axios.get('https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/career').then((response) => {
 		console.log(JSON.parse(response.data.body) )
 		setBlogsList(JSON.parse(response.data.body) );
 	}

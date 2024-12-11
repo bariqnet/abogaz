@@ -11,7 +11,7 @@ Amplify.configure(config,{ ssr: true });
 const inter = Plus_Jakarta_Sans({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Noor Aliraq - Admin',
+  title: 'Sama Almaram - Admin',
   description: 'Change your Comfort Zone to NoorAliraq',
   icons: {
     icon: 'fav.png',

@@ -52,7 +52,7 @@ const Sidebar = () => {
 
         axios
           .post(
-            "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/users/getusersbyid",
+            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/users/getusersbyid",
             {
               email: userAttributes.email,
             },
@@ -95,7 +95,7 @@ const Sidebar = () => {
       {/* <!-- sidebar menu --> */}
       <nav className="flex min-h-screen w-72 flex-col gap-2 overflow-y-auto bg-base-100 px-6 py-10">
         <div className="mx-4 flex items-center gap-2 font-black">
-        <img src="../../nooraliraq_logo.svg" width={150} ></img>
+        <img src="../../logo.svg" width={150} ></img>
         </div>
 
 

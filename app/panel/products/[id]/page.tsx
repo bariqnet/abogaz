@@ -36,7 +36,8 @@ const Page = () => {
   const {id} = useParams();
 
   const [product, setProduct] = useState<Product>({
-    title: "",
+    nameEn: "",
+    nameAr: "",
     subtitleEn: "",
     subtitleAr: "",
     guaranteeCount: 0,
@@ -46,8 +47,8 @@ const Page = () => {
     priceBeforeDiscount: "",
     proPrice: "",
     proPlusPrice: "",
-    descriptionEn: "",
-    descriptionAr: "",
+    descEn: "",
+    descAr: "",
     instructionEn: "",
     instructionAr: "",
     activeIngredientsEn: "",
@@ -55,11 +56,14 @@ const Page = () => {
     catId: "",
     subCatId: "",
     brandId: "",
-    supplierId: "66ddd85b60991c600aafb49a",
+    supplierId: "",
     img: [],
     isActive: false,
     depoStatus: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
     stock: 0,
+  
   });
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -68,6 +72,7 @@ const Page = () => {
   const [brandsList, setBrandsList] = useState<any[]>([]);
   const [categoriesList, setCategoriesList] = useState<any[]>([]);
   const [subCategoriesList, setSubCategoriesList] = useState<any[]>([]);
+  const [thirdSubCategoriesList, setThirdSubCategoriesList] = useState<any[]>([]);
 
   const handleImageChange = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -112,7 +117,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.put(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/products",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products",
           {"_id": id,"data": product},
           {
             headers: {
@@ -161,7 +166,7 @@ const Page = () => {
     if (id) {
       axios
         .post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
           {
             id: id,
           },
@@ -181,7 +186,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
         {
           headers: {
             "Content-Type": "application/json",
@@ -197,7 +202,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
         {
           headers: {
             "Content-Type": "application/json",
@@ -220,6 +225,20 @@ const Page = () => {
     );
   }, [product.catId]);
 
+  useEffect(() => {
+    if (subCategoriesList){
+    console.log("product.catId", product.catId);  
+    console.log("categoriesList",   subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
+    ?.third);
+    setThirdSubCategoriesList(
+      subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
+        ?.third
+    );
+  }
+  }, [product.subCatId]);
+
+
+
   if (loading) {
     <div className="flex w-full h-screen justify-center items-center  ">
       <span className="loading loading-ring loading-lg text-primary "></span>
@@ -233,7 +252,7 @@ const Page = () => {
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
-                <a className="link-hover link text-4xl">New Product </a>
+                <a className="link-hover link text-2xl">{product?.nameEn} - {product?.nameAr} </a>
               </h2>
             </div>
           </div>
@@ -242,33 +261,19 @@ const Page = () => {
               <div className="sm:card-body flex-col  ">
                 <div className="flex  space-y-10 flex-col w-full">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex-col w-full space-y-2  col-span-2">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Title
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full  "
-                        value={product?.title}
-                        onChange={(e) =>
-                          setProduct({ ...product, title: e.target.value })
-                        }
-                      />{" "}
-                    </div>
+               
                     <div className="flex-col w-full space-y-2   ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-            Sub-Title (En)
+         Title (En)
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={product?.subtitleEn}
+                        value={product?.nameEn}
                         onChange={(e) =>
-                          setProduct({ ...product, subtitleEn: e.target.value })
+                          setProduct({ ...product, nameEn: e.target.value })
                         }
                       />{" "}
                     </div>
@@ -276,15 +281,15 @@ const Page = () => {
                     <div className="flex-col w-full space-y-2   ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-            Sub-Title (Ar)
+       Title (Ar)
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={product?.subtitleAr}
+                        value={product?.nameAr}
                         onChange={(e) =>
-                          setProduct({ ...product, subtitleAr: e.target.value })
+                          setProduct({ ...product, nameAr: e.target.value })
                         }
                       />{" "}
                     </div>
@@ -414,6 +419,24 @@ const Page = () => {
                         </select>
                   
                     </div>
+
+                    <div className="flex-col w-full space-y-2 ">
+                      <h2 className="card-title text-lg">
+                        <FaRegUser />
+                       Third Sub-category
+                      </h2>
+                      <select    className="input input-bordered w-full max-w-lg"
+                        value={product?.thirdSubCatId}
+                        onChange={(e) =>
+                          setProduct({ ...product, thirdSubCatId: e.target.value })
+                        } >
+                          <option   value="">Select Sub-category</option>
+                        {subCategoriesList?.map((cat,index:any) => (
+                          <option key={index} value={cat._id}>{cat.nameEn}</option>
+                        ))}
+                        </select>
+                  
+                    </div>
                     <div className="flex-col w-full space-y-2 ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
@@ -435,9 +458,9 @@ const Page = () => {
                       Description (En)
                     </h2>
  <textarea className=" h-40 input input-bordered w-full max-w-lg  "
-                        value={product?.descriptionEn}
+                        value={product?.descEn}
                         onChange={(e) =>
-                          setProduct({ ...product, descriptionEn: e.target.value })
+                          setProduct({ ...product, descEn: e.target.value })
                         }
                       ></textarea>{" "}
                   
@@ -448,76 +471,21 @@ const Page = () => {
                       Description (Ar)
                     </h2>
  <textarea className=" h-40 input input-bordered w-full max-w-lg  "
-                        value={product?.descriptionAr}
+                        value={product?.descAr}
                         onChange={(e) =>
-                          setProduct({ ...product, descriptionAr: e.target.value })
+                          setProduct({ ...product, descAr: e.target.value })
                         }
                       ></textarea>{" "}
                   
                   </div>
                
-                  <div className="divider col-span-2"></div>
-
+ 
              
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Active ingredients (En)
-                    </h2>
-
-                  
-                    <textarea className=" h-40 input input-bordered w-full max-w-lg "
-                        value={product?.activeIngredientsEn}
-                        onChange={(e) =>
-                          setProduct({ ...product, activeIngredientsEn: e.target.value })
-                        }
-                      ></textarea>{" "}
-                  </div>
-
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Active ingredients (Ar)
-                    </h2>
-
-                  
-                    <textarea className=" h-40 input input-bordered w-full  max-w-lg "
-                        value={product?.activeIngredientsAr}
-                        onChange={(e) =>
-                          setProduct({ ...product, activeIngredientsAr: e.target.value })
-                        }
-                      ></textarea>{" "}
-                  </div>
+               
 
                   <div className="divider col-span-2"></div>
-                  <div className="flex-col w-full space-y-2  max-w-lg ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Instruction (En)
-                    </h2>
-
-<textarea className="    input input-bordered w-full  h-40"
-                        value={product?.instructionEn}
-                        onChange={(e) =>
-                          setProduct({ ...product, instructionEn: e.target.value })
-                        }
-                      ></textarea>{" "}
                
-                  </div>
-                  <div className="flex-col w-full space-y-2 max-w-lg ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Instruction (Ar)
-                    </h2>
-
-<textarea className="   input input-bordered w-full  h-40"
-                        value={product?.instructionAr}
-                        onChange={(e) =>
-                          setProduct({ ...product, instructionAr: e.target.value })
-                        }
-                      ></textarea>{" "}
-               
-                  </div>   </div>
+                   </div>
                 </div>
               </div>
             </div>

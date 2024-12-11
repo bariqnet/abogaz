@@ -24,7 +24,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
           { id: id }
         )
         .then((response) => {

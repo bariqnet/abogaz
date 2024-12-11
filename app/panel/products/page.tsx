@@ -10,7 +10,7 @@ const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
-	 axios.post(          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
+	 axios.post(          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
 	 ).then((response) => {
 		console.log( "response.data.body") 
 		console.log( response.data )
@@ -61,10 +61,12 @@ const Page = () => {
 						<table className="table ">
 							<thead>
 								<tr>
-								<th> </th>
+								{/* <th> </th> */}
 								<th> Title</th>
 								<th>Brand</th>
 								<th>Category</th>
+								<th>Subcategory</th>
+								<th>third Category</th>
 									{/* <th>Created Date</th> */}
 									<th>Status</th>
 									<th></th>
@@ -79,14 +81,22 @@ const Page = () => {
 	window.location.href = '/panel/products/'+item._id
 }} key={index}>
 	
-	<td className='flex justify-center w-full'><img   style={{height:'100px'}} src={'https://de5dsmebjb2nb.cloudfront.net/public/'+item.img}></img></td>
+	{/* <td className='flex justify-center w-full'><img   style={{height:'100px'}} src={'https://de5dsmebjb2nb.cloudfront.net/public/'+item.img}></img></td> */}
 <td>
-{item.title}
+{item.nameEn} <br />{item.nameAr}
+
 </td>	
 <td>
-{item.brands[0].nameEn}
-</td><td>
-{item.category[0].nameEn}
+{item.category.length == 0 ? '': item.brand[0].nameEn}
+</td>
+<td>
+{item.category.length == 0 ? '': item.category[0].nameEn}
+</td>
+<td>
+{item.category.length == 0 ? '': item.category[0].nameEn}
+</td>
+<td>
+{item.category.length == 0 ? '': item.category[0].nameEn}
 </td>
 {/* <td>
 { formatDate(item.createdAt)}

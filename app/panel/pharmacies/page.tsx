@@ -11,7 +11,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
       )
       .then((response) => {
         console.log("pharmacies:", response.data.body);
@@ -92,7 +92,7 @@ const Page = () => {
                                 if (result.isConfirmed) {
                                   axios
                                     .put(
-                                      "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/pharmacies/",
+                                      "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/pharmacies/",
                                       { id: item.id }
                                     )
                                     .then(

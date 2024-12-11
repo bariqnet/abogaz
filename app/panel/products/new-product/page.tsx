@@ -32,7 +32,8 @@ import Product from "@/models/product";
  const Page = () => {
   const [product, setProduct] = useState<Product>(
     {
-      title: "",
+      nameAr: "",
+      nameEn: "",
       subtitleEn: "",
       subtitleAr: "",
       guaranteeCount: 0,
@@ -42,8 +43,8 @@ import Product from "@/models/product";
       priceBeforeDiscount: "",
       proPrice: "",
       proPlusPrice: "",
-      descriptionEn: "",
-      descriptionAr: "",
+      descEn: "",
+      descAr: "",
       instructionEn: "",
       instructionAr: "",
       activeIngredientsEn: "",
@@ -110,7 +111,7 @@ import Product from "@/models/product";
     try {
       try {
         const response = await axios.post(
-          "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/products",
+          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products",
           product,
           {
             headers: {
@@ -160,7 +161,7 @@ import Product from "@/models/product";
   useEffect(() => {
     axios
       .post(
-        "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
         {
           headers: {
             "Content-Type": "application/json",
@@ -176,7 +177,7 @@ import Product from "@/models/product";
   useEffect(() => {
     axios
       .post(
-        "https://cnloyesyeb.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
         {
           headers: {
             "Content-Type": "application/json",
@@ -228,18 +229,20 @@ import Product from "@/models/product";
               <div className="sm:card-body flex-col  ">
                 <div className="flex  space-y-10 flex-col w-full">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="flex-col w-full space-y-2  col-span-2">
+             
+
+                    <div className="flex-col w-full space-y-2   ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-                      Title
+             Title (En)
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
-                        className="input input-bordered w-full  "
-                        value={product?.title}
+                        className="input input-bordered w-full max-w-lg"
+                        value={product?.nameEn}
                         onChange={(e) =>
-                          setProduct({ ...product, title: e.target.value })
+                          setProduct({ ...product, nameEn: e.target.value })
                         }
                       />{" "}
                     </div>
@@ -247,31 +250,15 @@ import Product from "@/models/product";
                     <div className="flex-col w-full space-y-2   ">
                       <h2 className="card-title text-lg">
                         <FaRegUser />
-            Sub-Title (En)
+           Title (Ar)
                       </h2>
                       <input
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={product?.subtitleEn}
+                        value={product?.nameAr}
                         onChange={(e) =>
-                          setProduct({ ...product, subtitleEn: e.target.value })
-                        }
-                      />{" "}
-                    </div>
-
-                    <div className="flex-col w-full space-y-2   ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-            Sub-Title (Ar)
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={product?.subtitleAr}
-                        onChange={(e) =>
-                          setProduct({ ...product, subtitleAr: e.target.value })
+                          setProduct({ ...product, nameAr: e.target.value })
                         }
                       />{" "}
                     </div>
@@ -425,9 +412,9 @@ import Product from "@/models/product";
   Description (En)
 </h2>
 <textarea className=" h-40 input input-bordered w-full max-w-lg  "
-    value={product?.descriptionEn}
+    value={product?.descEn}
     onChange={(e) =>
-      setProduct({ ...product, descriptionEn: e.target.value })
+      setProduct({ ...product, descEn: e.target.value })
     }
   ></textarea>{" "}
 
@@ -438,76 +425,17 @@ import Product from "@/models/product";
   Description (Ar)
 </h2>
 <textarea className=" h-40 input input-bordered w-full max-w-lg  "
-    value={product?.descriptionAr}
+    value={product?.descAr}
     onChange={(e) =>
-      setProduct({ ...product, descriptionAr: e.target.value })
+      setProduct({ ...product, descAr: e.target.value })
     }
   ></textarea>{" "}
 
 </div>
 
-<div className="divider col-span-2"></div>
-
-
-<div className="flex-col w-full space-y-2 ">
-<h2 className="card-title text-lg">
-  <FaRegUser />
-  Active ingredients (En)
-</h2>
-
-
-<textarea className=" h-40 input input-bordered w-full max-w-lg "
-    value={product?.activeIngredientsEn}
-    onChange={(e) =>
-      setProduct({ ...product, activeIngredientsEn: e.target.value })
-    }
-  ></textarea>{" "}
-</div>
-
-<div className="flex-col w-full space-y-2 ">
-<h2 className="card-title text-lg">
-  <FaRegUser />
-  Active ingredients (Ar)
-</h2>
-
-
-<textarea className=" h-40 input input-bordered w-full  max-w-lg "
-    value={product?.activeIngredientsAr}
-    onChange={(e) =>
-      setProduct({ ...product, activeIngredientsAr: e.target.value })
-    }
-  ></textarea>{" "}
-</div>
-
-<div className="divider col-span-2"></div>
-<div className="flex-col w-full space-y-2  max-w-lg ">
-<h2 className="card-title text-lg">
-  <FaRegUser />
-  Instruction (En)
-</h2>
-
-<textarea className=" h-40 input input-bordered w-full "
-    value={product?.instructionEn}
-    onChange={(e) =>
-      setProduct({ ...product, instructionEn: e.target.value })
-    }
-  ></textarea>{" "}
-
-</div>
-<div className="flex-col w-full space-y-2 max-w-lg ">
-<h2 className="card-title text-lg">
-  <FaRegUser />
-  Instruction (Ar)
-</h2>
-
-<textarea className=" h-40 input input-bordered w-full "
-    value={product?.instructionAr}
-    onChange={(e) =>
-      setProduct({ ...product, instructionAr: e.target.value })
-    }
-  ></textarea>{" "}
-
-</div> 
+ 
+ 
+ 
                 </div>
               </div>
             </div>
