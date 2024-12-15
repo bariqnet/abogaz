@@ -87,7 +87,7 @@ const Page = () => {
 
 </td>	
 <td>
-{item.category.length == 0 ? '': item.brand[0].nameEn}
+{/* {item.brand && item.brand.length == 0 ? '': item.brand[0].nameEn} */}
 </td>
 <td>
 {item.category.length == 0 ? '': item.category[0].nameEn}

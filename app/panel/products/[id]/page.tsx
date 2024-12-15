@@ -229,10 +229,10 @@ const Page = () => {
     if (subCategoriesList){
     console.log("product.catId", product.catId);  
     console.log("categoriesList",   subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
-    ?.third);
+    ?.thirdsubcategories);
     setThirdSubCategoriesList(
       subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
-        ?.third
+        ?.thirdsubcategories
     );
   }
   }, [product.subCatId]);
@@ -431,7 +431,7 @@ const Page = () => {
                           setProduct({ ...product, thirdSubCatId: e.target.value })
                         } >
                           <option   value="">Select Sub-category</option>
-                        {subCategoriesList?.map((cat,index:any) => (
+                        {thirdSubCategoriesList?.map((cat,index:any) => (
                           <option key={index} value={cat._id}>{cat.nameEn}</option>
                         ))}
                         </select>

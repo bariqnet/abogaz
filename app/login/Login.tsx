@@ -94,6 +94,7 @@ const Login = () => {
                     const { isSignedIn, nextStep } = await signIn({
                       username,
                       password,
+                      
                     });
 
                     console.log(username, password);

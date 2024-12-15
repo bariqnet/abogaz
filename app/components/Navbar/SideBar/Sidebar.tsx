@@ -126,14 +126,7 @@ Products
 Orders
             </Link>
           </li>{" "}
-          <li>
-            <Link  className="my-1"href="/panel/pharmacies">
-
-            <img src="../../../icons/pharmacy.svg"></img>
-
-Pharmacies 
-            </Link>
-          </li>{" "}
+       
        
           <li>
             <Link  className="my-1"href="/panel/categories">
@@ -167,22 +160,22 @@ Customers
 Users
             </Link>
           </li>{" "}
-          <li>
+          {/* <li>
             <Link  className="my-1"href="/panel/users">
             <img src="../../../icons/contact.svg"></img>
 
 
 Contact Requests
             </Link>
-          </li>{" "}
+          </li>{" "} */}
 
-          <li>
+          {/* <li>
             <Link  className="my-1"href="/panel/contact-requests">
             <img src="../../../icons/email.svg"></img>
 
 Emails Subscriptions 
             </Link>     
-          </li>
+          </li> */}
           <li>
             <Link  className="my-1"href="/panel/settings">
             <img src="../../../icons/home.svg"></img>
