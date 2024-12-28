@@ -81,7 +81,11 @@ const Sidebar = () => {
         window.location.href = "/login";
         return error;
       }
-    });
+    }).catch((error) => {
+      console.log("user..3", error);
+      window.location.href = "/login";
+    }
+    );
   }, []);
   if (loading) {
     return <div className="absolute flex h-full w-full  top-0 justify-center  bg-white z-50"><span className="loading loading-ring loading-lg text-primary "></span></div>;
@@ -104,15 +108,15 @@ const Sidebar = () => {
         <li>
             <Link  className="my-1"href="/panel/products">
 
-<img src="../../../icons/home.svg"></img>
+{/* <img src="../../../icons/home.svg"></img> */}
 Home
             </Link>
           </li>{" "}
 
           <li>
             <Link  className="my-1"href="/panel/products">
-
-            <img src="../../../icons/products.svg"></img>
+{/* 
+            <img src="../../../icons/products.svg"></img> */}
 
 Products
             </Link>
@@ -120,8 +124,8 @@ Products
 
           <li>
             <Link  className="my-1"href="/panel/orders">
-
-            <img src="../../../icons/orders.svg"></img>
+{/* 
+            <img src="../../../icons/orders.svg"></img> */}
 
 Orders
             </Link>
@@ -130,7 +134,7 @@ Orders
        
           <li>
             <Link  className="my-1"href="/panel/categories">
-            <img src="../../../icons/categories.svg"></img>
+            {/* <img src="../../../icons/categories.svg"></img> */}
 
 
 Categories 
@@ -138,7 +142,7 @@ Categories
           </li>{" "}
           <li>
             <Link  className="my-1"href="/panel/brands">
-            <img src="../../../icons/brands.svg"></img>
+            {/* <img src="../../../icons/brands.svg"></img> */}
 
 Brands 
             </Link>
@@ -146,7 +150,7 @@ Brands
           <li>
             <Link  className="my-1"href="/panel/brands">
 
-            <img src="../../../icons/customers.svg"></img>
+            {/* <img src="../../../icons/customers.svg"></img> */}
 
 Customers 
             </Link>
@@ -154,7 +158,7 @@ Customers
        
           <li>
             <Link  className="my-1"href="/panel/customers">
-            <img src="../../../icons/users.svg"></img>
+            {/* <img src="../../../icons/users.svg"></img> */}
 
 
 Users
@@ -178,7 +182,7 @@ Emails Subscriptions
           </li> */}
           <li>
             <Link  className="my-1"href="/panel/settings">
-            <img src="../../../icons/home.svg"></img>
+            {/* <img src="../../../icons/home.svg"></img> */}
 
 Settings            </Link>     
           </li>

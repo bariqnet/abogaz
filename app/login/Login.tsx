@@ -113,7 +113,7 @@ const Login = () => {
                           break;
                         case "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED":
                           const { isSignedIn, nextStep } = await confirmSignIn({
-                            challengeResponse: "NoorAliraq19?",
+                            challengeResponse: "samaAdmin?",
                           });
 
                           break;
