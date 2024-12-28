@@ -122,15 +122,15 @@ Products
             </Link>
           </li>{" "}
 
-          <li>
+          {/* <li>
             <Link  className="my-1"href="/panel/orders">
-{/* 
-            <img src="../../../icons/orders.svg"></img> */}
+
+            <img src="../../../icons/orders.svg"></img>
 
 Orders
             </Link>
           </li>{" "}
-       
+        */}
        
           <li>
             <Link  className="my-1"href="/panel/categories">
@@ -140,30 +140,30 @@ Orders
 Categories 
             </Link>
           </li>{" "}
-          <li>
+          {/* <li>
             <Link  className="my-1"href="/panel/brands">
-            {/* <img src="../../../icons/brands.svg"></img> */}
+            <img src="../../../icons/brands.svg"></img>
 
 Brands 
             </Link>
-          </li>{" "}
-          <li>
+          </li>{" "} */}
+          {/* <li>
             <Link  className="my-1"href="/panel/brands">
 
-            {/* <img src="../../../icons/customers.svg"></img> */}
+            <img src="../../../icons/customers.svg"></img>
 
 Customers 
             </Link>
-          </li>{" "}
+          </li>{" "} */}
        
-          <li>
+          {/* <li>
             <Link  className="my-1"href="/panel/customers">
-            {/* <img src="../../../icons/users.svg"></img> */}
+            <img src="../../../icons/users.svg"></img>
 
 
 Users
             </Link>
-          </li>{" "}
+          </li>{" "} */}
           {/* <li>
             <Link  className="my-1"href="/panel/users">
             <img src="../../../icons/contact.svg"></img>
@@ -180,12 +180,12 @@ Contact Requests
 Emails Subscriptions 
             </Link>     
           </li> */}
-          <li>
+          {/* <li>
             <Link  className="my-1"href="/panel/settings">
-            {/* <img src="../../../icons/home.svg"></img> */}
+            <img src="../../../icons/home.svg"></img>
 
 Settings            </Link>     
-          </li>
+          </li> */}
           
           {" "}
        
