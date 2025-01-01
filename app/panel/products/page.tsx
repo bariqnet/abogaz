@@ -93,10 +93,10 @@ const Page = () => {
 {item.category.length == 0 ? '': item.category[0].nameEn}
 </td>
 <td>
-{item.category.length == 0 ? '': item.category[0].nameEn}
+{item.subcategories.length == 0 ? '': item.subcategories[0].nameEn}
 </td>
 <td>
-{item.category.length == 0 ? '': item.category[0].nameEn}
+{item.thirdsubcategories.length == 0 ? '': item.thirdsubcategories[0].nameEn}
 </td>
 {/* <td>
 { formatDate(item.createdAt)}
