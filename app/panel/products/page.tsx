@@ -62,7 +62,7 @@ const Page = () => {
 							<thead>
 								<tr>
 								{/* <th> </th> */}
-								<th> Title</th>
+								<th> </th>	<th> Title</th>
 								<th>Brand</th>
 								<th>Category</th>
 								<th>Subcategory</th>
@@ -81,7 +81,14 @@ const Page = () => {
 	window.location.href = '/panel/products/'+item._id
 }} key={index}>
 	
-	{/* <td className='flex justify-center w-full'><img   style={{height:'100px'}} src={'https://de5dsmebjb2nb.cloudfront.net/public/'+item.img}></img></td> */}
+	<img
+		style={{ width: '100px' }}
+		src={'https://djd1yxrzsg3j5.cloudfront.net/public/' +(item.img &&item.img.length >0 ?  item.img[0]:"")}
+		onError={(e) => {
+			e.currentTarget.src = '../../logo.svg'
+		}}
+		alt="Product Image"
+	/>
 <td>
 {item.nameEn} <br />{item.nameAr}
 

@@ -15,6 +15,7 @@ import {
   FaRegBookmark,
   FaRegEnvelope,
   FaRegMap,
+  FaRegTrashAlt,
   FaRegUser,
   FaSearch,
   FaSuitcase,
@@ -99,7 +100,7 @@ const Page = () => {
         }).result;
 
         console.log("Succeeded: ", result);
-        setProduct({ ...product!, img: [result.key!] });
+        setProduct({ ...product, img: [...product.img??[], result.key] });
 
         setLoading(false);
       } catch (error) {
@@ -248,7 +249,8 @@ const Page = () => {
   return (
     <>
       <main className="drawer-content">
-        <div className="flex flex-col  w-screen sm:w-full p-10">
+        <div  className="grid  grid-cols-4 gap-4 flex-row w-full"> 
+        <div className="flex flex-col  w-screen sm:w-full p-10 col-span-3">
           <div className="flex flex-row w-full   justify-between  my-10 ">
             <div>
               <h2 className="card-title">
@@ -507,6 +509,44 @@ const Page = () => {
             </div>
           </div>
         </div>
+
+
+        <div className="flex flex-col w-full p-10 items-center space-y-6 bg-base-200 rounded shadow">
+          <div className="grid grid-cols-1  gap-4 w-full">
+            {product.img?.map((img, index) => (
+              <div
+                key={index}
+                className="flex flex-col items-center space-y-2 p-4   rounded "
+              >
+                <img
+                  src={"https://djd1yxrzsg3j5.cloudfront.net/public/" + img}
+                  alt={`Image ${index}`}
+                  className="  w-40  rounded shadow-sm"
+                />
+                <button
+                  className="btn btn-outline btn-sm"
+                  onClick={() => {
+                    const updated = [...product.img ?? []];
+                    updated.splice(index, 1);
+                    setProduct({ ...product, img: updated });
+                  }}
+                >
+               <FaRegTrashAlt/>    Delete
+                </button>
+              </div>
+            ))}
+          </div>
+          <label className="btn btn-primary btn-sm mt-4">
+            Upload New Image
+            <input
+              type="file"
+              className="hidden"
+              onChange={handleImageChange}
+            />
+          </label>
+        </div>
+        </div>
+      
       </main>
     </>
   );
