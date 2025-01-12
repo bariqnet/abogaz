@@ -55,7 +55,7 @@ import Product from "@/models/product";
       brandId: "66ddd85b60991c600aafb49a",
       supplierId: "66ddd85b60991c600aafb49a",
       img: [],
-      isActive: false,
+      isActive: true,
       depoStatus: false,
       stock: 0,
     }

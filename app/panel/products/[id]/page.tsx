@@ -128,7 +128,7 @@ const Page = () => {
         try {
           const response = await axios.put(
             "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products",
-            { _id: id, data: {_id:product._id,isActice:false} },
+            { _id: id, data: {_id:product._id,isActive:false} },
             {
               headers: {
                 "Content-Type": "application/json",

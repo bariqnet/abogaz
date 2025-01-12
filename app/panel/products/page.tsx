@@ -116,7 +116,7 @@ const Page = () => {
 											</td>
 											<td>
 												<a href="#" className="badge badge-success badge-md rounded-sm">
-													{item.isActive ? '' : 'Active'}
+													{item.isActive ? 'Active' : 'Active'}
 												</a>
 											</td>
 										</tr>
