@@ -32,9 +32,7 @@ import User from "@/models/User";
 import Product from "@/models/product";
 import { useParams } from "next/navigation";
 const Page = () => {
-
-
-  const {id} = useParams();
+  const { id } = useParams();
 
   const [product, setProduct] = useState<Product>({
     nameEn: "",
@@ -64,7 +62,6 @@ const Page = () => {
     createdAt: new Date(),
     updatedAt: new Date(),
     stock: 0,
-  
   });
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -73,7 +70,9 @@ const Page = () => {
   const [brandsList, setBrandsList] = useState<any[]>([]);
   const [categoriesList, setCategoriesList] = useState<any[]>([]);
   const [subCategoriesList, setSubCategoriesList] = useState<any[]>([]);
-  const [thirdSubCategoriesList, setThirdSubCategoriesList] = useState<any[]>([]);
+  const [thirdSubCategoriesList, setThirdSubCategoriesList] = useState<any[]>(
+    []
+  );
 
   const handleImageChange = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -100,7 +99,7 @@ const Page = () => {
         }).result;
 
         console.log("Succeeded: ", result);
-        setProduct({ ...product, img: [...product.img??[], result.key] });
+        setProduct({ ...product, img: [...(product.img ?? []), result.key] });
 
         setLoading(false);
       } catch (error) {
@@ -113,13 +112,65 @@ const Page = () => {
     }
   };
 
+  var deletehandler = async () => {
+    console.log("customer", product);
+
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          const response = await axios.put(
+            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products",
+            { _id: id, data: {_id:product._id,isActice:false} },
+            {
+              headers: {
+                "Content-Type": "application/json",
+              },
+            }
+          );
+          console.log(response.data);
+          if (response.data.statusCode !== 200) {
+            Swal.fire({
+              title: "Error",
+              text: "An error occured",
+              icon: "error",
+              confirmButtonText: "Ok",
+            });
+            return;
+          } else {
+            Swal.fire({
+              title: "Success",
+              text: "Product created",
+              icon: "success",
+              confirmButtonText: "Ok",
+            }).then((result) => {
+              if (result.isConfirmed) {
+                window.location.href = "/panel/products";
+              }
+            });
+          }
+        } catch (error) {
+          console.error(error);
+          console.log(error);
+        }
+      }
+    });
+  };
+
   var savehandler = async () => {
     console.log("customer", product);
     try {
       try {
         const response = await axios.put(
           "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products",
-          {"_id": id,"data": product},
+          { _id: id, data: product },
           {
             headers: {
               "Content-Type": "application/json",
@@ -161,8 +212,6 @@ const Page = () => {
     }
   };
 
-
-
   useEffect(() => {
     if (id) {
       axios
@@ -170,19 +219,15 @@ const Page = () => {
           "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
           {
             id: id,
-          },
-         
+          }
         )
         .then((response) => {
-
           console.log("productx", id);
           console.log("productx", response.data);
           setProduct(response.data.body[0]);
         });
     }
-  } , [id]);
-
-
+  }, [id]);
 
   useEffect(() => {
     axios
@@ -217,9 +262,12 @@ const Page = () => {
   }, []);
 
   useEffect(() => {
-    console.log("product.catId", product.catId);  
-    console.log("categoriesList",   categoriesList.filter((cat) => cat._id === product.catId)[0]
-    ?.subCategories);
+    console.log("product.catId", product.catId);
+    console.log(
+      "categoriesList",
+      categoriesList.filter((cat) => cat._id === product.catId)[0]
+        ?.subCategories
+    );
     setSubCategoriesList(
       categoriesList.filter((cat) => cat._id === product.catId)[0]
         ?.subCategories
@@ -227,18 +275,19 @@ const Page = () => {
   }, [product.catId]);
 
   useEffect(() => {
-    if (subCategoriesList){
-    console.log("product.catId", product.catId);  
-    console.log("categoriesList",   subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
-    ?.thirdsubcategories);
-    setThirdSubCategoriesList(
-      subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
-        ?.thirdsubcategories
-    );
-  }
+    if (subCategoriesList) {
+      console.log("product.catId", product.catId);
+      console.log(
+        "categoriesList",
+        subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
+          ?.thirdsubcategories
+      );
+      setThirdSubCategoriesList(
+        subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
+          ?.thirdsubcategories
+      );
+    }
   }, [product.subCatId]);
-
-
 
   if (loading) {
     <div className="flex w-full h-screen justify-center items-center  ">
@@ -249,304 +298,316 @@ const Page = () => {
   return (
     <>
       <main className="drawer-content">
-        <div  className="grid  grid-cols-4 gap-4 flex-row w-full"> 
-        <div className="flex flex-col  w-screen sm:w-full p-10 col-span-3">
-          <div className="flex flex-row w-full   justify-between  my-10 ">
-            <div>
-              <h2 className="card-title">
-                <a className="link-hover link text-2xl">{product?.nameEn} - {product?.nameAr} </a>
-              </h2>
+        <div className="grid  grid-cols-4 gap-4 flex-row w-full">
+          <div className="flex flex-col  w-screen sm:w-full p-10 col-span-3">
+            <div className="flex flex-row w-full   justify-between  my-10 ">
+              <div>
+                <h2 className="card-title">
+                  <a className="link-hover link text-2xl">
+                    {product?.nameEn} - {product?.nameAr}{" "}
+                  </a>
+                </h2>
+              </div>
             </div>
-          </div>
-          <div className="flex flex-col space-y-10">
-            <div className=" ">
-              <div className="sm:card-body flex-col  ">
-                <div className="flex  space-y-10 flex-col w-full">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-               
-                    <div className="flex-col w-full space-y-2   ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-         Title (En)
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={product?.nameEn}
-                        onChange={(e) =>
-                          setProduct({ ...product, nameEn: e.target.value })
-                        }
-                      />{" "}
-                    </div>
+            <div className="flex flex-col space-y-10">
+              <div className=" ">
+                <div className="sm:card-body flex-col  ">
+                  <div className="flex  space-y-10 flex-col w-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="flex-col w-full space-y-2   ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Title (En)
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.nameEn}
+                          onChange={(e) =>
+                            setProduct({ ...product, nameEn: e.target.value })
+                          }
+                        />{" "}
+                      </div>
 
-                    <div className="flex-col w-full space-y-2   ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-       Title (Ar)
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={product?.nameAr}
-                        onChange={(e) =>
-                          setProduct({ ...product, nameAr: e.target.value })
-                        }
-                      />{" "}
-                    </div>
+                      <div className="flex-col w-full space-y-2   ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Title (Ar)
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.nameAr}
+                          onChange={(e) =>
+                            setProduct({ ...product, nameAr: e.target.value })
+                          }
+                        />{" "}
+                      </div>
 
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Buy Price
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={product?.buyPrice}
-                        onChange={(e) =>
-                          setProduct({ ...product, buyPrice: e.target.value })
-                        }
-                      />{" "}
-                    </div>
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Buy Price
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.buyPrice}
+                          onChange={(e) =>
+                            setProduct({ ...product, buyPrice: e.target.value })
+                          }
+                        />{" "}
+                      </div>
 
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Price
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={product?.price}
-                        onChange={(e) =>
-                          setProduct({ ...product, price: e.target.value })
-                        }
-                      />{" "}
-                    </div>
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Price
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.price}
+                          onChange={(e) =>
+                            setProduct({ ...product, price: e.target.value })
+                          }
+                        />{" "}
+                      </div>
 
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Pharmacy Price
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={product?.proPrice}
-                        onChange={(e) =>
-                          setProduct({ ...product, proPrice: e.target.value })
-                        }
-                      />{" "}
-                    </div>
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Pharmacy Price
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.proPrice}
+                          onChange={(e) =>
+                            setProduct({ ...product, proPrice: e.target.value })
+                          }
+                        />{" "}
+                      </div>
 
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Stock
-                      </h2>
-                      <input
-                        type="text"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        value={product?.stock}
-                        onChange={(e) =>
-                          setProduct({
-                            ...product,
-                            stock: parseInt(e.target.value),
-                          })
-                        }
-                      />{" "}
-                    </div>
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Stock
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.stock}
+                          onChange={(e) =>
+                            setProduct({
+                              ...product,
+                              stock: parseInt(e.target.value),
+                            })
+                          }
+                        />{" "}
+                      </div>
 
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Brand
-                      </h2>
-                      <select
-                        value={product.brandId}
-                        onChange={(e) => {
-                          setProduct({ ...product, brandId: e.target.value });
-                        }}
-                        className="input input-bordered w-full max-w-lg"
-                        name=""
-                        id=""
-                      >
-                        <option   value="">
-                          Select Brand
-                        </option>
-                        {brandsList.map((brand,index:any) => (
-                          <option key={index} value={brand._id}>{brand.nameEn}</option>
-                        ))}
-                      </select>
-                 
-                    </div>
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Category
-                      </h2>
-                      <select    className="input input-bordered w-full max-w-lg"
-                        value={product?.catId}
-                        onChange={(e) =>
-                          setProduct({ ...product, catId: e.target.value })
-                        } >
-                          <option   value="">Select Category</option>
-                        {categoriesList.map((cat,index:any) => (
-                          <option key={index} value={cat._id}>{cat.nameEn}</option>
-                        ))}
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Brand
+                        </h2>
+                        <select
+                          value={product.brandId}
+                          onChange={(e) => {
+                            setProduct({ ...product, brandId: e.target.value });
+                          }}
+                          className="input input-bordered w-full max-w-lg"
+                          name=""
+                          id=""
+                        >
+                          <option value="">Select Brand</option>
+                          {brandsList.map((brand, index: any) => (
+                            <option key={index} value={brand._id}>
+                              {brand.nameEn}
+                            </option>
+                          ))}
                         </select>
-                      
-      
-                    </div>
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Sub-category
-                      </h2>
-                      <select    className="input input-bordered w-full max-w-lg"
-                        value={product?.subCatId}
-                        onChange={(e) =>
-                          setProduct({ ...product, subCatId: e.target.value })
-                        } >
-                          <option   value="">Select Sub-category</option>
-                        {subCategoriesList?.map((cat,index:any) => (
-                          <option key={index} value={cat._id}>{cat.nameEn}</option>
-                        ))}
+                      </div>
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Category
+                        </h2>
+                        <select
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.catId}
+                          onChange={(e) =>
+                            setProduct({ ...product, catId: e.target.value })
+                          }
+                        >
+                          <option value="">Select Category</option>
+                          {categoriesList.map((cat, index: any) => (
+                            <option key={index} value={cat._id}>
+                              {cat.nameEn}
+                            </option>
+                          ))}
                         </select>
-                  
-                    </div>
-
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                       Third Sub-category
-                      </h2>
-                      <select    className="input input-bordered w-full max-w-lg"
-                        value={product?.thirdSubCatId}
-                        onChange={(e) =>
-                          setProduct({ ...product, thirdSubCatId: e.target.value })
-                        } >
-                          <option   value="">Select Sub-category</option>
-                        {thirdSubCategoriesList?.map((cat,index:any) => (
-                          <option key={index} value={cat._id}>{cat.nameEn}</option>
-                        ))}
+                      </div>
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Sub-category
+                        </h2>
+                        <select
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.subCatId}
+                          onChange={(e) =>
+                            setProduct({ ...product, subCatId: e.target.value })
+                          }
+                        >
+                          <option value="">Select Sub-category</option>
+                          {subCategoriesList?.map((cat, index: any) => (
+                            <option key={index} value={cat._id}>
+                              {cat.nameEn}
+                            </option>
+                          ))}
                         </select>
-                  
-                    </div>
-                    <div className="flex-col w-full space-y-2 ">
-                      <h2 className="card-title text-lg">
-                        <FaRegUser />
-                        Images
-                      </h2>
-                      <input
-                        disabled={loading}
-                        type="file"
-                        placeholder="Type here"
-                        className="input input-bordered w-full max-w-lg"
-                        onChange={handleImageChange}
-                      />{" "}
-                    </div>
-                    <div className="divider col-span-2"></div>
+                      </div>
 
-                    <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Description (En)
-                    </h2>
- <textarea className=" h-40 input input-bordered w-full max-w-lg  "
-                        value={product?.descEn}
-                        onChange={(e) =>
-                          setProduct({ ...product, descEn: e.target.value })
-                        }
-                      ></textarea>{" "}
-                  
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Third Sub-category
+                        </h2>
+                        <select
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.thirdSubCatId}
+                          onChange={(e) =>
+                            setProduct({
+                              ...product,
+                              thirdSubCatId: e.target.value,
+                            })
+                          }
+                        >
+                          <option value="">Select Sub-category</option>
+                          {thirdSubCategoriesList?.map((cat, index: any) => (
+                            <option key={index} value={cat._id}>
+                              {cat.nameEn}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Images
+                        </h2>
+                        <input
+                          disabled={loading}
+                          type="file"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          onChange={handleImageChange}
+                        />{" "}
+                      </div>
+                      <div className="divider col-span-2"></div>
+
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Description (En)
+                        </h2>
+                        <textarea
+                          className=" h-40 input input-bordered w-full max-w-lg  "
+                          value={product?.descEn}
+                          onChange={(e) =>
+                            setProduct({ ...product, descEn: e.target.value })
+                          }
+                        ></textarea>{" "}
+                      </div>
+                      <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                          Description (Ar)
+                        </h2>
+                        <textarea
+                          className=" h-40 input input-bordered w-full max-w-lg  "
+                          value={product?.descAr}
+                          onChange={(e) =>
+                            setProduct({ ...product, descAr: e.target.value })
+                          }
+                        ></textarea>{" "}
+                      </div>
+
+                      <div className="divider col-span-2"></div>
+                    </div>
                   </div>
-                  <div className="flex-col w-full space-y-2 ">
-                    <h2 className="card-title text-lg">
-                      <FaRegUser />
-                      Description (Ar)
-                    </h2>
- <textarea className=" h-40 input input-bordered w-full max-w-lg  "
-                        value={product?.descAr}
-                        onChange={(e) =>
-                          setProduct({ ...product, descAr: e.target.value })
-                        }
-                      ></textarea>{" "}
-                  
-                  </div>
-               
- 
-             
-               
-
-                  <div className="divider col-span-2"></div>
-               
-                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
-              <Link
-                href={"/panel/products"}
-                className="btn btn-outline w-full sm:btn-wide "
-              >
-                Cancel
-              </Link>
-              <button
-                onClick={() => savehandler()}
-                className="btn btn-primary w-full sm:btn-wide"
-                disabled={loading}
-              >
-                Save
-              </button>
-            </div>
-          </div>
-        </div>
-
-
-        <div className="flex flex-col w-full p-10 items-center space-y-6 bg-base-200 rounded shadow">
-          <div className="grid grid-cols-1  gap-4 w-full">
-            {product.img?.map((img, index) => (
-              <div
-                key={index}
-                className="flex flex-col items-center space-y-2 p-4   rounded "
-              >
-                <img
-                  src={"https://djd1yxrzsg3j5.cloudfront.net/public/" + img}
-                  alt={`Image ${index}`}
-                  className="  w-40  rounded shadow-sm"
-                />
-                <button
-                  className="btn btn-outline btn-sm"
-                  onClick={() => {
-                    const updated = [...product.img ?? []];
-                    updated.splice(index, 1);
-                    setProduct({ ...product, img: updated });
-                  }}
+              <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
+                <Link
+                  href={"/panel/products"}
+                  className="btn btn-outline w-full sm:btn-wide "
                 >
-               <FaRegTrashAlt/>    Delete
+                  Cancel
+                </Link>
+                <button
+                  onClick={() => deletehandler()}
+                  className="btn btn-outline btn-danger   text-red-500  w-full sm:btn-wide"
+                  disabled={loading}
+                >
+                  Delete
+                </button>
+
+                <button
+                  onClick={() => savehandler()}
+                  className="btn btn-primary w-full sm:btn-wide"
+                  disabled={loading}
+                >
+                  Save
                 </button>
               </div>
-            ))}
+            </div>
           </div>
-          <label className="btn btn-primary btn-sm mt-4">
-            Upload New Image
-            <input
-              type="file"
-              className="hidden"
-              onChange={handleImageChange}
-            />
-          </label>
+
+          <div className="flex flex-col w-full p-10 items-center space-y-6 bg-base-200 rounded shadow">
+            <div className="grid grid-cols-1  gap-4 w-full">
+              {product.img?.map((img, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col items-center space-y-2 p-4   rounded "
+                >
+                  <img
+                    src={"https://djd1yxrzsg3j5.cloudfront.net/public/" + img}
+                    alt={`Image ${index}`}
+                    className="  w-40  rounded shadow-sm"
+                  />
+                  <button
+                    className="btn btn-outline btn-sm"
+                    onClick={() => {
+                      const updated = [...(product.img ?? [])];
+                      updated.splice(index, 1);
+                      setProduct({ ...product, img: updated });
+                    }}
+                  >
+                    <FaRegTrashAlt /> Delete
+                  </button>
+                </div>
+              ))}
+            </div>
+            <label className="btn btn-primary btn-sm mt-4">
+              Upload New Image
+              <input
+                type="file"
+                className="hidden"
+                onChange={handleImageChange}
+              />
+            </label>
+          </div>
         </div>
-        </div>
-      
       </main>
     </>
   );
