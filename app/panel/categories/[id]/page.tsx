@@ -320,6 +320,7 @@ import { Router } from "next/router";
           }
         );
         console.log(response.data);
+        console.log(JSON.parse(response.data['body']));
         if (response.data.statusCode !== 200) {
           Swal.fire({
             title: "Error",
@@ -336,6 +337,9 @@ import { Router } from "next/router";
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
+
+              setSubList([...subList, JSON.parse(response.data['body'])]);
+setNewSubCategory({ ...newSubCategory, nameAr: "", nameEn: "", descAr: "", descEn: "" });
 setOpenSubcategry(false);            }
           });
         }
@@ -685,6 +689,9 @@ setOpenSubcategryUpdate(false);      }
           );
           console.log(response.data);
           if (response.data.statusCode !== 200) {
+       
+
+
             Swal.fire({
               title: "Error",
               text: "An error occured",
@@ -693,7 +700,15 @@ setOpenSubcategryUpdate(false);      }
             });
             return;
           } else {
+            console.log(subList);
+            console.log(subList.length);
+
+            setSubList(subList.filter((sub: any) => sub._id !== item._id));
+            console.log(subList);
+            console.log(subList.length);
+            
             Swal.fire({
+              
               title: "Success",
               text: "Item created successfully",
               icon: "success",

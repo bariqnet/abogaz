@@ -30,7 +30,7 @@ const config: Config = {
 					"info": "#98d7f0",
 					"success": "#9cdcc5",
 					"warning": "#e0ca96",
-					"error": "#f8bbb0",
+					"error": "#FF0000",
 				},
 			},
 			// {

@@ -1,14 +1,17 @@
 'use client'
 import axios from 'axios';
+import { set } from 'date-fns';
 import Link from 'next/link';
 import Router from 'next/router';
 import React, { useEffect, useState } from 'react'
-import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { FaEllipsisV, FaInfo, FaInfoCircle, FaPlus, FaRegTrashAlt, FaSearch } from 'react-icons/fa'
+import Swal from 'sweetalert2';
 
 const Page = () => {
 	const router = Router;
 	const [blogsList, setBlogsList] = useState<any>([]);
 	const [searchTerm, setSearchTerm] = useState('');
+  const [loading, setLoading] = useState(false);
 
 	useEffect(() => {
 		axios
@@ -22,6 +25,68 @@ const Page = () => {
 		item.nameEn.toLowerCase().includes(searchTerm.toLowerCase()) ||
 		item.nameAr.toLowerCase().includes(searchTerm.toLowerCase())
 	);
+
+
+	var deletehandler = async (item:any) => {
+		setLoading(true); 
+
+		var category =item;
+		category.isActive=false;
+		console.log( {"_id": category._id,"data": category},  );
+		try {
+		  try {
+			const response = await axios.put(
+			  "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category",
+			  {"_id": category._id,"data": category},   
+			  {
+				headers: {
+				  "Content-Type": "application/json",
+				},
+			  }
+			);
+			console.log('delete',response.data);
+			if (response.data.statusCode !== 200) {
+			  setLoading(false); 
+	
+			  Swal.fire({
+				title: "Error",
+				text: "An error occured",
+				icon: "error",
+				confirmButtonText: "Ok",
+			  });
+			  return;
+			} else {
+			  setLoading(false); 
+	
+			  Swal.fire({
+				title: "Success",
+				text: "Item created successfully",
+				icon: "success",
+				confirmButtonText: "Ok",
+			  }).then((result) => {
+				if (result.isConfirmed) {
+
+					setBlogsList(blogsList.filter((blog: any) => blog._id !== item._id));
+				}
+			  });
+			}
+		  } catch (error) {
+			setLoading(false); 
+	
+			console.error(error);
+			console.log(error);
+		  }
+		} catch (error) {
+		  setLoading(false); 
+	
+		  Swal.fire({
+			title: "Error",
+			text: "An error occured",
+			icon: "error",
+			confirmButtonText: "Ok",
+		  });
+		}
+	  };
 
 	return (
 		<>
@@ -58,7 +123,7 @@ const Page = () => {
 					</div>
 					<section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
 						<div className="overflow-x-auto">
-							<table className="table ">
+							<table className="table table-zebra ">
 								<thead>
 									<tr>
 										<th> Title</th>
@@ -68,13 +133,42 @@ const Page = () => {
 								<tbody>
 									{filteredBlogs.map((item: any, index: any) => (
 										<tr
-											onClick={() => {
-												location.href = '/panel/categories/' + item._id;
-											}}
+											
 											key={index}
 										>
 											<td>
 												{item.nameEn} - {item.nameAr}
+											</td>
+											<td className='flex justify-end space-x-2'>
+											<button
+													onClick={() => {
+														Swal.fire({
+															title: "Are you sure?",
+															text: "You won't be able to revert this!",
+															icon: "warning",
+															showCancelButton: true,
+															confirmButtonText: "Yes, delete it!",
+															cancelButtonText: "No, cancel!",
+														}).then((result) => {
+															if (result.isConfirmed) {
+																deletehandler(item);
+															}
+														});
+													 
+													}}
+													className="btn btn-error  btn-outline  rounded-sm btn-xs"	
+												>
+												<FaRegTrashAlt/>	
+												</button>
+												<button
+													onClick={() => {
+														location.href = '/panel/categories/' + item._id;
+													}}
+													className="btn btn-primary btn-outline  rounded-sm btn-xs"	
+												>
+												<FaInfoCircle/>	
+												</button>
+
 											</td>
 										</tr>
 									))}

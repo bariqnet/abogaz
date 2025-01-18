@@ -336,6 +336,10 @@ import { Router } from "next/router";
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
+              setSubList([...subList, JSON.parse(response.data['body'])]);
+              setNewSubCategory({ ...newSubCategory, nameAr: "", nameEn: "", descAr: "", descEn: "" });
+
+
 setOpenSubcategry(false);            }
           });
         }
@@ -384,6 +388,9 @@ setOpenSubcategry(false);            }
             confirmButtonText: "Ok",
           }).then((result) => {
             if (result.isConfirmed) {
+window.location.reload();
+     
+
 setOpenSubcategry(false);      
 setOpenSubcategryUpdate(false);      }
           });
@@ -675,7 +682,7 @@ setOpenSubcategryUpdate(false);      }
         try {
           console.log(    {"_id": item._id,"data": {...item,isActive:false}})
           const response = await axios.put(
-            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/third-subcategory",
             {"_id": item._id,"data": {...item,isActive:false}},   
             {
               headers: {
@@ -700,7 +707,8 @@ setOpenSubcategryUpdate(false);      }
               confirmButtonText: "Ok",
             }).then((result) => {
               if (result.isConfirmed) {
-
+                setSubList(subList.filter((blog: any) => blog._id !== item._id));
+                window.location.reload();
   // setOpenSubcategry(false);      
   // setOpenSubcategryUpdate(false);    
 
