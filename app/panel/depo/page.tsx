@@ -1,7 +1,7 @@
 "use client";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import { FaSearch } from "react-icons/fa";
+import { FaPlus, FaSearch, FaSync } from "react-icons/fa";
 
 export default function ProductsPage() {
     const [products, setProducts] = useState([
@@ -11,6 +11,7 @@ export default function ProductsPage() {
             name: "",
             stock: false,
             price: 0,
+            mainPoduct:[]
         },
     ]);
     const [searchTerm, setSearchTerm] = useState("");
@@ -19,6 +20,46 @@ export default function ProductsPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
     const limit = 100;
+    const [productIdModel, setproductIdModel] = useState(false);
+    const [mainProduct, setMainProduct] = useState({
+        mainProductId: "",
+        vendorDetails: {
+            vendorName: "",
+            productName: "",
+            cardNo: "",
+            barcode: "",
+
+
+
+
+        },
+    });
+    const [loading, setLoading] = useState(false);
+
+    const updateMainProduct = () => {
+
+         setLoading(true);
+        axios
+            .put("https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products", 
+                { _id: mainProduct.mainProductId, data: {_id: mainProduct.mainProductId,vendorDetails:mainProduct.vendorDetails} },
+                {
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                }
+                
+                
+             )
+            .then((response) => {
+                console.log("response", response);
+                setproductIdModel(false);
+            })
+            .catch((err) => {
+                console.error("Error updating main product:", err);
+                setError("Error updating main product. Please try again later.");
+            })
+            .finally(() => setLoading(false));
+    };
 
     useEffect(() => {
         const delayDebounceFn = setTimeout(() => {
@@ -110,6 +151,7 @@ export default function ProductsPage() {
                                                 <th className="px-4 py-3 text-left">Name</th>
                                                 <th className="px-4 py-3 text-left">Stock</th>
                                                 <th className="px-4 py-3 text-left">Price</th>
+                                                <th className="px-4 py-3 text-left">*</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -122,6 +164,34 @@ export default function ProductsPage() {
                                                         {product.stock ? "Yes" : "No"}
                                                     </td>
                                                     <td className="px-4 py-3">د.ع {product.price}</td>
+                                                    <td className=" flex space-x-1 px-4 py-3">
+                                                    <a className="btn btn-primary btn-xs" onClick={()=>{
+
+
+
+if (!product.mainPoduct || product.mainPoduct.length === 0) {
+    
+    setproductIdModel(true);
+    setMainProduct({ ...mainProduct,mainProductId:'', vendorDetails: { ...mainProduct.vendorDetails,
+        vendorName: 'طريق الشمس',
+        productName: product.name,
+        cardNo: product.cardNo,
+        barcode:    product.barcode,
+        
+    } });
+
+    
+    
+
+} else {
+    console.log("Product main exists");
+}
+
+
+
+                                                    }}> <FaSync/> </a>
+                                                    <a className="btn btn-primary btn-xs"> <FaPlus/> </a>
+                                                    </td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -158,6 +228,76 @@ export default function ProductsPage() {
                     </>
                 )}
             </div>
+
+            {productIdModel && (
+          <dialog id="my_modal_1" className="modal" open>
+            <div className="modal-box  ">
+              <div className=" ">
+                <div className="flex flex-row w-full   justify-between   ">
+                  <div>
+                    <h2 className="card-title">
+                      <a className="link-hover link text-xl">
+Enter the Product ID                       </a>
+                    </h2>
+                  </div>
+                </div>
+                <div className="flex flex-col space-y-10">
+                <div className="w-full     ">
+              <div className=" p-2 py-5 m-2 flex-col w-full  rounded-md   border-emerald-700 ">
+                <div className="flex  space-y-5  flex-col w-full   ">
+          
+
+                 
+                <div className="grid grid-cols-1 sm:grid-cols-1   w-full">
+                    <div className="flex-col w-full space-y-2 ">
+                     
+                      <input
+                        type="text"
+                        placeholder="Type here"
+                        className="input input-bordered w-full max-w-lg "
+                        value={mainProduct?.mainProductId}
+                        onChange={(e) =>
+                            setMainProduct({ ...mainProduct, mainProductId: e.target.value })
+                        }
+                      />{" "}
+                    </div>
+               
+
+             
+                  </div>
+              
+
+ 
+
+
+                  <div className="flex  w-full justify-between space-x-2 ">
+                  <div className="w-full">
+               <button
+                onClick={() => setproductIdModel(false)}
+                className="btn   btn-outline w-full  " disabled={loading}
+              >
+               Cancel
+              </button>   </div>  
+              <div className="w-full">
+              <button
+                onClick={() => updateMainProduct()}
+                className="btn   btn-primary w-full " disabled={loading}
+              >
+                Save
+              </button></div>
+            </div>
+                </div>
+              </div>
+            </div> 
+            
+             
+                </div>
+              </div>
+            </div>
+          </dialog>
+        )}
+
+
         </main>
     );
 }
