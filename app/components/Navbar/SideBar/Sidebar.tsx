@@ -132,12 +132,20 @@ Orders
           </li>{" "}
         */}
        
-          <li>
+       <li>
             <Link  className="my-1"href="/panel/categories">
             {/* <img src="../../../icons/categories.svg"></img> */}
 
 
 Categories 
+            </Link>
+          </li>{" "}
+          <li>
+            <Link  className="my-1"href="/panel/depo">
+            {/* <img src="../../../icons/categories.svg"></img> */}
+
+
+Depo 
             </Link>
           </li>{" "}
           {/* <li>
