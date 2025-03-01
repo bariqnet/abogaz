@@ -1,7 +1,7 @@
 "use client";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import { FaPlus, FaSearch, FaSync } from "react-icons/fa";
+import { FaCheck, FaPlus, FaSearch, FaSync } from "react-icons/fa";
 
 export default function ProductsPage() {
     const [products, setProducts] = useState([
@@ -11,9 +11,11 @@ export default function ProductsPage() {
             name: "",
             stock: false,
             price: 0,
-            mainPoduct:[]
+            mainPoduct:[],
+            productDetails: [],
         },
     ]);
+    const [totalCount, setTotalCount] = useState(0);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
@@ -65,6 +67,8 @@ export default function ProductsPage() {
         const delayDebounceFn = setTimeout(() => {
             setIsLoading(true);
             setError("");
+
+            console.log("searchTerm", searchTerm);
             axios
                 .post("https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/depo/getdepodata", {
                     page: currentPage,
@@ -72,9 +76,13 @@ export default function ProductsPage() {
                     search: searchTerm, // sending search query
                 })
                 .then((response) => {
+                    console.log("response", JSON.parse(response.data.body));  
+                    console.log("response", JSON.parse(response.data.body).results);  
+                    // console.log("response",  response);  
                     const body = JSON.parse(response.data.body);
-                    setProducts(body.data);
+                    setProducts(body.results);
                     setTotalPages(body.totalPages);
+                    setTotalCount(body.totalCount);
                 })
                 .catch((err) => {
                     console.error("Error fetching data:", err);
@@ -91,7 +99,7 @@ export default function ProductsPage() {
             <div className="flex flex-col w-screen sm:w-full p-10">
                 <div className="flex flex-row w-full justify-between my-10">
                     <h2 className="card-title text-4xl">
-                        Depo Data ({products.length})
+                        Depo Data ({totalCount } products)
                     </h2>
                     <label className="input shadow-sm flex items-center gap-2">
                         <FaSearch className="text-primary" />
@@ -165,7 +173,13 @@ export default function ProductsPage() {
                                                     </td>
                                                     <td className="px-4 py-3">د.ع {product.price}</td>
                                                     <td className=" flex space-x-1 px-4 py-3">
-                                                    <a className="btn btn-primary btn-xs" onClick={()=>{
+
+
+{product.productDetails && product.productDetails.length > 0 ? (
+    <span className="btn btn-success btn-xs"> <FaCheck/> </span>
+) :(
+    <>
+         <a className="btn btn-primary btn-xs" onClick={()=>{
 
 
 
@@ -190,7 +204,10 @@ if (!product.mainPoduct || product.mainPoduct.length === 0) {
 
 
                                                     }}> <FaSync/> </a>
-                                                    <a className="btn btn-primary btn-xs"> <FaPlus/> </a>
+                                                    <a className="btn btn-primary btn-xs"> <FaPlus/> </a></>
+)}
+
+                                               
                                                     </td>
                                                 </tr>
                                             ))}
