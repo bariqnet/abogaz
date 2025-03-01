@@ -31,6 +31,7 @@ interface Product {
   createdAt?: Date;
   updatedAt?: Date;
   stock?: number;
+  vendorDetails?:any;
 }
 
 export default Product;

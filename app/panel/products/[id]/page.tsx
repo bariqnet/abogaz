@@ -62,6 +62,7 @@ const Page = () => {
     createdAt: new Date(),
     updatedAt: new Date(),
     stock: 0,
+
   });
   const [image, setImage] = useState<File | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -542,7 +543,54 @@ const Page = () => {
                       </div>
 
                       <div className="divider col-span-2"></div>
+
+                    
+
+ 
+                      
                     </div>
+                    {product  && product.vendorDetails && (
+                      <div className="flex w-full space-y-2 ">
+                    <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                     
+                          Vendor Details 
+                        </h2>
+
+                        <div className="flex flex-col sm:flex-row space-y-2">
+                        <div className="flex flex-col space-y-2 w-full">
+                            <h2 className="card-title text-lg">
+             
+Name                            </h2> {product.vendorDetails.vendorName}
+                         <h2> </h2>
+                          </div>
+                          <div className="flex flex-col space-y-2 w-full">
+                            <h2 className="card-title text-lg">
+                          Card No.
+                            </h2> {product.vendorDetails.cardNo}
+                         <h2> </h2>
+                          </div>
+                          <div className="flex flex-col space-y-2 w-full">
+                            <h2 className="card-title text-lg">
+                       Barcode
+                            </h2> {product.vendorDetails.barcode}
+                         <h2> </h2>
+                          </div>
+                          <div className="flex flex-col space-y-2 w-full">
+                            <h2 className="card-title text-lg">
+                               Product Name
+                            </h2> {product.vendorDetails.productName}
+                         <h2> </h2>
+                          </div>
+                       
+                        </div>
+                    
+                      </div>
+
+                      
+
+                      </div>
+                   )}
                   </div>
                 </div>
               </div>
