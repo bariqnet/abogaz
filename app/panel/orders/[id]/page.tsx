@@ -13,14 +13,33 @@ import { useParams } from "next/navigation";
 
 import { format } from "date-fns";
 import axios from "axios";
+import Swal from "sweetalert2";
 
 Amplify.configure(config, { ssr: true });
 
 const Page = () => {
   const { id } = useParams();
-  const [order, setOrder] = useState<any>({});
+  const [order, setOrder] = useState<any>({
+    address: {
+      name: "",
+      phone: "",
+      address: "",
+    },
+    items: [],
+    pharmacies: [],
+  });
+
+  const [pharmaciesList, setPharmaciesList] = useState<any>([]);
+
+  const [showModal, setShowModal] = useState(false);
+  const [newStatus, setNewStatus] = useState("");
+  const [description, setDescription] = useState("");
+
+
 
   useEffect(() => {
+
+
     try {
       axios
         .post(
@@ -36,10 +55,54 @@ const Page = () => {
     }
   }, [id]);
 
+  const handleSaveStatus = async () => {
+    try {
+      const response = await axios.put(
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders",
+        {
+          id: order.id,
+          status: newStatus,
+          description: description,
+        }
+      );
+      console.log("response", response);
+      setShowModal(false);
+      setOrder({ ...order, status: newStatus });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+
   const formatDate = (dateString: any) => {
     const date = new Date(dateString);
-    return format(date, "dd.MM.yyyy - H:mm ");
+    return format(date, "dd.MM.yyyy - H:mm a");
   };
+
+
+  useEffect(() => {
+    axios
+      .post(
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
+      )
+      .then((res) => {
+        console.log("res", res);
+        return res;
+      })
+      .then((data) => {
+        console.log("data", data);
+
+        if (data.data.statusCode == 200) {
+          console.log("ph", data.data.body);
+          setPharmaciesList(data.data.body);
+        }
+      })
+      .catch((error) => {
+        console.log("error", error);
+      });
+  }
+  ,[]);
+
 
   return (
     <>
@@ -52,11 +115,93 @@ const Page = () => {
                 <h2 className="text-xl font-semibold text-primary">
                   Order Details
                 </h2>
-                <p className="text-gray-500">Wed, Aug 13, 2022, 4:34PM</p>
+                <p className="text-gray-500">{ order.createdAt && formatDate(order.createdAt)}</p>
+             
+
               </div>
-              <button className="btn btn-primary btn-outline">
-                <FaPrint></FaPrint> Print Invoice
-              </button>
+                <button
+                  className="btn btn-primary btn-outline"
+                  onClick={() => {
+                    const invoiceWindow = window.open("", "_blank");
+                    invoiceWindow?.document.write(`
+                      <html>
+                        <head>
+                          <title>Invoice</title>
+                          <style>
+                            body {
+                              font-family: Arial, sans-serif;
+                              padding: 20px;
+                            }
+                            .invoice {
+                              max-width: 800px;
+                              margin: auto;
+                            }
+                            .header {
+                              text-align: center;
+                              margin-bottom: 20px;
+                            }
+                            table {
+                              width: 100%;
+                              border-collapse: collapse;
+                            }
+                            th, td {
+                              border: 1px solid #000;
+                              padding: 8px;
+                              text-align: left;
+                            }
+                          </style>
+                        </head>
+                        <body>
+                          <div class="invoice">
+                            <div class="header">
+                              <h1>Invoice</h1>
+                              <p>Order No: ${order.orderNo}</p>
+                              <p>Date: ${order.createdAt ? formatDate(order.createdAt) : ""}</p>
+                            </div>
+                            <div>
+                              <h2>Customer Details</h2>
+                              <p>Name: ${order.address.name}</p>
+                              <p>Phone: ${order.address.phone}</p>
+                              <p>Address: ${order.address.address}</p>
+                            </div>
+                            <div>
+                              <h2>Order Items</h2>
+                              <table>
+                                <thead>
+                                  <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  ${order.items.map((item: any) => `
+                                    <tr>
+                                      <td>${item.product.title}</td>
+                                      <td>${item.count}</td>
+                                      <td>${item.product.price} IQD</td>
+                                      <td>${item.price} IQD</td>
+                                    </tr>
+                                  `).join('')}
+                                </tbody>
+                              </table>
+                            </div>
+                            <div>
+                              <h2>Total Price: ${order.totalPrice ? parseInt(order.totalPrice).toLocaleString() : ""} IQD</h2>
+                            </div>
+                          </div>
+                        </body>
+                      </html>
+                    `);
+                    invoiceWindow?.document.close();
+                    invoiceWindow?.focus();
+                    invoiceWindow?.print();
+                    invoiceWindow?.close();
+                  }}
+                >
+                  <FaPrint /> Print Invoice
+                </button>
             </div>
 
             <div className="flex flex-col  w-full bg-white p-8 rounded-lg shadow-sm space-y-5">
@@ -65,53 +210,124 @@ const Page = () => {
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
                 <div className="flex flex-col w-full space-y-2">
                   <h2>order No.</h2>
-                  <input
-                    type="text"
-                    className="input input-bordered rounded-none bordered max-w-xs "
-                    value={order.id}
-                  />
+                 
+                 <h2>{order.orderNo}</h2>
                 </div>
 
                 <div className="flex flex-col w-full space-y-2">
                   <h2>Customer Name</h2>
-                  <input
-                    type="text"
-                    className="input input-bordered rounded-none bordered max-w-xs "
-                    value={order.id}
-                  />
+                 { order &&order.address  && order.address.name   }
                 </div>
 
                 <div className="flex flex-col w-full space-y-2">
                   <h2>Pharmacy</h2>
                  
-                  <h2>{order.pharmacies&& order.pharmacies.length > 0 ? order.pharmacies[0].nameEn : 'No Pharmacy'}
-                  </h2>
+                  <select
+                    className="select select-bordered"
+                    // value={order.pharmacies && order.pharmacies.length > 0 ? order.pharmacies[0].id : ""}
+                    // onChange={(e) => {
+                    //   const selectedPharmacy = pharmaciesList.find(
+                    //     (pharmacy: any) => pharmacy.id === e.target.value
+                    //   );
+                    //   // setOrder({
+                    //   //   ...order,
+                    //   //   pharmacies: selectedPharmacy ? [selectedPharmacy] : [],
+                    //   // });
+                    // }}
+                  >
+                    <option disabled value="">
+                      Select Pharmacy
+                    </option>
+                    {pharmaciesList.map((pharmacy: any) => (
+                      <option key={pharmacy.id} value={pharmacy.id}>
+                        {pharmacy.nameEn}
+                      </option>
+                    ))}
+                  </select>
+
+
 
                 </div>
 
                 <div className="flex flex-col w-full space-y-2">
                   <h2>Total Price</h2>
-                  <input
-                    type="text"
-                    className="input input-bordered rounded-none bordered max-w-xs "
-                    value={order.id}
-                  />
+                  <h2>{order.totalPrice && parseInt(order.totalPrice).toLocaleString()} IQD</h2>
+
+               
                 </div>
 
                 <div className="flex flex-col w-full col-span-4 space-y-2">
                   <h2>Address</h2>
-                  <textarea
-                    className="input input-bordered rounded-none bordered  w-full"
-                    value={order.id}
-                  />
+                  <h2>{order &&order.address &&order.address.address}</h2>
+
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full"></div>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
-                <div className="flex flex-col w-full space-y-2">
+                <div className="flex flex-col w-fit space-y-2">
                   <h2>Status</h2>
-                  <h2>{ order.status}</h2>
+                  {/* Modal State */}
+                  {showModal && (
+                  <div className="modal modal-open">
+                    <div className="modal-box">
+                    <h3 className="font-bold text-lg">Change Status</h3>
+                    <select
+                      className="select select-bordered w-full mt-2"
+                      value={newStatus}
+                      onChange={(e) => setNewStatus(e.target.value)}
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="processing">Processing</option>
+                      <option value="completed">Completed</option>
+                      <option value="cancelled">Cancelled</option>
+                    </select>
+                    <textarea
+                      className="textarea textarea-bordered w-full mt-2"
+                      placeholder="Comment or description..."
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                    />
+                    <div className="modal-action">
+                      <button onClick={() => setShowModal(false)} className="btn btn-outline">
+                      Cancel
+                      </button>
+                  
+                      <button onClick={handleSaveStatus} className="btn btn-primary">
+                      Save
+                      </button>
+                    </div>
+                    </div>
+                  </div>
+                  )}
 
+                  {/* Status Display */}
+                  <div onClick={() => setShowModal(true)}>
+                  {order.status === "pending" && (
+                    <span className="bg-yellow-300 text-black px-2 py-1 rounded">
+                    {order.status}
+                    </span>
+                  )}
+                  {order.status === "processing" && (
+                    <span className="bg-blue-300 text-black px-2 py-1 rounded">
+                    {order.status}
+                    </span>
+                  )}
+                  {order.status === "completed" && (
+                    <span className="bg-green-300 text-black px-2 py-1 rounded">
+                    {order.status}
+                    </span>
+                  )}
+                  {order.status === "cancelled" && (
+                    <span className="bg-red-300 text-black px-2 py-1 rounded">
+                    {order.status}
+                    </span>
+                  )}
+                  {!["pending","processing","completed","cancelled"].includes(order.status) && (
+                    <span className="bg-gray-300 text-black px-2 py-1 rounded">
+                    {order.status || "N/A"}
+                    </span>
+                  )}
+                  </div>
                 </div>
 
                 <div className="flex flex-col w-full space-y-2">
@@ -122,13 +338,13 @@ const Page = () => {
 
                 <div className="flex flex-col w-full space-y-2">
                   <h2>Created Date</h2>
-                  <h2>{ order.createdAt}</h2>
+                  <h2>{ order.createdAt && formatDate(order.createdAt)}</h2>
 
                 </div>
 
                 <div className="flex flex-col w-full space-y-2">
                   <h2>Expected Delivery Date</h2>
-                 <h2>{ order.createdAt}</h2>
+                <h2>{order.createdAt &&  formatDate(new Date(new Date(order.createdAt).getTime() + 48 * 3600000))}</h2>
                 </div>
               </div>
             </div>
@@ -136,25 +352,27 @@ const Page = () => {
               <h2 className="font-bold">Order Details </h2>
 
               <table className="table table-zebra w-full">
-                <thead>
+              <tbody>
+                  <tr>
+                    <td>Product Name</td>
+                    <td>Count</td>
+                    <td>Item Price</td>
+                    <td>Total Price</td>
+                  </tr>
+                </tbody>
+
+                <tbody>
                   {order.items &&
                     order.items.map((product: any, index: number) => (
                       <tr key={index}>
-                        <td>{product.name}</td>
-                        <td>{product.quantity}</td>
-                        <td>{product.price}</td>
-                        <td>{product.total}</td>
+                        <td>{product.product.title}</td>
+                        <td>{product.count}</td>
+                        <td>{product.product.price} IQD</td>
+                        <td>{product.price} IQD</td>
                       </tr>
                     ))}
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Product Name</td>
-                    <td>1</td>
-                    <td>100</td>
-                    <td>100</td>
-                  </tr>
                 </tbody>
+              
               </table>
             </div>
 
@@ -165,7 +383,7 @@ const Page = () => {
                 <div className="flex flex-col w-full col-span-4 space-y-2">
                   <textarea
                     className="input input-bordered rounded-none bordered  w-full"
-                    value={order.id}
+                    value={order.desc}
                   />  
                 </div>
               </div>
@@ -173,6 +391,67 @@ const Page = () => {
 
             <div className=" w-full flex space-x-5   justify-end">
             <button className="btn btn-wide btn-outline">cancel</button>
+            { order.status !== "delivered" && (
+   <button
+   className="btn btn-wide btn-primary"
+   onClick={async () => {
+   const statusCycle = ["pending", "preparing", "shipping", "delivered"];
+   const currentIndex = statusCycle.findIndex((s) => s === order.status);
+   const newIndex =
+     currentIndex === -1 || currentIndex === statusCycle.length - 1
+     ? 0
+     : currentIndex + 1;
+   const newStatus = statusCycle[newIndex];
+
+   console.log("Order status changed to:", newStatus);
+
+   console.log("order", {
+       
+     "_id": order._id,
+     "data": {
+       status: newStatus,
+   
+ 
+ }});  
+
+  try {
+    const result = await Swal.fire({
+     title: "Are you sure?",
+     text: `Do you really want to change status to ${newStatus}?`,
+     icon: "warning",
+     showCancelButton: true,
+     confirmButtonText: "Yes, change it!",
+    });
+    if (!result.isConfirmed) return;
+    
+    const response = await axios.put(
+     "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders",
+     {
+      "_id": order._id,
+      "data": {
+        status: newStatus,
+      },
+     }
+    );
+    console.log("response", response);
+    setOrder({ ...order, status: newStatus });
+  } catch (error) {
+    console.error(error);
+  }
+     }}
+   >
+     Next Status: {
+     (() => {
+       const statusCycle = ["pending", "preparing", "shipping", "delivered"];
+       const currentIndex = statusCycle.findIndex((s) => s === order.status);
+       return currentIndex === -1 || currentIndex === statusCycle.length - 1
+       ? statusCycle[0]
+       : statusCycle[currentIndex + 1];
+     })()
+     }
+ </button>)
+            }
+           
             <button className="btn btn-wide btn-primary">Save</button>
               
                     
