@@ -8,16 +8,35 @@ import { format } from "date-fns";
 const Page = () => {
   const [blogsList, setBlogsList] = useState<any>([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);  
+  const [totalPages, setTotalPages]= useState(0);  
+  const [vendorFilter, setVendorFilter] = useState("all");
+  const [totalVendorDetails, setTotalVendorDetails] = useState(0);
+  const [totalNoVendorDetails, setTotalNoVendorDetails] = useState(0);
+
+
 
   useEffect(() => {
     axios
       .post(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products/getproducts"
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",{
+          "page": currentPage,
+          "limit": 10,
+          "search": searchTerm,
+          "vendorFilter":vendorFilter
+        }
       )
       .then((response) => {
-        setBlogsList(response.data.body);
+        console.log('products',JSON.parse(response.data.body)); 
+        setBlogsList(JSON.parse(response.data.body).results);
+        setCurrentPage(JSON.parse(response.data.body).page);
+        setTotalItems(JSON.parse(response.data.body).totalCount);
+        setTotalPages(JSON.parse(response.data.body).totalPages);
+        setTotalVendorDetails(JSON.parse(response.data.body).totalVendorDetails);
+        setTotalNoVendorDetails(JSON.parse(response.data.body).totalNonVendorDetails); 
       });
-  }, []);
+    }, [currentPage, searchTerm, vendorFilter]);
 
   const formatDate = (dateString: any) => {
     const date = new Date(dateString);
@@ -74,31 +93,38 @@ const Page = () => {
           </div>
           <div className="flex w-full mb-10">
             <div className="stats shadow">
-              <div
-                className="stat cursor-pointer"
+                <div
+                className={`stat cursor-pointer   ${vendorFilter === "with" ? "  bg-green-100 " : ""}`}
                 onClick={() => {
                   // On click, update the page to show only vendor-filtered products.
-
-                  setSearchTerm("طريق الشمس");
+                  if (vendorFilter === "with") {
+                  setVendorFilter("all");
+                  } else {
+                  setVendorFilter("with");
+                  }
                 }}
-              >
+                >
                 <div className="stat-title"> Products Count</div>
                 <div className="stat-value">
-                  {blogsList.filter((item: any) => item.vendorDetails).length}
+                  {totalVendorDetails}
                 </div>
                 <div className="stat-desc">طريق الشمس</div>
-              </div>
+                </div>
               <div
-                className="stat cursor-pointer"
+                className={`stat cursor-pointer rounded-lg ${vendorFilter === "without" ? " bg-green-100" : ""}`}
                 onClick={() => {
                   // On click, update the page to show only vendor-filtered products.
-
-                  setSearchTerm("طريق الشمس");
+if(vendorFilter === "without"){
+  console.log("vendorFilter",vendorFilter);
+  setVendorFilter("all");
+}else{
+  setVendorFilter("without");
+}
                 }}
               >
                 <div className="stat-title"> Products Count</div>
                 <div className="stat-value">
-                  {blogsList.filter((item: any) => !item.vendorDetails).length}
+                  {totalNoVendorDetails}
                 </div>
                 <div className="stat-desc"> بدون مورد</div>
               </div>
@@ -130,7 +156,7 @@ const Page = () => {
                       key={index}
                     >
                       <img
-                        style={{ width: "100px" }}
+                        style={{ maxHeight:100, width: 50}}
                         src={
                           "https://djd1yxrzsg3j5.cloudfront.net/public/" +
                           (item.img && item.img.length > 0 ? item.img[0] : "")
@@ -177,6 +203,27 @@ const Page = () => {
               </table>
             </div>
           </section>
+          <div className="flex justify-center items-center mt-6 space-x-4">
+              <button
+                className="px-4 py-2 bg-gray-300 rounded disabled:opacity-50 transition-colors hover:bg-gray-400"
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                disabled={currentPage === 1}
+              >
+                Previous
+              </button>
+              <span className="text-gray-700">
+                Page {currentPage} of {totalPages}
+              </span>
+              <button
+                className="px-4 py-2 bg-gray-300 rounded disabled:opacity-50 transition-colors hover:bg-gray-400"
+                onClick={() =>
+                  setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                }
+                disabled={currentPage === totalPages}
+              >
+                Next
+              </button>
+            </div>
         </div>
       </main>
     </>
