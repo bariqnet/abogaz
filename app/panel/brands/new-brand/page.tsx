@@ -211,7 +211,7 @@ import User from "@/models/User";
 
             <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
-                href={"/panel/sliders"}
+                href={"/panel/brands"}
                 className="btn btn-outline w-full sm:btn-wide "
               >
                 Cancels

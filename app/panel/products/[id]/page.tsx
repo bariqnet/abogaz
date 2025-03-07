@@ -225,7 +225,7 @@ const Page = () => {
         .then((response) => {
           console.log("productx", id);
           console.log("productx", response.data);
-          setProduct(response.data.body[0]);
+          setProduct((JSON.parse(response.data.body).results)[0]);
         });
     }
   }, [id]);
