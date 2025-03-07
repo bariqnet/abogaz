@@ -148,6 +148,16 @@ Categories
 Depo 
             </Link>
           </li>{" "}
+
+          <li>
+            <Link  className="my-1"href="/panel/brands">
+            {/* <img src="../../../icons/categories.svg"></img> */}
+
+
+            Brands 
+            </Link>
+          </li>{" "}
+
           {/* <li>
             <Link  className="my-1"href="/panel/brands">
             <img src="../../../icons/brands.svg"></img>
