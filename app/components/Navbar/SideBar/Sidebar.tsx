@@ -158,6 +158,16 @@ Depo
             </Link>
           </li>{" "}
 
+
+          <li>
+            <Link  className="my-1"href="/panel/orders">
+            {/* <img src="../../../icons/categories.svg"></img> */}
+
+
+          Orders
+            </Link>
+          </li>{" "}
+
           {/* <li>
             <Link  className="my-1"href="/panel/brands">
             <img src="../../../icons/brands.svg"></img>

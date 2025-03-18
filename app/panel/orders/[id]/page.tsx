@@ -218,36 +218,7 @@ const Page = () => {
                   <h2>Customer Name</h2>
                  { order &&order.address  && order.address.name   }
                 </div>
-
-                <div className="flex flex-col w-full space-y-2">
-                  <h2>Pharmacy</h2>
-                 
-                  <select
-                    className="select select-bordered"
-                    // value={order.pharmacies && order.pharmacies.length > 0 ? order.pharmacies[0].id : ""}
-                    // onChange={(e) => {
-                    //   const selectedPharmacy = pharmaciesList.find(
-                    //     (pharmacy: any) => pharmacy.id === e.target.value
-                    //   );
-                    //   // setOrder({
-                    //   //   ...order,
-                    //   //   pharmacies: selectedPharmacy ? [selectedPharmacy] : [],
-                    //   // });
-                    // }}
-                  >
-                    <option disabled value="">
-                      Select Pharmacy
-                    </option>
-                    {pharmaciesList.map((pharmacy: any) => (
-                      <option key={pharmacy.id} value={pharmacy.id}>
-                        {pharmacy.nameEn}
-                      </option>
-                    ))}
-                  </select>
-
-
-
-                </div>
+ 
 
                 <div className="flex flex-col w-full space-y-2">
                   <h2>Total Price</h2>
@@ -255,15 +226,6 @@ const Page = () => {
 
                
                 </div>
-
-                <div className="flex flex-col w-full col-span-4 space-y-2">
-                  <h2>Address</h2>
-                  <h2>{order &&order.address &&order.address.address}</h2>
-
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full"></div>
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
                 <div className="flex flex-col w-fit space-y-2">
                   <h2>Status</h2>
                   {/* Modal State */}
@@ -329,6 +291,27 @@ const Page = () => {
                   )}
                   </div>
                 </div>
+                <div className="flex flex-col w-full col-span-1 space-y-2">
+                  <h2>City</h2>
+                  <h2>{order &&order.address &&order.address.city}</h2>
+
+                </div>
+                <div className="flex flex-col w-full col-span-1 space-y-2">
+                  <h2>Area</h2>
+                  <h2>{order &&order.address &&order.address.area}</h2>
+
+                </div>
+                <div className="flex flex-col w-full col-span-2 space-y-2">
+                  <h2>Address</h2>
+                  <h2>{order &&order.address &&order.address.address}</h2>
+
+                </div>
+
+                
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full"></div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
+              
 
                 <div className="flex flex-col w-full space-y-2">
                   <h2>Payment Type</h2>
@@ -358,17 +341,26 @@ const Page = () => {
                     <td>Count</td>
                     <td>Item Price</td>
                     <td>Total Price</td>
+                    <td>Vendor</td>
+                    <td>Vendor Product Name</td>
+                    <td>Vendor Product No</td>
+                    <td>Vendor Product Barcode</td>
                   </tr>
                 </tbody>
 
                 <tbody>
                   {order.items &&
-                    order.items.map((product: any, index: number) => (
+                    order.items.map((item: any, index: number) => (
                       <tr key={index}>
-                        <td>{product.product.title}</td>
-                        <td>{product.count}</td>
-                        <td>{product.product.price} IQD</td>
-                        <td>{product.price} IQD</td>
+                        <td>{item.product.nameEn}</td>
+                        <td>{item.count}</td>
+                        <td>{item.product.price} IQD</td>
+                        <td>{item.price} IQD</td>
+                        <td>{item.product.vendorDetails && item.product.vendorDetails.vendorName}</td>
+                        <td>{item.product.vendorDetails &&item.product.vendorDetails.productName}</td>
+                        <td>{item.product.vendorDetails &&item.product.vendorDetails.cardNo}</td>
+                        <td>{item.product.vendorDetails &&item.product.vendorDetails.barcode}</td>
+
                       </tr>
                     ))}
                 </tbody>

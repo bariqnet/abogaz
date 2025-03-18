@@ -3,7 +3,7 @@ import axios from "axios";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { FaEllipsisV, FaInfoCircle, FaPlus, FaSearch } from "react-icons/fa";
-import { format } from "date-fns";
+import { format, set } from "date-fns";
 
 const Page = () => {
   const [blogsList, setBlogsList] = useState<any>([]);
@@ -14,15 +14,17 @@ const Page = () => {
   const [vendorFilter, setVendorFilter] = useState("all");
   const [totalVendorDetails, setTotalVendorDetails] = useState(0);
   const [totalNoVendorDetails, setTotalNoVendorDetails] = useState(0);
-
+const [limit, setLimit] = useState(10);
+const [loading, setLoading] = useState(false);
 
 
   useEffect(() => {
+    setLoading(true);
     axios
       .post(
         "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",{
           "page": currentPage,
-          "limit": 10,
+          "limit": limit,
           "search": searchTerm,
           "vendorFilter":vendorFilter
         }
@@ -35,8 +37,10 @@ const Page = () => {
         setTotalPages(JSON.parse(response.data.body).totalPages);
         setTotalVendorDetails(JSON.parse(response.data.body).totalVendorDetails);
         setTotalNoVendorDetails(JSON.parse(response.data.body).totalNonVendorDetails); 
+        setLoading(false);
       });
-    }, [currentPage, searchTerm, vendorFilter]);
+    
+    }, [currentPage, searchTerm, vendorFilter,limit]);
 
   const formatDate = (dateString: any) => {
     const date = new Date(dateString);
@@ -69,6 +73,21 @@ const Page = () => {
             </div>
 
             <div className="flex space-x-5">
+
+            <label className="flex items-center gap-2">
+              Page Size
+              <select
+              value={limit}
+              onChange={(e) => setLimit(Number(e.target.value))}
+              className="select select-bordered"
+              >
+              <option value={10}>10</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+              <option value={1000}>1000</option>
+              
+              </select>
+            </label>
               <label className="input shadow-sm flex items-center gap-2">
                 <div className="text-primary">
                   <FaSearch />
@@ -148,57 +167,69 @@ if(vendorFilter === "without"){
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredList.map((item: any, index: any) => (
-                    <tr
-                      onClick={() => {
-                        window.location.href = "/panel/products/" + item._id;
-                      }}
-                      key={index}
-                    >
-                      <img
-                        style={{ maxHeight:100, width: 50}}
-                        src={
-                          "https://djd1yxrzsg3j5.cloudfront.net/public/" +
-                          (item.img && item.img.length > 0 ? item.img[0] : "")
-                        }
-                        onError={(e) => {
-                          e.currentTarget.src = "../../logo.svg";
-                        }}
-                        alt="Product Image"
-                      />
-                      <td>
-                        {item.nameEn} <br />
-                        {item.nameAr}
-                      </td>
-                      <td></td>
-                      <td>
-                        {item.category.length === 0
-                          ? ""
-                          : item.category[0].nameEn}
-                      </td>
-                      <td>
-                        {item.subcategories.length === 0
-                          ? ""
-                          : item.subcategories[0].nameEn}
-                      </td>
-                      <td>
-                        {item.thirdsubcategories.length === 0
-                          ? ""
-                          : item.thirdsubcategories[0].nameEn}
-                      </td>
-                      <td>
-                        {item.vendorDetails && item.vendorDetails.vendorName}
-                      </td>
-                      <td>
-                        <a
-                          href="#"
-                          className="badge badge-success badge-md rounded-sm"
-                        >
-                          {item.isActive ? "Active" : "Active"}
-                        </a>
+                  {loading ? (
+                    <tr>
+                      <td colSpan={9} className="text-center">
+                        Loading...
                       </td>
                     </tr>
-                  ))}
+                  ) : (
+                    filteredList.map((item: any, index: any) => (
+                      <tr
+                        onClick={() => {
+                          window.location.href = "/panel/products/" + item._id;
+                        }}
+                        key={index}
+                      >
+                        <td>
+                          <img
+                            style={{ maxHeight: 100, width: 50 }}
+                            src={
+                              "https://djd1yxrzsg3j5.cloudfront.net/public/" +
+                              (item.img && item.img.length > 0 ? item.img[0] : "")
+                            }
+                            onError={(e) => {
+                              e.currentTarget.src = "../../logo.svg";
+                            }}
+                            alt="Product Image"
+                          />
+                        </td>
+                        <td>
+                          {item.nameEn} <br />
+                          {item.nameAr}
+                        </td>
+                        <td>
+                          {item.brands.length === 0 ? "" : item.brands[0].nameEn}
+                        </td>
+                        <td>
+                          {item.category.length === 0
+                            ? ""
+                            : item.category[0].nameEn}
+                        </td>
+                        <td>
+                          {item.subcategories.length === 0
+                            ? ""
+                            : item.subcategories[0].nameEn}
+                        </td>
+                        <td>
+                          {item.thirdsubcategories.length === 0
+                            ? ""
+                            : item.thirdsubcategories[0].nameEn}
+                        </td>
+                        <td>
+                          {item.vendorDetails && item.vendorDetails.vendorName}
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="badge badge-success badge-md rounded-sm"
+                          >
+                            {item.isActive ? "Active" : "Active"}
+                          </a>
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
