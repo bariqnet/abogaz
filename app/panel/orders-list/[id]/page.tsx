@@ -153,42 +153,47 @@ const Page = () => {
                         </head>
                         <body>
                           <div class="invoice">
+                          <img src="../../logo.svg" alt="Google Logo" />
                             <div class="header">
                               <h1>Invoice</h1>
-                              <p>Order No: ${order.orderNo}</p>
+                              <p>Order No: ${order.orderNo?? "#001"}</p>
                               <p>Date: ${order.createdAt ? formatDate(order.createdAt) : ""}</p>
                             </div>
-                            <div>
-                              <h2>Customer Details</h2>
-                              <p>Name: ${order.address.name}</p>
-                              <p>Phone: ${order.address.phone}</p>
-                              <p>Address: ${order.address.address}</p>
-                            </div>
+                             
                             <div>
                               <h2>Order Items</h2>
                               <table>
                                 <thead>
-                                  <tr>
-                                    <th>Product</th>
-                                    <th>Quantity</th>
-                                    <th>Price</th>
-                                    <th>Total</th>
-                                  </tr>
+                                   <tr>
+                  <td>Vendor Product Name</td>
+                    <td>Vendor Product No</td>
+                    <td>Vendor Product Barcode</td>
+
+                    <td>Count</td>
+             
+                    <td>Product Name (system)</td>
+
+           
+                  </tr>
                                 </thead>
                                 <tbody>
                                   ${order.items.map((item: any) => `
-                                    <tr>
-                                      <td>${item.product.title}</td>
-                                      <td>${item.count}</td>
-                                      <td>${item.product.price} IQD</td>
-                                      <td>${item.price} IQD</td>
-                                    </tr>
+                                   
+                                         <tr key={index}>
+                           <td>${item.product.vendorDetails &&item.product.vendorDetails.productName}</td>
+                        <td>${item.product.vendorDetails &&item.product.vendorDetails.cardNo}</td>
+                        <td>${item.product.vendorDetails &&item.product.vendorDetails.barcode}</td>
+                        <td>${item.count}</td>
+       
+                      
+                        <td>${item.product.nameEn}</td>
+
+                      </tr>
                                   `).join('')}
                                 </tbody>
                               </table>
                             </div>
                             <div>
-                              <h2>Total Price: ${order.totalPrice ? parseInt(order.totalPrice).toLocaleString() : ""} IQD</h2>
                             </div>
                           </div>
                         </body>
