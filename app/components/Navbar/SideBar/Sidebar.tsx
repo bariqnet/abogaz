@@ -105,69 +105,17 @@ const Sidebar = () => {
 
        <ul className="menu mt-10">
         {/* <li className="mx-5 text-gray-400 mt-5">Dashboard</li> */}
-        <li>
-            <Link  className="my-1"href="/panel/products">
-
-{/* <img src="../../../icons/home.svg"></img> */}
-Home
-            </Link>
-          </li>{" "}
+        
 
           <li>
-            <Link  className="my-1"href="/panel/products">
-{/* 
-            <img src="../../../icons/products.svg"></img> */}
+            <Link  className="my-1"href="/panel/orders-list">
+            {/* <img src="../../../icons/categories.svg"></img> */}
 
-Products
-            </Link>
-          </li>{" "}
-
-          {/* <li>
-            <Link  className="my-1"href="/panel/orders">
-
-            <img src="../../../icons/orders.svg"></img>
-
-Orders
-            </Link>
-          </li>{" "}
-        */}
        
-       <li>
-            <Link  className="my-1"href="/panel/categories">
-            {/* <img src="../../../icons/categories.svg"></img> */}
 
-
-Categories 
+          Orders List
             </Link>
           </li>{" "}
-          <li>
-            <Link  className="my-1"href="/panel/depo">
-            {/* <img src="../../../icons/categories.svg"></img> */}
-
-
-Depo 
-            </Link>
-          </li>{" "}
-
-          <li>
-            <Link  className="my-1"href="/panel/brands">
-            {/* <img src="../../../icons/categories.svg"></img> */}
-
-
-            Brands 
-            </Link>
-          </li>{" "}
-
-
-          <li>
-            <Link  className="my-1"href="/panel/orders">
-            {/* <img src="../../../icons/categories.svg"></img> */}
-
-
-          Orders
-            </Link>
-          </li>{" "}
-
           {/* <li>
             <Link  className="my-1"href="/panel/brands">
             <img src="../../../icons/brands.svg"></img>
