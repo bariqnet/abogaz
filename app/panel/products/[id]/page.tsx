@@ -62,6 +62,8 @@ const Page = () => {
     createdAt: new Date(),
     updatedAt: new Date(),
     stock: 0,
+    specialoffer: false,
+    bestseller: false,
 
   });
   const [image, setImage] = useState<File | null>(null);
@@ -310,10 +312,42 @@ const Page = () => {
                 </h2>
               </div>
             </div>
+ 
+
             <div className="flex flex-col space-y-10">
               <div className=" ">
                 <div className="sm:card-body flex-col  ">
                   <div className="flex  space-y-10 flex-col w-full">
+                      <div className="flex w-full  justify-end items-end ">
+              <div className="flex-col w-full space-y-2 items-end justify-end">
+                      <label className="flex items-center">
+                      <input
+                        type="checkbox"
+                        className="checkbox"
+                        checked={product.specialoffer || false}
+                        onChange={(e) =>
+                        setProduct({ ...product, specialoffer: e.target.checked })
+                        }
+                      />
+                      <span className="ml-2">Special Offer</span>
+                      </label>
+                    </div>
+                    <div className="flex-col w-full space-y-2">
+                      <label className="flex items-center">
+                      <input
+                        type="checkbox"
+                        className="checkbox"
+                        checked={product.bestseller || false}
+                        onChange={(e) =>
+                        setProduct({ ...product, bestseller: e.target.checked })
+                        }
+                      />
+                      <span className="ml-2">Best Seller</span>
+                      </label>
+                    </div>
+
+              </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="flex-col w-full space-y-2   ">
                         <h2 className="card-title text-lg">

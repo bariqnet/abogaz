@@ -32,6 +32,8 @@ interface Product {
   updatedAt?: Date;
   stock?: number;
   vendorDetails?:any;
+  specialoffer?: boolean;
+  bestseller?: boolean;
 }
 
 export default Product;
