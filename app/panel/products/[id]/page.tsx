@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import {
   FaBox,
   FaEllipsisV,
@@ -53,6 +53,7 @@ const Page = () => {
     activeIngredientsEn: "",
     activeIngredientsAr: "",
     catId: "",
+    vendorId: "",
     subCatId: "",
     brandId: "",
     supplierId: "",
@@ -70,6 +71,7 @@ const Page = () => {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const [vendorsList, setVendorsList] = useState<any[]>([]);
   const [brandsList, setBrandsList] = useState<any[]>([]);
   const [categoriesList, setCategoriesList] = useState<any[]>([]);
   const [subCategoriesList, setSubCategoriesList] = useState<any[]>([]);
@@ -263,6 +265,23 @@ const Page = () => {
         setCategoriesList(response.data.body);
       });
   }, []);
+
+  useEffect(() => {
+    axios
+      .post(
+        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      )
+      .then((response) => {
+        console.log("vendors",JSON.parse( response.data.body).results);
+        setVendorsList(JSON.parse( response.data.body).results);
+      });
+  }, []);
+
 
   useEffect(() => {
     console.log("product.catId", product.catId);
@@ -547,6 +566,35 @@ const Page = () => {
                           onChange={handleImageChange}
                         />{" "}
                       </div>
+
+                        <div className="flex-col w-full space-y-2 ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                       Vendor
+                        </h2>
+                        <select
+                            className="input input-bordered w-full max-w-lg"
+                            value={product?.vendorId}
+                            onChange={(e) =>
+                              setProduct({
+                                ...product,
+                                vendorId: e.target.value,
+                                vendorDetails: {
+                                  ...product.vendorDetails,
+                                  vendorName: e.target.options[e.target.selectedIndex].text,
+                                },
+                              })
+                            }
+                          >
+                          <option value="">Select  Vendor</option>
+                          {vendorsList?.map((v, index: any) => (
+                            <option key={index} value={v._id}>
+                              {v.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
                       <div className="divider col-span-2"></div>
 
                       <div className="flex-col w-full space-y-2 ">
@@ -591,30 +639,74 @@ const Page = () => {
                           Vendor Details 
                         </h2>
 
-                        <div className="flex flex-col sm:flex-row space-y-2">
+                        <div className="    sm:grid grid-cols-2 gap-4 space-y-2 items-center">
                         <div className="flex flex-col space-y-2 w-full">
                             <h2 className="card-title text-lg">
              
 Name                            </h2> {product.vendorDetails.vendorName}
-                         <h2> </h2>
+                         
                           </div>
                           <div className="flex flex-col space-y-2 w-full">
                             <h2 className="card-title text-lg">
-                          Card No.
-                            </h2> {product.vendorDetails.cardNo}
-                         <h2> </h2>
+                              Card No.
+                            </h2>
+                            <input
+                              type="text"
+                              className="input input-bordered w-full"
+                              value={product.vendorDetails?.cardNo || ""}
+                              onChange={(e) =>
+                              setProduct({
+                                ...product,
+                                vendorDetails: {
+                                ...product.vendorDetails,
+                                cardNo: e.target.value,
+                                },
+                              })
+                              }
+                            />
+                         
                           </div>
                           <div className="flex flex-col space-y-2 w-full">
                             <h2 className="card-title text-lg">
-                       Barcode
-                            </h2> {product.vendorDetails.barcode}
-                         <h2> </h2>
+                              Barcode
+                            </h2>
+                            <input
+                              type="text"
+                              className="input input-bordered w-full"
+                              value={product.vendorDetails?.barcode || ""}
+                              onChange={(e) =>
+                              setProduct({
+                                ...product,
+                                vendorDetails: {
+                                ...product.vendorDetails,
+                                barcode: e.target.value,
+                                },
+                              })
+                              }
+                            />
+                         
                           </div>
                           <div className="flex flex-col space-y-2 w-full">
-                            <h2 className="card-title text-lg">
-                               Product Name
-                            </h2> {product.vendorDetails.productName}
-                         <h2> </h2>
+                            <div>
+                              <h2 className="card-title text-lg">
+                                Product Name
+                              </h2>
+                              <input
+                                type="text"
+                                className="input input-bordered w-full"
+                                value={product.vendorDetails?.productName || ""}
+                                onChange={(e) =>
+                                  setProduct({
+                                    ...product,
+                                    vendorDetails: {
+                                      ...product.vendorDetails,
+                                      productName: e.target.value,
+                                    },
+                                  })
+                                }
+                              />
+                            </div>
+                         
                           </div>
                        
                         </div>

@@ -20,6 +20,7 @@ interface Product {
   instructionAr?: string;
   activeIngredientsEn?: string;
   activeIngredientsAr?: string;
+  vendorId?: string;
   catId?: string;
   subCatId?: string;
   thirdSubCatId?: string;
