@@ -52,7 +52,7 @@ const Sidebar = () => {
 
         axios
           .post(
-            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/users/getusersbyid",
+            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/users/getuserbyemail",
             {
               email: userAttributes.email,
             },
@@ -104,33 +104,25 @@ const Sidebar = () => {
 
 
        <ul className="menu mt-10">
-        {/* <li className="mx-5 text-gray-400 mt-5">Dashboard</li> */}
-        <li>
+
+{userStore.user?.role === "admin" ? (
+  <li>
+           <li>
             <Link  className="my-1"href="/panel/products">
 
-{/* <img src="../../../icons/home.svg"></img> */}
-Home
+ Home
             </Link>
           </li>{" "}
 
           <li>
             <Link  className="my-1"href="/panel/products">
-{/* 
-            <img src="../../../icons/products.svg"></img> */}
+ 
 
 Products
             </Link>
           </li>{" "}
 
-          {/* <li>
-            <Link  className="my-1"href="/panel/orders">
-
-            <img src="../../../icons/orders.svg"></img>
-
-Orders
-            </Link>
-          </li>{" "}
-        */}
+      
        
        <li>
             <Link  className="my-1"href="/panel/categories">
@@ -142,8 +134,7 @@ Categories
           </li>{" "}
           <li>
             <Link  className="my-1"href="/panel/depo">
-            {/* <img src="../../../icons/categories.svg"></img> */}
-
+ 
 
 Depo 
             </Link>
@@ -151,8 +142,7 @@ Depo
 
           <li>
             <Link  className="my-1"href="/panel/brands">
-            {/* <img src="../../../icons/categories.svg"></img> */}
-
+ 
 
             Brands 
             </Link>
@@ -161,62 +151,41 @@ Depo
 
           <li>
             <Link  className="my-1"href="/panel/orders">
-            {/* <img src="../../../icons/categories.svg"></img> */}
-
+ 
 
           Orders
             </Link>
           </li>{" "}
 
+
+  <li>
+            <Link  className="my-1"href="/panel/orders">
  
-          {/* <li>
-            <Link  className="my-1"href="/panel/brands">
-            <img src="../../../icons/brands.svg"></img>
 
-Brands 
+          Orders 
             </Link>
-          </li>{" "} */}
-          {/* <li>
-            <Link  className="my-1"href="/panel/brands">
+          </li>{" "}
 
-            <img src="../../../icons/customers.svg"></img>
 
-Customers 
+  </li>
+) : userStore.user?.role === "depo" ? (
+  <li>
+ 
+            <Link  className="my-1"href="/panel/depo-orders">
+ 
+
+          Orders 
             </Link>
-          </li>{" "} */}
        
-          {/* <li>
-            <Link  className="my-1"href="/panel/customers">
-            <img src="../../../icons/users.svg"></img>
+  </li>
+) : null}
+  
 
 
-Users
-            </Link>
-          </li>{" "} */}
-          {/* <li>
-            <Link  className="my-1"href="/panel/users">
-            <img src="../../../icons/contact.svg"></img>
 
 
-Contact Requests
-            </Link>
-          </li>{" "} */}
 
-          {/* <li>
-            <Link  className="my-1"href="/panel/contact-requests">
-            <img src="../../../icons/email.svg"></img>
-
-Emails Subscriptions 
-            </Link>     
-          </li> */}
-          {/* <li>
-            <Link  className="my-1"href="/panel/settings">
-            <img src="../../../icons/home.svg"></img>
-
-Settings            </Link>     
-          </li> */}
-          
-          {" "}
+        
        
         
         </ul>
