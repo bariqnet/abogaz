@@ -238,45 +238,7 @@ const Page = () => {
                 </div>
                 <div className="flex flex-col w-fit space-y-2">
                   <h2>Status</h2>
-                  {/* Modal State */}
-                  {showModal && (
-                    <div className="modal modal-open">
-                      <div className="modal-box">
-                        <h3 className="font-bold text-lg">Change Status</h3>
-                        <select
-                          className="select select-bordered w-full mt-2"
-                          value={newStatus}
-                          onChange={(e) => setNewStatus(e.target.value)}
-                        >
-                          <option value="pending">Pending</option>
-                          <option value="processing">Processing</option>
-                          <option value="completed">Completed</option>
-                          <option value="cancelled">Cancelled</option>
-                        </select>
-                        <textarea
-                          className="textarea textarea-bordered w-full mt-2"
-                          placeholder="Comment or description..."
-                          value={description}
-                          onChange={(e) => setDescription(e.target.value)}
-                        />
-                        <div className="modal-action">
-                          <button
-                            onClick={() => setShowModal(false)}
-                            className="btn btn-outline"
-                          >
-                            Cancel
-                          </button>
-
-                          <button
-                            onClick={handleSaveStatus}
-                            className="btn btn-primary"
-                          >
-                            Save
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
+             
 
                   {/* Status Display */}
                   <div onClick={() => setShowModal(true)}>
@@ -285,12 +247,22 @@ const Page = () => {
                         {order.status}
                       </span>
                     )}
-                    {order.status === "processing" && (
+                    {order.status === "preparing" && (
                       <span className="bg-blue-300 text-black px-2 py-1 rounded">
                         {order.status}
                       </span>
                     )}
-                    {order.status === "completed" && (
+                    {order.status === "ready to pick" && (
+                      <span className="bg-purple-300 text-black px-2 py-1 rounded">
+                        {order.status}
+                      </span>
+                    )}
+                    {order.status === "shipping" && (
+                      <span className="bg-sky-300 text-black px-2 py-1 rounded">
+                        {order.status}
+                      </span>
+                    )}
+                    {order.status === "delivered" && (
                       <span className="bg-green-300 text-black px-2 py-1 rounded">
                         {order.status}
                       </span>
@@ -302,8 +274,10 @@ const Page = () => {
                     )}
                     {![
                       "pending",
-                      "processing",
-                      "completed",
+                      "preparing",
+                      "ready to pick",
+                      "shipping",
+                      "delivered",
                       "cancelled",
                     ].includes(order.status) && (
                       <span className="bg-gray-300 text-black px-2 py-1 rounded">
@@ -440,6 +414,7 @@ const Page = () => {
                     const statusCycle = [
                       "pending",
                       "preparing",
+                      "ready to pick",
                       "shipping",
                       "delivered",
                     ];
@@ -491,8 +466,9 @@ const Page = () => {
                   Next Status:{" "}
                   {(() => {
                     const statusCycle = [
-                      "pending",
+                     "pending",
                       "preparing",
+                      "ready to pick",
                       "shipping",
                       "delivered",
                     ];
