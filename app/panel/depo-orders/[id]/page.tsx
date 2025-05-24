@@ -15,6 +15,7 @@ import { format } from "date-fns";
 import axios from "axios";
 import Swal from "sweetalert2";
 import UseAuthStore from "@/app/store";
+import Link from "next/link";
 
 Amplify.configure(config, { ssr: true });
 
@@ -332,75 +333,98 @@ const Page = () => {
             </div>
 
             <div className=" w-full flex space-x-5   justify-end">
-              <button className="btn btn-wide btn-outline">cancel</button>
+              <Link href='/panel/depo-orders/' className="btn btn-wide btn-outline">cancel</Link>
               {order.status !== "ready to pick" && (
                 <button
-                  className="btn btn-wide btn-primary"
+                  className={`btn btn-wide ${(() => {
+                  const statusCycle = [
+                    "pending",
+                    "preparing",
+                    "ready to pick",
+                  ];
+                  const currentIndex = statusCycle.findIndex(
+                    (s) => s === order.status
+                  );
+                  const newIndex =
+                    currentIndex === -1 ||
+                    currentIndex === statusCycle.length - 1
+                    ? 0
+                    : currentIndex + 1;
+                  const nextStatus = statusCycle[newIndex];
+
+                  const statusColors: Record<string, string> = {
+                    pending: "btn-warning",
+                    preparing: "btn-info",
+                    "ready to pick": "btn-success",
+                  };
+
+                  return statusColors[nextStatus] || "btn-secondary";
+                  })()}`}
                   onClick={async () => {
-                    const statusCycle = [
-                      "pending",
-                      "preparing",
-                      "ready to pick",
-                    ];
-                    const currentIndex = statusCycle.findIndex(
-                      (s) => s === order.status
-                    );
-                    const newIndex =
-                      currentIndex === -1 ||
-                      currentIndex === statusCycle.length - 1
-                        ? 0
-                        : currentIndex + 1;
-                    const newStatus = statusCycle[newIndex];
+                  const statusCycle = [
+                    "pending",
+                    "preparing",
+                    "ready to pick",
+                  ];
+                  const currentIndex = statusCycle.findIndex(
+                    (s) => s === order.status
+                  );
+                  const newIndex =
+                    currentIndex === -1 ||
+                    currentIndex === statusCycle.length - 1
+                    ? 0
+                    : currentIndex + 1;
+                  const newStatus = statusCycle[newIndex];
 
-                    console.log("Order status changed to:", newStatus);
+                  console.log("Order status changed to:", newStatus);
 
-                    console.log("order", {
+                  console.log("order", {
+                    _id: order._id,
+                    data: {
+                    status: newStatus,
+                    },
+                  });
+
+                  try {
+                    const result = await Swal.fire({
+                    title: "Are you sure?",
+                    text: `Do you really want to change status to ${newStatus}?`,
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Yes, change it!",
+                    });
+                    if (!result.isConfirmed) return;
+
+                    const response = await axios.put(
+                    "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders",
+                    {
                       _id: order._id,
                       data: {
-                        status: newStatus,
+                      status: newStatus,
                       },
-                    });
-
-                    try {
-                      const result = await Swal.fire({
-                        title: "Are you sure?",
-                        text: `Do you really want to change status to ${newStatus}?`,
-                        icon: "warning",
-                        showCancelButton: true,
-                        confirmButtonText: "Yes, change it!",
-                      });
-                      if (!result.isConfirmed) return;
-
-                      const response = await axios.put(
-                        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders",
-                        {
-                          _id: order._id,
-                          data: {
-                            status: newStatus,
-                          },
-                        }
-                      );
-                      console.log("response", response);
-                      setOrder({ ...order, status: newStatus });
-                    } catch (error) {
-                      console.error(error);
                     }
+                    );
+                    console.log("response", response);
+                    setOrder({ ...order, status: newStatus });
+                  } catch (error) {
+                    console.error(error);
+                  }
                   }}
                 >
                   Next Status:{" "}
                   {(() => {
-                    const statusCycle = [
-                      "pending",
-                      "preparing",
-                      "ready to pick",
-                    ];
-                    const currentIndex = statusCycle.findIndex(
-                      (s) => s === order.status
-                    );
-                    return currentIndex === -1 ||
-                      currentIndex === statusCycle.length - 1
-                      ? statusCycle[0]
-                      : statusCycle[currentIndex + 1];
+                  const statusCycle = [
+                    "pending",
+                    "preparing",
+                    "ready to pick",
+                  ];
+                  const currentIndex = statusCycle.findIndex(
+                    (s) => s === order.status
+                  );
+                  return currentIndex === -1 ||
+                    currentIndex === statusCycle.length - 1
+                    ? statusCycle[0]
+                    : statusCycle[currentIndex + 1];
                   })()}
                 </button>
               )}

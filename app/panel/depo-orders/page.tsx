@@ -101,7 +101,19 @@ const Page = () => {
 												<td>{order.totalPrice}</td>
 												<td>{order.address && order.address.address}</td>
 												<td>
-													<div className="badge badge-primary rounded-md text-xs">
+													<div
+														className={`badge rounded-md text-xs ${
+															order.status === 'pending'
+																? 'badge-info'
+																: order.status === 'preparing'
+																? 'badge-info'
+																: order.status === 'ready to pick'
+																? 'badge-success'
+																: order.status === 'Canceled'
+																? 'badge-error'
+																: 'badge-primary'
+														}`}
+													>
 														{order.status}
 													</div>
 												</td>
