@@ -257,10 +257,10 @@ const Page = () => {
               <table className="table table-zebra w-full">
                 <tbody>
                   <tr>
+                    <td></td>
                     <td>Product Name</td>
                     <td>Count</td>
-                    <td>Item Price</td>
-                    <td>Total Price</td>
+           
                     <td>Vendor</td>
                     <td>Vendor Product Name</td>
                     <td>Vendor Product No</td>
@@ -295,8 +295,7 @@ const Page = () => {
                           </td>
                           <td>{item.product.nameEn}</td>
                           <td>{item.count}</td>
-                          <td>{item.product.price} د.ع</td>
-                          <td>{item.price} د.ع</td>
+                         
                           <td>
                             {item.product.vendorDetails &&
                               item.product.vendorDetails.vendorName}

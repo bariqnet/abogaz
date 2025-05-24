@@ -98,7 +98,8 @@ const Sidebar = () => {
       {" "}
       <label htmlFor="my-drawer" className="drawer-overlay"></label>
       {/* <!-- sidebar menu --> */}
-      <nav className="flex min-h-screen w-72 flex-col gap-2 overflow-y-auto bg-base-100 px-6 py-10">
+      <nav className="flex h-screen justify-between w-72 flex-col gap-2 overflow-y-auto bg-base-100 px-6 py-10">
+     <div className="flex flex-col">
         <div className="mx-4 flex items-center gap-2 font-black">
         <img src="../../logo.svg" width={150} ></img>
         </div>
@@ -158,14 +159,7 @@ Depo
             </Link>
           </li>{" "}
 
-
-  <li>
-            <Link  className="my-1"href="/panel/orders">
  
-
-          Orders 
-            </Link>
-          </li>{" "}
 
 
   </li>
@@ -190,10 +184,8 @@ Depo
        
         
         </ul>
-      </nav>
-      {/* <!-- /sidebar menu --> */}
-
-             <div  className=" flex flex-col gap-5 w-full justify-start mx-5 ">
+        </div>
+              <div  className=" flex flex-col gap-5 w-full justify-start mx-5 ">
         {/* <a href="#" className=" flex space-x-5 text-lg text-green-500 w-full items-center px-6 ">
           <FaSignOutAlt/>
           <div>Logout</div>
@@ -221,6 +213,10 @@ Depo
         <h2 className="text-start text-gray-500">Settings</h2>
   </div> */}
         </div>
+      </nav>
+      {/* <!-- /sidebar menu --> */}
+
+       
         
     </div>
   );
