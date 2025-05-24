@@ -6,8 +6,9 @@ import React, { useEffect, useState } from "react";
 import { Amplify } from "aws-amplify";
 import config from '../../../aws-exports';
 import UseAuthStore from "@/app/store";
-import { fetchAuthSession, fetchUserAttributes, getCurrentUser } from "aws-amplify/auth";
+import { fetchAuthSession, fetchUserAttributes, getCurrentUser, signOut } from "aws-amplify/auth";
 import axios from "axios";
+import { FaRegUser, FaSignOutAlt } from "react-icons/fa";
 Amplify.configure(config,{ ssr: true });
 
 const Sidebar = () => {
@@ -191,6 +192,36 @@ Depo
         </ul>
       </nav>
       {/* <!-- /sidebar menu --> */}
+
+             <div  className=" flex flex-col gap-5 w-full justify-start mx-5 ">
+        {/* <a href="#" className=" flex space-x-5 text-lg text-green-500 w-full items-center px-6 ">
+          <FaSignOutAlt/>
+          <div>Logout</div>
+        </a> */}
+
+<div className="flex justify-start items-center gap-2">
+<FaRegUser/>        <h2 className="text-center text-gray-500">{userStore.user?.fullName}</h2>
+  </div>
+  <div className="flex justify-start items-center gap-2"
+  
+  onClick={() => {
+    signOut();
+    userStore.logout();
+    window.location.href = "/login";
+  }
+
+
+  }
+  >
+  <FaSignOutAlt/>
+        <h2 className="text-center text-gray-500">Logout</h2>
+  </div>
+  {/* <div className="flex justify-start items-center gap-2">
+        <img src="../../../settings.svg"  ></img>
+        <h2 className="text-start text-gray-500">Settings</h2>
+  </div> */}
+        </div>
+        
     </div>
   );
 };

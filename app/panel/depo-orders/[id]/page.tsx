@@ -30,9 +30,8 @@ const Page = () => {
     pharmacies: [],
   });
 
-    const userStore = UseAuthStore();
+  const userStore = UseAuthStore();
 
-    
   const [pharmaciesList, setPharmaciesList] = useState<any>([]);
 
   const [showModal, setShowModal] = useState(false);
@@ -119,7 +118,7 @@ const Page = () => {
                 className="btn btn-primary btn-outline"
                 onClick={() => {
                   const invoiceWindow = window.open("", "_blank");
-                    invoiceWindow?.document.write(`
+                  invoiceWindow?.document.write(`
                       <html>
                       <head>
                       <title>فاتورة</title>
@@ -163,8 +162,10 @@ const Page = () => {
                         </div>
                         <div class="header">
                         <h1>طلبية samaalmuram.com</h1>
-                        <p>رقم الطلب: ${order.orderNo??'00001'}</p>
-                        <p>التاريخ: ${order.createdAt ? formatDate(order.createdAt) : ""}</p>
+                        <p>رقم الطلب: ${order.orderNo ?? "00001"}</p>
+                        <p>التاريخ: ${
+                          order.createdAt ? formatDate(order.createdAt) : ""
+                        }</p>
                         </div>
                       </div>
                       <div>
@@ -187,30 +188,50 @@ const Page = () => {
                         </tbody>
                         <tbody>
                           ${
-                          order.items &&
-                          order.items
-                            .filter(
-                            (item: any) =>
-                              item.product.vendorDetails?.vendorName === userStore.user?.fullName
-                            )
-                            .map((item: any) => `
+                            order.items &&
+                            order.items
+                              .filter(
+                                (item: any) =>
+                                  item.product.vendorDetails?.vendorName ===
+                                  userStore.user?.fullName
+                              )
+                              .map(
+                                (item: any) => `
                             <tr>
                               <td>
                               <img
                                 style="max-height:100px; width:50px;"
-                                src="https://djd1yxrzsg3j5.cloudfront.net/public/${item.product.img && item.product.img.length > 0 ? item.product.img[0] : ""}"
+                                src="https://djd1yxrzsg3j5.cloudfront.net/public/${
+                                  item.product.img &&
+                                  item.product.img.length > 0
+                                    ? item.product.img[0]
+                                    : ""
+                                }"
                                 onerror="this.src='../../logo.svg'"
                                 alt="صورة المنتج"
                               />
                               </td>
                               <td>${item.product.nameAr}</td>
                               <td>${item.count}</td>
-                              <td>${item.product.vendorDetails ? item.product.vendorDetails.productName : ""}</td>
-                              <td>${item.product.vendorDetails ? item.product.vendorDetails.cardNo : ""}</td>
-                              <td>${item.product.vendorDetails ? item.product.vendorDetails.barcode : ""}</td>
+                              <td>${
+                                item.product.vendorDetails
+                                  ? item.product.vendorDetails.productName
+                                  : ""
+                              }</td>
+                              <td>${
+                                item.product.vendorDetails
+                                  ? item.product.vendorDetails.cardNo
+                                  : ""
+                              }</td>
+                              <td>${
+                                item.product.vendorDetails
+                                  ? item.product.vendorDetails.barcode
+                                  : ""
+                              }</td>
                             </tr>
-                            `)
-                            .join("")
+                            `
+                              )
+                              .join("")
                           }
                         </tbody>
                         </table>
@@ -228,7 +249,7 @@ const Page = () => {
                 <FaPrint /> Print Invoice
               </button>
             </div>
- 
+
             <div className="flex flex-col  w-full bg-white p-8 rounded-lg shadow-sm space-y-5">
               <h2 className="font-bold">Order Details </h2>
 
@@ -247,48 +268,51 @@ const Page = () => {
                 </tbody>
 
                 <tbody>
-                    {order.items &&
+                  {order.items &&
                     order.items
                       .filter(
-                      (item: any) =>
-                        item.product.vendorDetails?.vendorName === userStore.user?.fullName
+                        (item: any) =>
+                          item.product.vendorDetails?.vendorName ===
+                          userStore.user?.fullName
                       )
                       .map((item: any, index: number) => (
-                      <tr key={index}>
-                        <td>
-                        <img
-                          style={{ maxHeight: 100, width: 50 }}
-                          src={
-                          "https://djd1yxrzsg3j5.cloudfront.net/public/" +
-                          (item.product.img && item.product.img.length > 0 ? item.product.img[0] : "")
-                          }
-                          onError={(e) => {
-                          e.currentTarget.src = "../../logo.svg";
-                          }}
-                          alt="Product Image"
-                        />
-                        </td>
-                        <td>{item.product.nameEn}</td>
-                        <td>{item.count}</td>
-                        <td>{item.product.price} د.ع</td>
-                        <td>{item.price} د.ع</td>
-                        <td>
-                        {item.product.vendorDetails &&
-                          item.product.vendorDetails.vendorName}
-                        </td>
-                        <td>
-                        {item.product.vendorDetails &&
-                          item.product.vendorDetails.productName}
-                        </td>
-                        <td>
-                        {item.product.vendorDetails &&
-                          item.product.vendorDetails.cardNo}
-                        </td>
-                        <td>
-                        {item.product.vendorDetails &&
-                          item.product.vendorDetails.barcode}
-                        </td>
-                      </tr>
+                        <tr key={index}>
+                          <td>
+                            <img
+                              style={{ maxHeight: 100, width: 50 }}
+                              src={
+                                "https://djd1yxrzsg3j5.cloudfront.net/public/" +
+                                (item.product.img && item.product.img.length > 0
+                                  ? item.product.img[0]
+                                  : "")
+                              }
+                              onError={(e) => {
+                                e.currentTarget.src = "../../logo.svg";
+                              }}
+                              alt="Product Image"
+                            />
+                          </td>
+                          <td>{item.product.nameEn}</td>
+                          <td>{item.count}</td>
+                          <td>{item.product.price} د.ع</td>
+                          <td>{item.price} د.ع</td>
+                          <td>
+                            {item.product.vendorDetails &&
+                              item.product.vendorDetails.vendorName}
+                          </td>
+                          <td>
+                            {item.product.vendorDetails &&
+                              item.product.vendorDetails.productName}
+                          </td>
+                          <td>
+                            {item.product.vendorDetails &&
+                              item.product.vendorDetails.cardNo}
+                          </td>
+                          <td>
+                            {item.product.vendorDetails &&
+                              item.product.vendorDetails.barcode}
+                          </td>
+                        </tr>
                       ))}
                 </tbody>
               </table>
@@ -309,15 +333,14 @@ const Page = () => {
 
             <div className=" w-full flex space-x-5   justify-end">
               <button className="btn btn-wide btn-outline">cancel</button>
-              {order.status !== "delivered" && (
+              {order.status !== "ready to pick" && (
                 <button
                   className="btn btn-wide btn-primary"
                   onClick={async () => {
                     const statusCycle = [
                       "pending",
                       "preparing",
-                      "shipping",
-                      "delivered",
+                      "ready to pick",
                     ];
                     const currentIndex = statusCycle.findIndex(
                       (s) => s === order.status
@@ -369,8 +392,7 @@ const Page = () => {
                     const statusCycle = [
                       "pending",
                       "preparing",
-                      "shipping",
-                      "delivered",
+                      "ready to pick",
                     ];
                     const currentIndex = statusCycle.findIndex(
                       (s) => s === order.status
