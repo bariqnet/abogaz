@@ -338,7 +338,18 @@ const Page = () => {
                 <div className="sm:card-body flex-col  ">
                   <div className="flex  space-y-10 flex-col w-full">
                       <div className="flex w-full  justify-end items-end ">
-              <div className="flex-col w-full space-y-2 items-end justify-end">
+         <div className="flex  items-center  w-full space-y-2 ">
+                      
+                        <input
+                          type="checkbox"
+                          className="checkbox"
+                          checked={product.depoStatus || false}
+                          onChange={(e) =>
+                            setProduct({ ...product, depoStatus: e.target.checked })
+                          }
+                        />
+                        <div className="ml-2">Depot Status Active</div>
+                      </div>         <div className="flex-col w-full space-y-2 items-end justify-end">
                       <label className="flex items-center">
                       <input
                         type="checkbox"
@@ -466,6 +477,9 @@ const Page = () => {
                           }
                         />{" "}
                       </div>
+
+                       
+
 
                       <div className="flex-col w-full space-y-2 ">
                         <h2 className="card-title text-lg">
