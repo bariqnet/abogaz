@@ -86,7 +86,7 @@ const Page = () => {
 										.filter((order: any) =>
 											order.items?.some(
 												(item: any) =>
-													item.product.vendorDetails.vendorName??'' === userStore.user?.fullName
+												item.product.vendorDetails  &&	item.product.vendorDetails.vendorName === userStore.user?.fullName
 											)
 										)
 										.map((order: any, index: number) => (
