@@ -164,7 +164,12 @@ Depo
 
   </li>
 ) : userStore.user?.role === "depo" ? (
-  <li>
+  <>
+  
+  
+  
+  
+   <li>
  
             <Link  className="my-1"href="/panel/depo-orders">
  
@@ -173,6 +178,17 @@ Depo
             </Link>
        
   </li>
+   <li>
+ 
+            <Link  className="my-1"href="/panel/depo-update">
+ 
+
+          Update 
+            </Link>
+       
+  </li>
+  </>
+  
 ) : null}
   
 

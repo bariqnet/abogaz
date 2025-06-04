@@ -105,7 +105,7 @@ const Page = () => {
             <div className="flex justify-between items-center mb-6">
               <div>
                 <h2 className="text-xl font-semibold text-primary">
-                  Order Details
+                  Order Details  {order &&  order.users.length> 0  && <span className="badge badge-success rounded-sm">{order.users[0].fullName} </span> }
                 </h2>
                 <p className="text-gray-500">
                   {order.createdAt && formatDate(order.createdAt)}
