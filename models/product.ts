@@ -4,7 +4,7 @@ interface Product {
   _id?: string;
   nameEn: string;
   nameAr: string;
- 
+ sku?: string;
   subtitleEn?: string;
   subtitleAr?: string;
   guaranteeCount?: number;

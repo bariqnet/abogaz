@@ -39,7 +39,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
           { id: id }
         )
         .then((response) => {
@@ -54,7 +54,7 @@ const Page = () => {
   const handleSaveStatus = async () => {
     try {
       const response = await axios.put(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders",
+        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders",
         {
           id: order.id,
           status: newStatus,
@@ -77,7 +77,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
+        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
       )
       .then((res) => {
         console.log("res", res);
@@ -155,7 +155,7 @@ const Page = () => {
                       <body>
                       <div class="invoice">
                         <div>
-                        <img class="logo" src="../../logo.svg" alt="Logo" />
+                        <img class="logo" src="../../logo.png" alt="Logo" />
                         </div>
                         <div class="header">
                         <h1>فاتورة</h1>
@@ -362,7 +362,7 @@ const Page = () => {
                               (item.product.img && item.product.img.length > 0 ? item.product.img[0] : "")
                             }
                             onError={(e) => {
-                              e.currentTarget.src = "../../logo.svg";
+                              e.currentTarget.src = "../../logo.png";
                             }}
                             alt="Product Image"
                           /></td>
@@ -448,7 +448,7 @@ const Page = () => {
                       if (!result.isConfirmed) return;
 
                       const response = await axios.put(
-                        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/orders",
+                        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders",
                         {
                           _id: order._id,
                           data: {

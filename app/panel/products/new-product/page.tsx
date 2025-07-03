@@ -113,7 +113,7 @@ import Product from "@/models/product";
     try {
       try {
         const response = await axios.post(
-          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products",
+          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products",
           product,
           {
             headers: {
@@ -163,7 +163,7 @@ import Product from "@/models/product";
   useEffect(() => {
     axios
       .post(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
+        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
         {
           headers: {
             "Content-Type": "application/json",
@@ -179,7 +179,7 @@ import Product from "@/models/product";
   useEffect(() => {
     axios
       .post(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
+        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
         {
           headers: {
             "Content-Type": "application/json",

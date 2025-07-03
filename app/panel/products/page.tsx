@@ -22,11 +22,11 @@ const [loading, setLoading] = useState(false);
     setLoading(true);
     axios
       .post(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",{
+        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",{
           "page": currentPage,
           "limit": limit,
           "search": searchTerm,
-          "vendorFilter":vendorFilter
+          // "vendorFilter":vendorFilter
         }
       )
       .then((response) => {
@@ -110,7 +110,7 @@ const [loading, setLoading] = useState(false);
               </div>
             </div>
           </div>
-          <div className="flex w-full mb-10">
+          {/* <div className="flex w-full mb-10">
             <div className="stats shadow">
                 <div
                 className={`stat cursor-pointer   ${vendorFilter === "with" ? "  bg-green-100 " : ""}`}
@@ -148,7 +148,7 @@ if(vendorFilter === "without"){
                 <div className="stat-desc"> بدون مورد</div>
               </div>
             </div>
-          </div>
+          </div> */}
 
           <section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
             <div className="overflow-x-auto">
@@ -186,10 +186,10 @@ if(vendorFilter === "without"){
                             style={{ maxHeight: 100, width: 50 }}
                             src={
                               "https://djd1yxrzsg3j5.cloudfront.net/public/" +
-                              (item.img && item.img.length > 0 ? item.img[0] : "")
+                              (item.img && item.img.length > 0 ? item.img[0] : `vsh/images/${ item.sku}.jpg`)
                             }
                             onError={(e) => {
-                              e.currentTarget.src = "../../logo.svg";
+                              e.currentTarget.src = "../../logo.png";
                             }}
                             alt="Product Image"
                           />

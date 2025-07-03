@@ -15,7 +15,7 @@ const Page = () => {
 
 	useEffect(() => {
 		axios
-			.post('https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories')
+			.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category/getcategories')
 			.then((response) => {
 				setBlogsList(response.data.body);
 			});
@@ -36,7 +36,7 @@ const Page = () => {
 		try {
 		  try {
 			const response = await axios.put(
-			  "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category",
+			  "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category",
 			  {"_id": category._id,"data": category},   
 			  {
 				headers: {

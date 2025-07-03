@@ -235,11 +235,11 @@ Başlayın                  </button>
               <div className="flex flex-col justify-center h-screen w-full items-center  space-y-5">
                 <img
                   width={200}
-                  src={CdnPath + "telosImages/public/telos_logo.svg"}
+                  src={CdnPath + "telosImages/public/telos_logo.png"}
                 ></img>
                 {/* <label className="form-control w-full max-w-xs">
             <div className="label">
-              <img width={100} src="telos_logo.svg"></img>
+              <img width={100} src="telos_logo.png"></img>
             </div>{" "}
             <div className="label">
               <span className="label-text font-bold">تسجيل الدخول؟</span>

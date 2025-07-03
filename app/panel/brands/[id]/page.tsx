@@ -27,7 +27,7 @@ const Page = () => {
       console.log('brand id',id);
       axios
         .post(
-          `https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands`,{
+          `https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands`,{
             id:id
           }
         )
@@ -90,7 +90,7 @@ const Page = () => {
     try {
       // Using PUT for updating the brand
       const response = await axios.put(
-        `https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/brands/`,
+        `https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/`,
         {_id:id,data:brand},
         {
           headers: {

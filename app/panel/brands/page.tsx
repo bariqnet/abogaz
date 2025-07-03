@@ -13,7 +13,7 @@ const Page = () => {
 
 	useEffect(() => {
 		axios
-			.post('https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands')
+			.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands')
 			.then((response) => {
 				setBlogsList(response.data.body);
 			});
@@ -32,7 +32,7 @@ const Page = () => {
 		try {
 		  // Using PUT for updating the brand
 		  const response = await axios.put(
-			`https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/brands/`,
+			`https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/`,
 			{_id:id,data:{isActive:false}},
 			{
 			  headers: {

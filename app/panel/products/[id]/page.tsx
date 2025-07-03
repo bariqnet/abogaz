@@ -65,6 +65,7 @@ const Page = () => {
     stock: 0,
     specialoffer: false,
     bestseller: false,
+    sku: "",
 
   });
   const [image, setImage] = useState<File | null>(null);
@@ -132,7 +133,7 @@ const Page = () => {
       if (result.isConfirmed) {
         try {
           const response = await axios.put(
-            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products",
+            "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products",
             { _id: id, data: {_id:product._id,isActive:false} },
             {
               headers: {
@@ -174,7 +175,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.put(
-          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products",
+          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products",
           { _id: id, data: product },
           {
             headers: {
@@ -221,7 +222,7 @@ const Page = () => {
     if (id) {
       axios
         .post(
-          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
+          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
           {
             id: id,
           }
@@ -237,7 +238,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
+        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
         {
           headers: {
             "Content-Type": "application/json",
@@ -253,7 +254,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
+        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
         {
           headers: {
             "Content-Type": "application/json",
@@ -269,7 +270,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
+        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
         {
           headers: {
             "Content-Type": "application/json",
@@ -338,18 +339,7 @@ const Page = () => {
                 <div className="sm:card-body flex-col  ">
                   <div className="flex  space-y-10 flex-col w-full">
                       <div className="flex w-full  justify-end items-end ">
-         <div className="flex  items-center  w-full space-y-2 ">
-                      
-                        <input
-                          type="checkbox"
-                          className="checkbox"
-                          checked={product.depoStatus || false}
-                          onChange={(e) =>
-                            setProduct({ ...product, depoStatus: e.target.checked })
-                          }
-                        />
-                        <div className="ml-2">Depot Status Active</div>
-                      </div>         <div className="flex-col w-full space-y-2 items-end justify-end">
+         <div className="flex-col w-full space-y-2 items-end justify-end">
                       <label className="flex items-center">
                       <input
                         type="checkbox"
@@ -763,7 +753,7 @@ Name                            </h2> {product.vendorDetails.vendorName}
 
           <div className="flex flex-col w-full p-10 items-center space-y-6 bg-base-200 rounded shadow">
             <div className="grid grid-cols-1  gap-4 w-full">
-              {product.img?.map((img, index) => (
+              { product.img && product.img!.length >0 ? product.img?.map((img, index) => (
                 <div
                   key={index}
                   className="flex flex-col items-center space-y-2 p-4   rounded "
@@ -784,7 +774,18 @@ Name                            </h2> {product.vendorDetails.vendorName}
                     <FaRegTrashAlt /> Delete
                   </button>
                 </div>
-              ))}
+              )): 
+              ( <div
+                  key={product.sku}
+                  className="flex flex-col items-center space-y-2 p-4   rounded "
+                >
+                  <img
+                    src={"https://djd1yxrzsg3j5.cloudfront.net/public/" + `vsh/images/${ product.sku}.jpg`}
+                    alt={`Image ${product.sku}`}
+                    className="  w-40  rounded shadow-sm"
+                  />
+            
+                </div>)}
             </div>
             <label className="btn btn-primary btn-sm mt-4">
               Upload New Image

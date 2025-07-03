@@ -293,7 +293,7 @@ import { Router } from "next/router";
 
   useEffect(() => {
     try {
-    axios.post("https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",{id:id}).then((response) => {
+    axios.post("https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",{id:id}).then((response) => {
       console.log(response.data.body[0]);
       setCategory(response.data.body[0]);
       setSubList(response.data.body[0].subCategories);
@@ -311,7 +311,7 @@ import { Router } from "next/router";
     try {
       try {
         const response = await axios.post(
-          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/subcategory",
           newSubCategory,
           {
             headers: {
@@ -363,7 +363,7 @@ setOpenSubcategry(false);            }
     try {
       try {
         const response = await axios.put(
-          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/subcategory",
           {"_id": subCategory._id,"data": subCategory},   
           {
             headers: {
@@ -413,7 +413,7 @@ setOpenSubcategryUpdate(false);      }
     try {
       try {
         const response = await axios.put(
-          "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/category",
+          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category",
           {"_id": id,"data": category},   
           {
             headers: {
@@ -679,7 +679,7 @@ setOpenSubcategryUpdate(false);      }
         try {
           console.log(    {"_id": item._id,"data": {...item,isActive:false}})
           const response = await axios.put(
-            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/subcategory",
+            "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/subcategory",
             {"_id": item._id,"data": {...item,isActive:false}},   
             {
               headers: {
