@@ -634,7 +634,22 @@ const Page = () => {
 
                     
 
- 
+      <div className="flex-col w-full space-y-2   ">
+                        <h2 className="card-title text-lg">
+                          <FaRegUser />
+                    SKU
+                        </h2>
+                        <input
+                          type="text"
+                          placeholder="Type here"
+                          className="input input-bordered w-full max-w-lg"
+                          value={product?.sku}
+                          onChange={(e) =>
+                            setProduct({ ...product, sku: e.target.value })
+                          }
+                        />{" "}
+                      </div>
+
                       
                     </div>
                     {product  && product.vendorDetails && (
