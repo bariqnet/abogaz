@@ -42,7 +42,8 @@ const Page = () => {
     guaranteeCount: 0,
     depotCount: 0,
     buyPrice: "",
-    price: "",
+    Priceb2b: 0,
+    Priceb2c: 0,
     priceBeforeDiscount: "",
     proPrice: "",
     proPlusPrice: "",
@@ -420,15 +421,16 @@ const Page = () => {
                       <div className="flex-col w-full space-y-2 ">
                         <h2 className="card-title text-lg">
                           <FaRegUser />
-                          Price
+                          Price B2b
                         </h2>
-                        <input
+
+                         <input
                           type="text"
                           placeholder="Type here"
                           className="input input-bordered w-full max-w-lg"
-                          value={product?.price}
+                          value={product?.Priceb2b}
                           onChange={(e) =>
-                            setProduct({ ...product, price: e.target.value })
+                            setProduct({ ...product, Priceb2b: parseFloat(e.target.value) })
                           }
                         />{" "}
                       </div>
@@ -436,15 +438,15 @@ const Page = () => {
                       <div className="flex-col w-full space-y-2 ">
                         <h2 className="card-title text-lg">
                           <FaRegUser />
-                          Pharmacy Price
+                    Price B2c
                         </h2>
                         <input
                           type="text"
                           placeholder="Type here"
                           className="input input-bordered w-full max-w-lg"
-                          value={product?.proPrice}
+                          value={product?.Priceb2c}
                           onChange={(e) =>
-                            setProduct({ ...product, proPrice: e.target.value })
+                            setProduct({ ...product, Priceb2c: parseFloat(e.target.value) })
                           }
                         />{" "}
                       </div>

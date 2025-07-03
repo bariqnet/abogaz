@@ -10,7 +10,8 @@ interface Product {
   guaranteeCount?: number;
   depotCount?: number;
   buyPrice?: string;
-  price?: string;
+  Priceb2b?:number ;
+  Priceb2c?: number;
   priceBeforeDiscount?: string;
   proPrice?: string;
   proPlusPrice?: string;
