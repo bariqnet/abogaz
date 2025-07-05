@@ -1,53 +1,38 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  theme: {
-    extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-      },
-    },
-  },
-  plugins: [require("@tailwindcss/typography"), require("daisyui")],
-  daisyui: {
+	content: [
+		'./pages/**/*.{js,ts,jsx,tsx,mdx}',
+		'./components/**/*.{js,ts,jsx,tsx,mdx}',
+		'./app/**/*.{js,ts,jsx,tsx,mdx}',
+	],
+	theme: {
+		extend: {
+			backgroundImage: {
+				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+				'gradient-conic':
+					'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+			},
+		},
+	},
+	plugins: [require("@tailwindcss/typography"), require("daisyui")],
+	daisyui: {
 		themes: [
 			{
-				light: {
-					"primary": "#2b404d",
-					"secondary": "#bbf5ba",
-					"accent": "#ff301c",
-					"neutral": "#0f1023",
-					"base-100": "#fff",
-					"base-200": "#f6f7fb",
-					"base-300": "#fafbfc",
-					"info": "#98d7f0",
-					"success": "#9cdcc5",
-					"warning": "#e0ca96",
-					"error": "#FF0000",
+				shopify: {
+					"primary": "#008060",      // Shopify green
+					"secondary": "#f4f6f8",    // Light gray background
+					"accent": "#5c6ac4",       // Shopify blue
+					"neutral": "#212b36",      // Dark text
+					"base-100": "#ffffff",     // White background
+					"base-200": "#f9fafb",     // Slightly off-white
+					"base-300": "#f4f6f8",     // Light gray
+					"info": "#2c6ecb",         // Info blue
+					"success": "#36b37e",      // Success green
+					"warning": "#ffab00",      // Warning yellow
+					"error": "#d72c0d",        // Error red
 				},
 			},
-			// {
-			// 	dark: {
-			// 		"primary": "#2b49ff",
-			// 		"secondary": "#00b5b4",
-			// 		"accent": "#ff301c",
-			// 		"neutral": "#4e5168",
-			// 		"base-100": "#393b51",
-			// 		"base-200": "#2b2d43",
-			// 		"base-300": "#0f1023",
-			// 		"info": "#98d7f0",
-			// 		"success": "#9cdcc5",
-			// 		"warning": "#e0ca96",
-			// 		"error": "#f8bbb0",
-			// 	},
-			// },
 		],
 	},
 }

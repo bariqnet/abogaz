@@ -2,238 +2,151 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-
 import { Amplify } from "aws-amplify";
 import config from '../../../aws-exports';
 import UseAuthStore from "@/app/store";
 import { fetchAuthSession, fetchUserAttributes, getCurrentUser, signOut } from "aws-amplify/auth";
 import axios from "axios";
-import { FaRegUser, FaSignOutAlt } from "react-icons/fa";
-Amplify.configure(config,{ ssr: true });
+import {
+  FaHome,
+  FaBoxOpen,
+  FaTags,
+  FaWarehouse,
+  FaBuilding,
+  FaClipboardList,
+  FaCog,
+  FaRegUser,
+  FaSignOutAlt,
+} from "react-icons/fa";
+
+Amplify.configure(config, { ssr: true });
 
 const Sidebar = () => {
-  
   const userStore = UseAuthStore();
   const [loading, setLoading] = useState(true);
 
-
   useEffect(() => {
-
-    fetchAuthSession().then(async (session) => {
-      console.log("user..start2");
-      console.log(session);
-    }).catch((error) => {
-
-
-      console.log("user..start3");
-      console.log(error);
-      window.location.href = "/login";
-    });
-
-
-    
-    console.log("user..start");
-
-
-    getCurrentUser().then(async (user) => {
-
-      const userAttributes = await fetchUserAttributes();
-
-      console.log(userAttributes.email);
-      
-      setLoading(true);
-      console.log("user..0", user);
-      console.log("user..2", user.signInDetails?.loginId);
-      try {
-        console.log("user..1", user.signInDetails?.loginId);
-
-        const headers = {
-          "Content-Type": "application/json",
-        };
-
-        axios
-          .post(
-            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/users/getuserbyemail",
-            {
-              email: userAttributes.email,
-            },
-            {
-              headers: headers,
-            }
-          )
-          .then((response) => {
-            // console.log("post-function");
-            // console.log(response.data[0]);
-            console.log("user ....");
-            console.log(JSON.parse(response.data.body)[0]);
-            userStore.setUser(JSON.parse(response.data.body)[0]);
-            setLoading(false);
-          })
-          .catch((error) => {
-            console.log("post-function");
-            setLoading(false);
-
-            console.log(error);
-          });
-      } catch (error) {
-        console.log("user..2..", error);
-        setLoading(false);
-
+    fetchAuthSession()
+      .then(async (session) => {
+        // session check
+      })
+      .catch(() => {
         window.location.href = "/login";
-        return error;
-      }
-    }).catch((error) => {
-      console.log("user..3", error);
-      window.location.href = "/login";
-    }
-    );
-  }, []);
-  if (loading) {
-    return <div className="absolute flex h-full w-full  top-0 justify-center  bg-white z-50"><span className="loading loading-ring loading-lg text-primary "></span></div>;
-  }
+      });
 
+    getCurrentUser()
+      .then(async (user) => {
+        const userAttributes = await fetchUserAttributes();
+        try {
+          const headers = { "Content-Type": "application/json" };
+          axios
+            .post(
+              "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/users/getuserbyemail",
+              { email: userAttributes.email },
+              { headers }
+            )
+            .then((response) => {
+              userStore.setUser(JSON.parse(response.data.body)[0]);
+              setLoading(false);
+            })
+            .catch(() => setLoading(false));
+        } catch {
+          setLoading(false);
+          window.location.href = "/login";
+        }
+      })
+      .catch(() => {
+        window.location.href = "/login";
+      });
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="absolute flex h-full w-full top-0 justify-center bg-white z-50">
+        <span className="loading loading-ring loading-lg text-primary"></span>
+      </div>
+    );
+  }
 
   return (
     <div className="drawer-side">
-      {" "}
       <label htmlFor="my-drawer" className="drawer-overlay"></label>
-      {/* <!-- sidebar menu --> */}
-      <nav className="flex h-screen justify-between w-72 flex-col gap-2 overflow-y-auto bg-base-100 px-6 py-10">
-     <div className="flex flex-col">
-        <div className="mx-4 flex items-center gap-2 font-black">
-        <img src="../../logo.png" width={150} ></img>
+      <nav className="flex h-screen w-72 flex-col justify-between bg-white border-r px-4 py-8">
+        <div>
+          <div className="flex items-center mb-8 px-2">
+            <img src="../../logo.png" width={140} alt="Logo" />
+          </div>
+          <ul className="space-y-2">
+            {userStore.user?.role === "admin" && (
+              <>
+                <li>
+                  <Link href="/panel/products" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+                    <FaHome /> Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/panel/products" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+                    <FaBoxOpen /> Products
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/panel/categories" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+                    <FaTags /> Categories
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/panel/customers" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+                    <FaWarehouse /> Customers
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/panel/brands" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+                    <FaBuilding /> Brands
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/panel/orders" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+                    <FaClipboardList /> Orders
+                  </Link>
+                </li>
+              </>
+            )}
+            {userStore.user?.role === "depo" && (
+              <>
+                <li>
+                  <Link href="/panel/depo-orders" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+                    <FaClipboardList /> Orders
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/panel/depo-update" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+                    <FaCog /> Update
+                  </Link>
+                </li>
+              </>
+            )}
+          </ul>
         </div>
-
-
-       <ul className="menu mt-10">
-
-{userStore.user?.role === "admin" ? (
-  <li>
-           <li>
-            <Link  className="my-1"href="/panel/products">
-
- Home
-            </Link>
-          </li>{" "}
-
-          <li>
-            <Link  className="my-1"href="/panel/products">
- 
-
-Products
-            </Link>
-          </li>{" "}
-
-      
-       
-       <li>
-            <Link  className="my-1"href="/panel/categories">
-            {/* <img src="../../../icons/categories.svg"></img> */}
-
-
-Categories 
-            </Link>
-          </li>{" "}
-          <li>
-            <Link  className="my-1"href="/panel/depo">
- 
-
-Depo 
-            </Link>
-          </li>{" "}
-
-          <li>
-            <Link  className="my-1"href="/panel/brands">
- 
-
-            Brands 
-            </Link>
-          </li>{" "}
-
-
-          <li>
-            <Link  className="my-1"href="/panel/orders">
- 
-
-          Orders
-            </Link>
-          </li>{" "}
-
- 
-
-
-  </li>
-) : userStore.user?.role === "depo" ? (
-  <>
-  
-  
-  
-  
-   <li>
- 
-            <Link  className="my-1"href="/panel/depo-orders">
- 
-
-          Orders 
-            </Link>
-       
-  </li>
-   <li>
- 
-            <Link  className="my-1"href="/panel/depo-update">
- 
-
-          Update 
-            </Link>
-       
-  </li>
-  </>
-  
-) : null}
-  
-
-
-
-
-
-        
-       
-        
-        </ul>
-        </div>
-              <div  className=" flex flex-col gap-5 w-full justify-start mx-5 ">
-        {/* <a href="#" className=" flex space-x-5 text-lg text-green-500 w-full items-center px-6 ">
-          <FaSignOutAlt/>
-          <div>Logout</div>
-        </a> */}
-
-<div className="flex justify-start items-center gap-2">
-<FaRegUser/>        <h2 className="text-center text-gray-500">{userStore.user?.fullName}</h2>
-  </div>
-  <div className="flex justify-start items-center gap-2"
-  
-  onClick={() => {
-    signOut();
-    userStore.logout();
-    window.location.href = "/login";
-  }
-
-
-  }
-  >
-  <FaSignOutAlt/>
-        <h2 className="text-center text-gray-500">Logout</h2>
-  </div>
-  {/* <div className="flex justify-start items-center gap-2">
-        <img src="../../../settings.svg"  ></img>
-        <h2 className="text-start text-gray-500">Settings</h2>
-  </div> */}
+        <div className="space-y-2 border-t pt-4">
+          <div className="flex items-center gap-2 px-3 py-2 text-gray-500">
+            <FaRegUser />
+            <span>{userStore.user?.fullName}</span>
+          </div>
+          <Link href="/panel/settings" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
+            <FaCog /> Settings
+          </Link>
+          <button
+            className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium w-full"
+            onClick={() => {
+              signOut();
+              userStore.logout();
+              window.location.href = "/login";
+            }}
+          >
+            <FaSignOutAlt /> Logout
+          </button>
         </div>
       </nav>
-      {/* <!-- /sidebar menu --> */}
-
-       
-        
     </div>
   );
 };

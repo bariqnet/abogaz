@@ -3,21 +3,36 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-
+  --foreground-rgb: 33, 43, 54; /* Shopify dark gray */
+  --background-rgb: 246, 248, 250; /* Shopify light gray */
+  --primary-green: #008060; /* Shopify green */
+  --border-color: #dfe3e8;
+  --font-stack: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-
-  }
-} */
 
 body {
   color: rgb(var(--foreground-rgb));
-  
-} 
+  background: rgb(var(--background-rgb));
+  font-family: var(--font-stack);
+}
 
+a {
+  color: var(--primary-green);
+  text-decoration: none;
+}
 
+a:hover {
+  text-decoration: underline;
+}
 
+hr {
+  border-color: var(--border-color);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(33,43,54,0.04);
+  padding: 1.5rem;
+}

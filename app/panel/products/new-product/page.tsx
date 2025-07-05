@@ -40,7 +40,7 @@ import Product from "@/models/product";
       guaranteeCount: 0,
       depotCount: 0,
       buyPrice: "",
-      price: "",
+      Priceb2b: 0,
       priceBeforeDiscount: "",
       proPrice: "",
       proPlusPrice: "",
@@ -299,9 +299,9 @@ import Product from "@/models/product";
                         type="text"
                         placeholder="Type here"
                         className="input input-bordered w-full max-w-lg"
-                        value={product?.price}
+                        value={product?.Priceb2b}
                         onChange={(e) =>
-                          setProduct({ ...product, price: e.target.value })
+                          setProduct({ ...product, Priceb2b: parseFloat(e.target.value) })
                         }
                       />{" "}
                     </div>
