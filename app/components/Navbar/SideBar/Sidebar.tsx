@@ -71,42 +71,42 @@ const Sidebar = () => {
   return (
     <div className="drawer-side">
       <label htmlFor="my-drawer" className="drawer-overlay"></label>
-      <nav className="flex h-screen w-72 flex-col justify-between bg-white border-r px-4 py-8">
+      <nav className="flex h-screen w-60 flex-col justify-between bg-white border-r border-gray-200 px-4  shadow-lg" dir="rtl">
         <div>
-          <div className="flex items-center mb-8 px-2">
-            <img src="../../logo.png" width={140} alt="Logo" />
+          <div className="flex items-center   px-2">
+            <img src="../../logo.png" width={120} alt="الشعار" className="mx-auto" />
           </div>
-          <ul className="space-y-2">
+          <ul className="space-y-1">
             {userStore.user?.role === "admin" && (
               <>
                 <li>
-                  <Link href="/panel/products" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-                    <FaHome /> Home
+                  <Link href="/panel/products" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+                    <FaHome className="text-indigo-600" /> الرئيسية
                   </Link>
                 </li>
                 <li>
-                  <Link href="/panel/products" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-                    <FaBoxOpen /> Products
+                  <Link href="/panel/products" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+                    <FaBoxOpen className="text-indigo-600" /> المنتجات
                   </Link>
                 </li>
                 <li>
-                  <Link href="/panel/categories" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-                    <FaTags /> Categories
+                  <Link href="/panel/categories" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+                    <FaTags className="text-indigo-600" /> الأصناف
                   </Link>
                 </li>
                 <li>
-                  <Link href="/panel/customers" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-                    <FaWarehouse /> Customers
+                  <Link href="/panel/customers" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+                    <FaWarehouse className="text-indigo-600" /> الزبائن
                   </Link>
                 </li>
                 <li>
-                  <Link href="/panel/brands" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-                    <FaBuilding /> Brands
+                  <Link href="/panel/brands" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+                    <FaBuilding className="text-indigo-600" /> العلامات التجارية
                   </Link>
                 </li>
                 <li>
-                  <Link href="/panel/orders" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-                    <FaClipboardList /> Orders
+                  <Link href="/panel/orders" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+                    <FaClipboardList className="text-indigo-600" /> الطلبات
                   </Link>
                 </li>
               </>
@@ -114,36 +114,36 @@ const Sidebar = () => {
             {userStore.user?.role === "depo" && (
               <>
                 <li>
-                  <Link href="/panel/depo-orders" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-                    <FaClipboardList /> Orders
+                  <Link href="/panel/depo-orders" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+                    <FaClipboardList className="text-indigo-600" /> الطلبات
                   </Link>
                 </li>
                 <li>
-                  <Link href="/panel/depo-update" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-                    <FaCog /> Update
+                  <Link href="/panel/depo-update" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+                    <FaCog className="text-indigo-600" /> تحديث
                   </Link>
                 </li>
               </>
             )}
           </ul>
         </div>
-        <div className="space-y-2 border-t pt-4">
-          <div className="flex items-center gap-2 px-3 py-2 text-gray-500">
+        <div className="space-y-2 border-t border-gray-200 pt-6">
+          <div className="flex items-center gap-2 px-4 py-2 text-gray-500">
             <FaRegUser />
-            <span>{userStore.user?.fullName}</span>
+            <span className="text-gray-800 font-medium">{userStore.user?.fullName}</span>
           </div>
-          <Link href="/panel/settings" className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium">
-            <FaCog /> Settings
+          <Link href="/panel/settings" className="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
+            <FaCog className="text-indigo-600" /> الإعدادات
           </Link>
           <button
-            className="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-800 font-medium w-full"
+            className="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold w-full transition"
             onClick={() => {
               signOut();
               userStore.logout();
               window.location.href = "/login";
             }}
           >
-            <FaSignOutAlt /> Logout
+            <FaSignOutAlt className="text-indigo-600" /> تسجيل الخروج
           </button>
         </div>
       </nav>

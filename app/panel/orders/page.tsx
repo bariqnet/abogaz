@@ -37,64 +37,81 @@ const Page = () => {
 
 	return (
 		<>
-			<main className="drawer-content">
-				<div className="flex flex-col w-screen sm:w-full p-10">
-					<div className="flex flex-row w-full justify-between my-10">
-						<h2 className="card-title">
-							<a className="link-hover link text-4xl">Orders</a>
-						</h2>
-						<div className="flex space-x-5">
-							<label className="input shadow-sm flex items-center gap-2">
-								<div className="text-primary">
+			<main className="drawer-content min-h-screen bg-gray-50" dir="rtl">
+				<div className="max-w-7xl mx-auto px-8 py-10">
+					<div className="flex items-center justify-between mb-8">
+						<div>
+							<h1 className="text-3xl font-bold text-gray-900">الطلبات</h1>
+						</div>
+						<div className="flex items-center space-x-4 flex-row-reverse">
+							<div className="relative">
+								<span className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
 									<FaSearch />
-								</div>
+								</span>
 								<input
 									type="text"
-									className="grow"
-									placeholder="Search"
+									className="pr-10 pl-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition w-64 text-right"
+									placeholder="بحث عن الطلبات"
 									value={searchTerm}
 									onChange={(e) => setSearchTerm(e.target.value)}
 								/>
-							</label>
-							<div className="flex space-x-5">
-								<Link href="/panel/blogs/new-blog" className="btn btn-primary">
-									<FaPlus />
-								</Link>
 							</div>
+							<Link
+								href="/panel/orders/new-order"
+								className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition"
+							>
+								<FaPlus className="ml-2" />
+								طلب جديد
+							</Link>
 						</div>
 					</div>
-					<section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
-						<div className="overflow-x-auto">
-							<table className="table">
-								<thead>
-									<tr>
-										<th>No.</th>
-										<th>Customer Name</th>
- 										<th>Total Price</th>
-										<th>Address</th>
-										<th>Status</th>
-										<th>Created Date</th>
-										<th></th>
+					<div className="bg-white shadow rounded-lg overflow-hidden">
+						<table className="min-w-full divide-y divide-gray-200">
+							<thead className="bg-gray-50">
+								<tr>
+									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+										رقم الطلب
+									</th>
+									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+										اسم العميل
+									</th>
+									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+										السعر الكلي
+									</th>
+									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+										العنوان
+									</th>
+									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+										الحالة
+									</th>
+									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+										تاريخ الإنشاء
+									</th>
+									<th className="px-6 py-3"></th>
+								</tr>
+							</thead>
+							<tbody className="bg-white divide-y divide-gray-200">
+								{filteredBlogs.map((item: any, index: any) => (
+									<tr key={index} className="hover:bg-gray-50 transition cursor-pointer" onClick={() => (window.location.href = '/panel/orders/' + item._id)}>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.no}</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.address && item.address.name}</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.totalPrice}</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.address && item.address.address}</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
+											<span className="badge badge-primary rounded-md text-xs">{item.status}</span>
+										</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{formatDate(item.createdAt)}</td>
+										<td className="px-6 py-4 whitespace-nowrap"></td>
 									</tr>
-								</thead>
-								<tbody>
-									{filteredBlogs.map((item: any, index: any) => (
-										<tr key={index} onClick={() => (window.location.href = '/panel/orders/' + item._id)}>
-											<td>{item.no}</td>
-											<td>{ item.address && item.address.name}</td>
- 											<td>{item.totalPrice}</td>
-											<td>{ item.address  && item.address.address}</td>
-											<td>
-												<div className="badge badge-primary rounded-md text-xs">{item.status}</div>
-											</td>
-											<td>{formatDate(item.createdAt)}</td>
-											<td></td>
-										</tr>
-									))}
-								</tbody>
-							</table>
-						</div>
-					</section>
+								))}
+							</tbody>
+						</table>
+						{filteredBlogs.length === 0 && (
+							<div className="p-8 text-center text-gray-400 text-sm">
+								لا توجد طلبات.
+							</div>
+						)}
+					</div>
 				</div>
 			</main>
 		</>

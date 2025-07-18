@@ -1,13 +1,11 @@
 import type { Metadata } from 'next'
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
-import '../globals.css'
+ import '../globals.css'
 import Sidebar from '../components/Navbar/SideBar/Sidebar'
 
-const inter = Plus_Jakarta_Sans({ subsets: ['latin'] })
-
+ 
 export const metadata: Metadata = {
   title: 'VSH - Admin',
-  description: 'Change your Comfort Zone to NoorAliraq',
+  // description: 'Change your Comfort Zone to NoorAliraq',
   icons: {
     icon: 'fav.png',
     apple: 'fav.png',
@@ -20,7 +18,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body >
       <div className="drawer min-h-screen bg-base-200 lg:drawer-open">
 		<input id="my-drawer" type="checkbox" className="drawer-toggle" />
 
