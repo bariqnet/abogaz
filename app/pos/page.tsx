@@ -7,8 +7,16 @@ import axios from 'axios';
 import Product from '@/models/product';
 import User from '@/models/User';
 import { FaFileInvoice } from 'react-icons/fa';
+import Swal from 'sweetalert2';
 
-interface CartItem extends Product { quantity: number; discount?: number; }
+interface CartItem extends Product {
+    productId: string;
+    product: any;
+    price: number;
+    count: number;
+    quantity: number;
+    discount?: number;
+}
 
 export default function POSPage() {
     const [customerQuery, setCustomerQuery] = useState('');
@@ -56,7 +64,18 @@ export default function POSPage() {
         setCart(prev => {
             const exists = prev.find(i => i._id === prod._id);
             if (exists) return prev.map(i => i._id === prod._id ? { ...i, quantity: i.quantity + 1 } : i);
-            return [...prev, { ...prod, quantity: 1, discount: 0 }];
+            return [
+                ...prev,
+                {
+                    ...prod,
+                    productId: prod._id ?? '', // or prod.sku ?? ''
+                    product: prod,
+                    price: prod.Priceb2b ?? 0,
+                    count: 1,
+                    quantity: 1,
+                    discount: 0,
+                }
+            ];
         });
         setProductQuery('');
         setProducts([]);
@@ -84,6 +103,219 @@ export default function POSPage() {
         document.addEventListener('mousedown', handleClick);
         return () => document.removeEventListener('mousedown', handleClick);
     }, []);
+
+
+    const handleCreateOrder= () => {
+
+        // Validation: prevent empty invoice or invoice without customer
+        if (!selectedCustomer) {
+            Swal.fire({
+                title: 'تنبيه',
+                text: 'يرجى اختيار زبون قبل إنشاء الفاتورة.',
+                icon: 'warning',
+                confirmButtonText: 'حسناً',
+            });
+            return;
+        }
+        if (cart.length === 0) {
+            Swal.fire({
+                title: 'تنبيه',
+                text: 'لا يمكن إنشاء فاتورة بدون منتجات.',
+                icon: 'warning',
+                confirmButtonText: 'حسناً',
+            });
+            return;
+        }
+
+        const orderData = {
+            items: cart,
+            paymentType: "pay on delivery",
+            userId: selectedCustomer?._id ?? null,
+            totalPrice: total,
+            status: "ready",
+            currency: "IQD",
+            currencyRate: null,
+            address: selectedCustomer?.address,
+            user: selectedCustomer?._id,
+            userType:"pos",
+            cargoPrice: 0,
+            paymentId: "",
+            promoCode: "",
+            // pharmacyId: "",
+            deliveryType: "",
+            discount: 0,
+            customer: selectedCustomer?._id,
+            invoiceType,
+        };
+
+        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders', orderData)
+            .then((res) => {
+                console.log(orderData);
+                console.log("res",res.data);
+
+                Swal.fire({
+                    title: 'نجاح',
+                    text: 'تم إنشاء الطلب بنجاح',
+                    icon: 'success',
+                    showCancelButton: false,
+                    confirmButtonText: 'طباعة الفاتورة',
+            
+                 }).then((result) => {
+                    
+                
+                    setCart([]);
+                    setSelectedCustomer(null);
+                    setCustomerQuery('');
+                    setProductQuery('');
+
+                         printInvoice(false);
+                });
+
+          
+            })
+            .catch(err => {
+                console.error(err);
+   
+                Swal.fire({
+                    title: 'خطأ',
+                    text: 'حدث خطأ أثناء إنشاء الطلب',
+                    icon: 'error',
+                    confirmButtonText: 'حسناً',
+                });
+
+            });
+    }
+
+
+
+    const printInvoice = (draft: boolean) => {
+        const printWindow = window.open('', '_blank', 'width=900,height=1000');
+        if (!printWindow) return;
+        const logoUrl = '/logo.png';
+        const invoiceNumber = `INV-${Date.now().toString().slice(-6)}`;
+        const invoiceTitle = draft
+            ? (invoiceType === 'sell' ? 'فاتورة بيع (مسودة)' : 'فاتورة شراء (مسودة)')
+            : (invoiceType === 'sell' ? 'فاتورة بيع' : 'فاتورة شراء');
+        const invoiceHtml = `
+            <html dir="rtl" lang="ar">
+            <head>
+                <title>فاتورة</title>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+                <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+                <style>
+                    body { font-family: 'Cairo', sans-serif; background-color: #fff; margin: 0; padding: 0; color: #1F2937; }
+                    .invoice-container { width: 100vw; max-width: none; margin: 0; padding: 40px 24px; border: none; box-sizing: border-box; }
+                    .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+                    .logo { width: 90px; }
+                    .company-info { text-align: right; font-size: 0.95rem; line-height: 1.6; }
+                    .company-name { font-size: 1.25rem; font-weight: 600; color: #111827; }
+                    .invoice-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 20px; border-top: 1px solid #E5E7EB; padding-top: 20px; }
+                    .customer-info { background: #F9FAFB; border: 1px solid #E5E7EB; padding: 12px 20px; border-radius: 6px; margin-bottom: 24px; font-size: 0.95rem; }
+                    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+                    th, td { text-align: right; padding: 10px 6px; font-size: 0.95rem; }
+                    th { border-bottom: 1px solid #D1D5DB; color: #374151; font-weight: 600; }
+                    td { border-bottom: 1px solid #F3F4F6; vertical-align: top; }
+                    .sku-cell { max-width: 300px; width: 300px; }
+                    .totals { text-align: left; font-size: 0.95rem; }
+                    .totals tr td:first-child { padding-left: 10px; color: #6B7280; }
+                    .totals tr td:last-child { text-align: right; font-weight: 600; color: #111827; }
+                    .footer { margin-top: 40px; text-align: center; color: #6B7280; font-size: 0.85rem; }
+                    .draft-label { color: #dc2626; font-size: 1.2rem; font-weight: bold; margin-bottom: 12px; text-align: center; }
+                    @media(max-width: 600px) {
+                        .header { flex-direction: column; align-items: flex-start; gap: 16px; }
+                        .totals { width: 100%; }
+                        .invoice-container { padding: 16px 2px; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="invoice-container">
+                    <div class="header">
+                        <img src="${logoUrl}" class="logo" alt="الشعار" />
+                        <div class="company-info">
+                            <div class="company-name">VSH Supplies</div>
+                            <div>منتجات للعناية بالبشرة و الشعر</div>
+                            <div>العراق - بغداد</div>
+                            <div>رقم الفاتورة: <strong>${invoiceNumber}</strong></div>
+                            <div>التاريخ: <strong>${new Date().toLocaleDateString('ar-EG')}</strong></div>
+                        </div>
+                    </div>
+                    ${draft ? `<div class="draft-label">مسودة</div>` : ''}
+                    <div class="invoice-title">${invoiceTitle}</div>
+                    <div class="customer-info">
+                        <div>
+                            <strong>
+                                ${invoiceType === 'sell' ? 'اسم الزبون:' : 'اسم المورد:'}
+                            </strong>
+                            ${selectedCustomer?.fullName ?? 'غير محدد'}
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="sku-cell">المنتج</th>
+                                <th>الرمز</th>
+                                <th>الكمية</th>
+                                <th>سعر الوحدة</th>
+                                <th>الخصم %</th>
+                                <th>الإجمالي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${cart.map(item => `
+                                <tr>
+                                    <td class="sku-cell">${item.nameAr ?? item.nameEn ?? ''}</td>
+                                    <td>${item.sku}</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${item.Priceb2b?.toLocaleString()} د.ع</td>
+                                    <td>${item.discount || 0}%</td>
+                                    <td>${(item.Priceb2b! * item.quantity * (1 - (item.discount || 0) / 100)).toLocaleString()} د.ع</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    <table class="totals">
+                        <tr>
+                            <td>المجموع الفرعي:</td>
+                            <td>${subtotal.toLocaleString()} د.ع</td>
+                        </tr>
+                        <tr>
+                            <td>إجمالي الخصومات:</td>
+                            <td style="color: #DC2626;">-${discountTotal.toLocaleString()} د.ع</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الإجمالي الكلي:</strong></td>
+                            <td><strong>${total.toLocaleString()} د.ع</strong></td>
+                        </tr>
+                    </table>
+                    <div class="footer">
+                        شكراً لتعاملكم معنا!<br/>
+                        www.vshsupplies.com
+                    </div>
+                </div>
+            </body>
+            </html>
+        `;
+        printWindow.document.write(invoiceHtml);
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+
+        if (!draft) {
+              setCart([]);
+        setSelectedCustomer(null);
+        setCustomerQuery('');
+        setProductQuery('');
+        }
+
+      
+        printWindow.close();
+    }
+
+
+
+
+
 
     return (
         <div className="min-h-screen " dir="rtl" lang="ar" style={{ fontFamily: "'Cairo', sans-serif" }}>
@@ -281,119 +513,17 @@ export default function POSPage() {
                         </button>
                         <button
                             className="text-sm px-5 py-2 bg-[#6c47ff] w-full text-white rounded-md font-semibold hover:bg-[#5533d2] transition shadow"
-                            onClick={() => window.print()}
+                            onClick={() => printInvoice(true)}
                         >
-                            طباعة الفاتورة
+                            معاينة الفاتورة
                         </button>
                         <button
                             className="text-sm px-5 py-2 bg-[#6c47ff] w-full text-white rounded-md font-semibold hover:bg-[#5533d2] transition shadow"
                             onClick={() => {
-                                const printWindow = window.open('', '_blank', 'width=900,height=1000');
-                                if (!printWindow) return;
-                                const logoUrl = '/logo.png';
-                                const invoiceNumber = `INV-${Date.now().toString().slice(-6)}`;
-                                const invoiceHtml = `
-                                <html dir="rtl" lang="ar">
-                                <head>
-                                    <title>فاتورة</title>
-                                    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-                                    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-                                    <style>
-                                        body { font-family: 'Cairo', sans-serif; background-color: #fff; margin: 0; padding: 0; color: #1F2937; }
-                                        .invoice-container { width: 100vw; max-width: none; margin: 0; padding: 40px 24px; border: none; box-sizing: border-box; }
-                                        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
-                                        .logo { width: 90px; }
-                                        .company-info { text-align: right; font-size: 0.95rem; line-height: 1.6; }
-                                        .company-name { font-size: 1.25rem; font-weight: 600; color: #111827; }
-                                        .invoice-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 20px; border-top: 1px solid #E5E7EB; padding-top: 20px; }
-                                        .customer-info { background: #F9FAFB; border: 1px solid #E5E7EB; padding: 12px 20px; border-radius: 6px; margin-bottom: 24px; font-size: 0.95rem; }
-                                        table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
-                                        th, td { text-align: right; padding: 10px 6px; font-size: 0.95rem; }
-                                        th { border-bottom: 1px solid #D1D5DB; color: #374151; font-weight: 600; }
-                                        td { border-bottom: 1px solid #F3F4F6; vertical-align: top; }
-                                        .sku-cell { max-width: 300px; width: 300px; }
-                                        .totals { text-align: left; font-size: 0.95rem; }
-                                        .totals tr td:first-child { padding-left: 10px; color: #6B7280; }
-                                        .totals tr td:last-child { text-align: right; font-weight: 600; color: #111827; }
-                                        .footer { margin-top: 40px; text-align: center; color: #6B7280; font-size: 0.85rem; }
-                                        @media(max-width: 600px) {
-                                            .header { flex-direction: column; align-items: flex-start; gap: 16px; }
-                                            .totals { width: 100%; }
-                                            .invoice-container { padding: 16px 2px; }
-                                        }
-                                    </style>
-                                </head>
-                                <body>
-                                    <div class="invoice-container">
-                                        <div class="header">
-                                            <img src="${logoUrl}" class="logo" alt="الشعار" />
-                                            <div class="company-info">
-                                                <div class="company-name">VSH Supplies</div>
-                                                <div>منتجات للعناية بالبشرة و الشعر</div>
-                                                <div>العراق - بغداد</div>
-                                                <div>رقم الفاتورة: <strong>${invoiceNumber}</strong></div>
-                                                <div>التاريخ: <strong>${new Date().toLocaleDateString('ar-EG')}</strong></div>
-                                            </div>
-                                        </div>
-                                        <div class="invoice-title">${invoiceType === 'sell' ? 'فاتورة بيع' : 'فاتورة شراء'}</div>
-                                        <div class="customer-info">
-                                            <div>
-                                                <strong>
-                                                    ${invoiceType === 'sell' ? 'اسم الزبون:' : 'اسم المورد:'}
-                                                </strong>
-                                                ${selectedCustomer?.fullName ?? 'غير محدد'}
-                                            </div>
-                                        </div>
-                                        <table>
-                                            <thead>
-                                                <tr>
-                                                    <th class="sku-cell">المنتج</th>
-                                                    <th>الرمز</th>
-                                                    <th>الكمية</th>
-                                                    <th>سعر الوحدة</th>
-                                                    <th>الخصم %</th>
-                                                    <th>الإجمالي</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                ${cart.map(item => `
-                                                    <tr>
-                                                        <td class="sku-cell">${item.nameAr ?? item.nameEn ?? ''}</td>
-                                                        <td>${item.sku}</td>
-                                                        <td>${item.quantity}</td>
-                                                        <td>${item.Priceb2b?.toLocaleString()} د.ع</td>
-                                                        <td>${item.discount || 0}%</td>
-                                                        <td>${(item.Priceb2b! * item.quantity * (1 - (item.discount || 0) / 100)).toLocaleString()} د.ع</td>
-                                                    </tr>
-                                                `).join('')}
-                                            </tbody>
-                                        </table>
-                                        <table class="totals">
-                                            <tr>
-                                                <td>المجموع الفرعي:</td>
-                                                <td>${subtotal.toLocaleString()} د.ع</td>
-                                            </tr>
-                                            <tr>
-                                                <td>إجمالي الخصومات:</td>
-                                                <td style="color: #DC2626;">-${discountTotal.toLocaleString()} د.ع</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>الإجمالي الكلي:</strong></td>
-                                                <td><strong>${total.toLocaleString()} د.ع</strong></td>
-                                            </tr>
-                                        </table>
-                                        <div class="footer">
-                                            شكراً لتعاملكم معنا!<br/>
-                                            www.vshsupplies.com
-                                        </div>
-                                    </div>
-                                </body>
-                                </html>
-                                `;
-                                printWindow.document.write(invoiceHtml);
-                                printWindow.document.close();
-                                printWindow.focus();
-                                printWindow.print();
+                          handleCreateOrder();
+
+                      
+
                             }}
                             title="إنشاء فاتورة"
                         >

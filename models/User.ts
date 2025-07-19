@@ -12,6 +12,8 @@
     title?:string;
     password?: string;
     type?:string
+    address?: string;
+    phone?: string;
   }
   
   export default User;
