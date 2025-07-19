@@ -51,16 +51,7 @@ export default function POSPage() {
                 console.log('products', JSON.parse(res.data.body));
                 const results = JSON.parse(res.data.body).results || [];
                 setProducts(results);
-                   var match ;
-                try {
-                                  results.find((prod: Product) => {
-                                    console.log('prod',prod);   
-                                      return prod.sku === productQuery.trim();
-                                  });
-
-                } catch (error) {
-                    console.error('Error finding product:', error);
-                }
+                const match = results.find((prod: Product) => prod.sku?.toLowerCase() === productQuery.trim().toLowerCase());
 
                 console.log('match', match);    
                 console.log('productQuery', productQuery);
