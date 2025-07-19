@@ -272,7 +272,7 @@ export default function POSPage() {
                         <tbody>
                             ${cart.map(item => `
                                 <tr>
-                                    <td class="sku-cell">${item.nameAr ?? item.nameEn ?? ''}</td>
+                                    <td class="sku-cell">${item.nameEn ?? item.nameAr ?? ''}</td>
                                     <td>${item.sku}</td>
                                     <td>${item.quantity}</td>
                                     <td>${item.Priceb2b?.toLocaleString()} د.ع</td>
@@ -435,8 +435,8 @@ export default function POSPage() {
                         onClick={() => addProduct(prod)}
                         >
                         <div className="flex-1">
-                            <div className="font-medium">{prod.nameAr ?? prod.nameEn}</div>
-                            <div className="text-xs text-[#b1b5c3]">{prod.sku}</div>
+                            <div className="font-medium">{prod.nameEn ?? prod.nameAr}</div>
+                            <div className="text-xs text-[#b1b5c3]">{prod.nameAr ?? prod.nameEn}</div>
                         </div>
                         <div className="text-sm text-[#6c47ff] font-semibold">{prod.Priceb2b?.toLocaleString()} د.ع</div>
                         </div>
@@ -466,7 +466,12 @@ export default function POSPage() {
                     )}
                     {cart.map(item => (
                         <tr key={item._id} className="border-t hover:bg-[#f3f4f6] transition">
-                        <td className="px-4 py-2">{item.nameAr ?? item.nameEn}</td>
+                        <td className="px-4 py-2">
+                            {item.nameEn}
+                            {item. nameAr&& (
+                                <span className="block text-xs text-[#b1b5c3]">{item.nameAr}</span>
+                            )}
+                        </td>
                         <td className="px-4 py-2">{item.sku}</td>
                         <td className="text-center px-4 py-2">
                             <input
