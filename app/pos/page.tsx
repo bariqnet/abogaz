@@ -48,16 +48,33 @@ export default function POSPage() {
         if (!productQuery) return setProducts([]);
         axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products/getproducts', { search: productQuery })
             .then(res => {
+                console.log('products', JSON.parse(res.data.body));
                 const results = JSON.parse(res.data.body).results || [];
                 setProducts(results);
-                const match = results.find((prod: Product) => prod.sku?.toLowerCase() === productQuery.trim().toLowerCase());
+                   var match ;
+                try {
+                                  results.find((prod: Product) => {
+                                    console.log('prod',prod);   
+                                      return prod.sku === productQuery.trim();
+                                  });
+
+                } catch (error) {
+                    console.error('Error finding product:', error);
+                }
+
+                console.log('match', match);    
+                console.log('productQuery', productQuery);
+                console.log('productsx', results);   
                 if (match) {
                     addProduct(match);
                 } else {
                     setShowProductDropdown(true);
                 }
             })
-            .catch(() => setProducts([]));
+            .catch((err) => {
+                console.error('Error fetching products:', err);
+                return setProducts([]);
+            });
     }, [productQuery]);
 
     const addProduct = (prod: Product) => {
