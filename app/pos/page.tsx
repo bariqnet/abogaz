@@ -8,6 +8,8 @@ import Product from '@/models/product';
 import User from '@/models/User';
 import { FaFileInvoice } from 'react-icons/fa';
 import Swal from 'sweetalert2';
+import Invoice from '@/models/invoice';
+import { useParams } from 'next/navigation';
 
 interface CartItem extends Product {
     productId: string;
@@ -19,6 +21,8 @@ interface CartItem extends Product {
 }
 
 export default function POSPage() {
+
+  const params = useParams();
     const [customerQuery, setCustomerQuery] = useState('');
     const [customers, setCustomers] = useState<User[]>([]);
     const [selectedCustomer, setSelectedCustomer] = useState<User | null>(null);
@@ -135,31 +139,49 @@ export default function POSPage() {
             return;
         }
 
-        const orderData = {
-            items: cart,
-            paymentType: "pay on delivery",
-            userId: selectedCustomer?._id ?? null,
-            totalPrice: total,
-            status: "ready",
+        const invoiceData:Invoice = {
+            customerId: selectedCustomer?._id ?? undefined,
+            customerName: selectedCustomer?.fullName || "Unknown Customer",
+            customerPhone: selectedCustomer?.phone || "",
+            orderId: Array.isArray(params.id) ? params.id[0] : params.id, // fill if available
+            items: cart.map(item => ({
+                productId: item._id ?? '',
+                name: item.nameEn || item.nameAr || '',
+                quantity: item.quantity,
+                unitPrice: item.Priceb2b || 0,
+                total: item.Priceb2b! * item.quantity
+            })),
+            discountRate: 0,
+            totalAmount: total,
+            paymentMethod: "pay on delivery",
+            notes: "",
+            createdAt: new Date(),
+            // optional fields for POS-style extension:
             currency: "IQD",
-            currencyRate: null,
-            address: selectedCustomer?.address,
-            user: selectedCustomer?._id,
-            userType:"pos",
+            userType: "pos",
             cargoPrice: 0,
             paymentId: "",
             promoCode: "",
-            // pharmacyId: "",
             deliveryType: "",
-            discount: 0,
-            customer: selectedCustomer?._id,
-            invoiceType,
+            invoiceType: invoiceType || "sale",
+            invoiceNumber:  `INV-${Date.now().toString().slice(-6)}`,
         };
 
-        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders', orderData)
+        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/invoices', invoiceData)
             .then((res) => {
-                console.log(orderData);
-                console.log("res",res.data);
+                console.log(invoiceData);
+                console.log("res",res.data.statusCode);
+
+                if (res.data.statusCode != 200 && res.data.statusCode != 201      ) {
+
+                    Swal.fire({
+                        title: 'خطأ',
+                        text: 'حدث خطأ أثناء إنشاء الطلب',
+                        icon: 'error',
+                        confirmButtonText: 'حسناً',
+                    });
+                    return;
+                }
 
                 Swal.fire({
                     title: 'نجاح',
