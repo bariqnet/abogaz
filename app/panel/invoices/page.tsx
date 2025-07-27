@@ -10,9 +10,11 @@ import Swal from 'sweetalert2';
 
 const Page = () => {
 	const router = Router;
-	const [blogsList, setBlogsList] = useState<any>([]);
-	const [searchTerm, setSearchTerm] = useState('');
-  const [loading, setLoading] = useState(false);
+const [blogsList, setBlogsList] = useState<any>([]);
+const [searchTerm, setSearchTerm] = useState('');
+const [loading, setLoading] = useState(false);
+const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
+const [showPaymentModal, setShowPaymentModal] = useState(false);
 
 	useEffect(() => {
 		axios
@@ -320,6 +322,134 @@ const Page = () => {
                                                 <FaInfoCircle className="ml-1" />
                                                 تفاصيل
                                             </button>
+                                         
+                                            <button
+                                                className="inline-flex items-center px-3 py-1 border border-green-500 text-green-500 rounded hover:bg-green-50 transition text-xs ml-2"
+                                                title="دفع"
+
+                                                onClick={() => {
+
+                                                    setSelectedInvoice(item);
+                                                    setShowPaymentModal(true);
+
+                                                }   }
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="ml-1" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M2 6a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm2-1a1 1 0 00-1 1v1h14V6a1 1 0 00-1-1H4zm13 3H3v6a1 1 0 001 1h12a1 1 0 001-1V8zm-6 2a2 2 0 100 4 2 2 0 000-4z"/>
+                                                </svg>
+                                                دفع
+                                            </button> 
+
+                                            {showPaymentModal && selectedInvoice && (
+                                                <div className="fixed inset-0 z-50 flex items-center bg-black bg-opacity-5 justify-center  ">
+                                                    <div className="bg-white rounded-xl  w-full max-w-md p-8 relative animate-fade-in">
+                                                        <button
+                                                            className="absolute left-4 top-4 text-gray-400 hover:text-gray-700 transition"
+                                                            onClick={() => setShowPaymentModal(false)}
+                                                            aria-label="إغلاق"
+                                                        >
+                                                            <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
+                                                                <path d="M6 6l12 12M6 18L18 6" />
+                                                            </svg>
+                                                        </button>
+                                                        <div className="flex items-center mb-6">
+                                                            <div className="bg-green-100 text-green-600 rounded-full p-2 mr-3">
+                                                                <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
+                                                                    <path d="M12 20v-6M12 14l-4-4m4 4l4-4M4 4h16v16H4V4z" />
+                                                                </svg>
+                                                            </div>
+                                                            <h2 className="text-xl font-bold text-gray-900">دفع الفاتورة</h2>
+                                                        </div>
+                                                        <div className="mb-4 text-gray-700">
+                                                            <span>هل تريد دفع الفاتورة رقم </span>
+                                                            <span className="font-bold text-indigo-600">{selectedInvoice.invoiceNumber}</span>
+                                                            ؟
+                                                        </div>
+                                                        <div className="space-y-2 mb-6">
+                                                            <div className="flex justify-between text-sm">
+                                                                <span>المبلغ الإجمالي:</span>
+                                                                <span className="font-bold text-gray-900">{selectedInvoice.totalAmount?.toLocaleString()} د.ع</span>
+                                                            </div>
+                                                            <div className="flex justify-between text-sm">
+                                                                <span>نسبة الخصم:</span>
+                                                                <span className="font-bold">{selectedInvoice.discountRate ?? 0}%</span>
+                                                            </div>
+                                                            <div className="flex justify-between text-sm">
+                                                                <span>قيمة الخصم:</span>
+                                                                <span className="font-bold text-red-500">
+                                                                    {((selectedInvoice.totalAmount ?? 0) * ((selectedInvoice.discountRate ?? 0) / 100)).toLocaleString()} د.ع
+                                                                </span>
+                                                            </div>
+                                                            <div className="flex justify-between text-sm">
+                                                                <span>خصم إضافي:</span>
+                                                                <span className="font-bold text-red-500">{selectedInvoice.extraDiscount ?? 0} د.ع</span>
+                                                            </div>
+                                                            <div className="flex justify-between text-sm border-t pt-2">
+                                                                <span>الإجمالي بعد الخصم:</span>
+                                                                <span className="font-bold text-green-600">
+                                                                    {(
+                                                                        (selectedInvoice.totalAmount ?? 0)
+                                                                        - ((selectedInvoice.totalAmount ?? 0) * ((selectedInvoice.discountRate ?? 0) / 100))
+                                                                        - (selectedInvoice.extraDiscount ?? 0)
+                                                                    ).toLocaleString()} د.ع
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <div className="mb-6">
+                                                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                                                                خصم إضافي (د.ع)
+                                                            </label>
+                                                            <input
+                                                                type="number"
+                                                                min="0"
+                                                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                                                value={selectedInvoice.extraDiscount ?? ''}
+                                                                onChange={e => {
+                                                                    const value = Number(e.target.value);
+                                                                    setSelectedInvoice({
+                                                                        ...selectedInvoice,
+                                                                        extraDiscount: isNaN(value) ? 0 : value
+                                                                    });
+                                                                }}
+                                                                placeholder="أدخل قيمة الخصم الإضافي"
+                                                            />
+                                                        </div>
+                                                        <div className="flex justify-end gap-3">
+                                                            <button
+                                                                className="px-5 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition font-semibold"
+                                                                onClick={() => setShowPaymentModal(false)}
+                                                            >
+                                                                إلغاء
+                                                            </button>
+                                                            <button
+                                                                className="px-5 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700 transition font-semibold flex items-center gap-2"
+                                                                onClick={() => {
+                                                                    Swal.fire({
+                                                                        title: 'تم الدفع بنجاح',
+                                                                        icon: 'success',
+                                                                        confirmButtonText: 'موافق'
+                                                                    });
+                                                                    setShowPaymentModal(false);
+                                                                }}
+                                                            >
+                                                                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+                                                                    <path d="M5 9l4 4L17 7" />
+                                                                </svg>
+                                                                دفع
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    <style jsx>{`
+                                                        .animate-fade-in {
+                                                            animation: fadeInModal 0.25s ease;
+                                                        }
+                                                        @keyframes fadeInModal {
+                                                            from { opacity: 0; transform: translateY(20px);}
+                                                            to { opacity: 1; transform: translateY(0);}
+                                                        }
+                                                    `}</style>
+                                                </div>
+                                            )}
                                         </td>
                                     </tr>
                                 ))}
