@@ -10,8 +10,9 @@ type Customer = {
   email?: string;
   phone?: string;
   address?: string;
-  company?: string;
-};
+  city?: string;
+  state?: string;
+ };
 
 const Page = () => {
   const [customer, setCustomer] = useState<Customer>({});
@@ -39,106 +40,123 @@ const Page = () => {
   };
 
   return (
-    <main className="drawer-content">
-      <div className="flex flex-col w-screen sm:w-full p-10">
-        <div className="flex flex-row w-full justify-between my-10">
-          <h2 className="card-title">
-            <a className="link-hover link text-4xl">New Customer</a>
-          </h2>
+    <main className="drawer-content min-h-screen flex items-center justify-center bg-[#f6f7fb]" dir="rtl">
+      <div className="bg-white rounded-xl shadow-md p-10 w-full max-w-7xl border border-[#e5e7eb]">
+      <div className="mb-10 flex items-center justify-between">
+        <h2 className="text-2xl font-semibold flex items-center gap-2 text-[#1a1a1a]">
+        <FaRegUser className="text-[#7c3aed]" /> عميل جديد
+        </h2>
+        <Link href="/panel/customers" className="text-[#7c3aed] hover:underline font-medium">
+        رجوع
+        </Link>
+      </div>
+      <form
+        className="space-y-8"
+        onSubmit={e => {
+        e.preventDefault();
+        saveHandler();
+        }}
+      >
+        <div className="grid grid-cols-1 gap-8">
+        <div className="flex flex-col gap-2">
+          <label className="text-xs font-semibold text-[#6b7280] flex items-center gap-1">
+          <FaRegUser /> الاسم
+          </label>
+          <input
+          type="text"
+          placeholder="اسم العميل"
+          className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
+          value={customer.name || ""}
+          onChange={e => setCustomer({ ...customer, name: e.target.value })}
+          required
+          />
         </div>
-        <div className="flex flex-col space-y-10">
-          <div className="sm:card-body flex-col">
-            <div className="flex space-y-10 flex-col w-full">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex-col w-full space-y-2">
-                  <h2 className="card-title text-lg">
-                    <FaRegUser /> Name
-                  </h2>
-                  <input
-                    type="text"
-                    placeholder="Customer name"
-                    className="input input-bordered w-full max-w-lg"
-                    value={customer.name || ""}
-                    onChange={(e) =>
-                      setCustomer({ ...customer, name: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="flex-col w-full space-y-2">
-                  <h2 className="card-title text-lg">
-                    <FaBuilding /> Company Name
-                  </h2>
-                  <input
-                    type="text"
-                    placeholder="Company name"
-                    className="input input-bordered w-full max-w-lg"
-                    value={customer.company || ""}
-                    onChange={(e) =>
-                      setCustomer({ ...customer, company: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="flex-col w-full space-y-2">
-                  <h2 className="card-title text-lg">
-                    <FaRegEnvelope /> Email
-                  </h2>
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    className="input input-bordered w-full max-w-lg"
-                    value={customer.email || ""}
-                    onChange={(e) =>
-                      setCustomer({ ...customer, email: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="flex-col w-full space-y-2">
-                  <h2 className="card-title text-lg">
-                    <FaPhone /> Phone
-                  </h2>
-                  <input
-                    type="text"
-                    placeholder="Phone"
-                    className="input input-bordered w-full max-w-lg"
-                    value={customer.phone || ""}
-                    onChange={(e) =>
-                      setCustomer({ ...customer, phone: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="flex-col w-full space-y-2">
-                  <h2 className="card-title text-lg">
-                    <FaMapPin /> Address
-                  </h2>
-                  <input
-                    type="text"
-                    placeholder="Address"
-                    className="input input-bordered w-full max-w-lg"
-                    value={customer.address || ""}
-                    onChange={(e) =>
-                      setCustomer({ ...customer, address: e.target.value })
-                    }
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col sm:flex-row justify-end space-y-5 sm:space-y-0 sm:space-x-5">
-            <Link
-              href={"/panel/customers"}
-              className="btn btn-outline w-full sm:btn-wide"
-            >
-              Cancel
-            </Link>
-            <button
-              onClick={saveHandler}
-              className="btn btn-primary w-full sm:btn-wide"
-              disabled={loading}
-            >
-              Save
-            </button>
-          </div>
+        <div className="flex flex-col gap-2">
+          <label className="text-xs font-semibold text-[#6b7280] flex items-center gap-1">
+            <FaMapPin /> المدينة
+          </label>
+          <select
+            className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
+            value={customer.city || ""}
+            onChange={e => setCustomer({ ...customer, city: e.target.value })}
+            required
+          >
+            <option value="">اختر المدينة</option>
+            <option value="بغداد">بغداد</option>
+            <option value="البصرة">البصرة</option>
+            <option value="الموصل">الموصل</option>
+            <option value="أربيل">أربيل</option>
+            <option value="النجف">النجف</option>
+            <option value="كربلاء">كربلاء</option>
+            <option value="السليمانية">السليمانية</option>
+            <option value="الرمادي">الرمادي</option>
+            <option value="الديوانية">الديوانية</option>
+            <option value="الكوت">الكوت</option>
+            <option value="الحلة">الحلة</option>
+            <option value="ميسان">ميسان</option>
+            <option value="دهوك">دهوك</option>
+            <option value="تكريت">تكريت</option>
+            <option value="سامراء">سامراء</option>
+            <option value="بعقوبة">بعقوبة</option>
+            <option value="الناصرية">الناصرية</option>
+            <option value="العمارة">العمارة</option>
+            <option value="الحويجة">الحويجة</option>
+            <option value="تلعفر">تلعفر</option>
+          </select>
         </div>
+        <div className="flex flex-col gap-2">
+          <label className="text-xs font-semibold text-[#6b7280] flex items-center gap-1">
+          <FaRegEnvelope /> البريد الإلكتروني
+          </label>
+          <input
+          type="email"
+          placeholder="البريد الإلكتروني"
+          className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
+          value={customer.email || ""}
+          onChange={e => setCustomer({ ...customer, email: e.target.value })}
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label className="text-xs font-semibold text-[#6b7280] flex items-center gap-1">
+          <FaPhone /> رقم الهاتف
+          </label>
+          <input
+          type="text"
+          placeholder="رقم الهاتف"
+          className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
+          value={customer.phone || ""}
+          onChange={e => setCustomer({ ...customer, phone: e.target.value })}
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label className="text-xs font-semibold text-[#6b7280] flex items-center gap-1">
+          <FaMapPin /> العنوان
+          </label>
+          <input
+          type="text"
+          placeholder="العنوان"
+          className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
+          value={customer.address || ""}
+          onChange={e => setCustomer({ ...customer, address: e.target.value })}
+          />
+        </div>
+        </div>
+        <div className="flex justify-end gap-4 pt-8">
+        <Link
+          href="/panel/customers"
+          className="px-6 py-2 rounded-lg border border-[#7c3aed] text-[#7c3aed] bg-white hover:bg-[#f3f0ff] font-semibold transition min-w-[120px] text-center"
+        >
+          إلغاء
+        </Link>
+        <button
+          type="submit"
+          className="px-6 py-2 rounded-lg bg-[#7c3aed] text-white font-semibold hover:bg-[#5b21b6] transition min-w-[120px]"
+          disabled={loading}
+        >
+          {loading ? "جاري الحفظ..." : "حفظ"}
+        </button>
+        </div>
+      </form>
       </div>
     </main>
   );
