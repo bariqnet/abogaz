@@ -31,10 +31,10 @@ const Page = () => {
 	};
 
 	useEffect(() => {
-		axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users/getusers').then((response) => {
+		axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users/getusers',{limit:1000}).then((response) => {
 			// Adjust parsing as per your API response
  			// Assuming response.data.body is a JSON string
-			
+			console.log(response.data);
 			setCustomersList(JSON.parse(response.data.body).results);
 		});
 	}, []);

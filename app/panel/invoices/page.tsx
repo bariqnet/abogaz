@@ -18,7 +18,7 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
 
 	useEffect(() => {
 		axios
-			.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/invoices/getinvoices')
+			.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/invoices/getinvoices',{limit:10000})
 			.then((response) => {
                 console.log('xx',JSON.parse(response.data.body).invoices);    
 				setBlogsList(JSON.parse(response.data.body).invoices);
@@ -268,13 +268,13 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                 />
                             </div>
-                            <Link
+                            {/* <Link
                                 href="/panel/invoices/new-invoice"
                                 className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition"
                             >
                                 <FaPlus className="ml-2" />
                                 فاتورة جديدة
-                            </Link>
+                            </Link> */}
                         </div>
                     </div>
                     <div className="bg-white shadow rounded-lg overflow-hidden">

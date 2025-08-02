@@ -18,6 +18,7 @@ import {
   FaRegUser,
   FaSignOutAlt,
   FaFileInvoice,
+  FaCashRegister,
 } from "react-icons/fa";
 
 Amplify.configure(config, { ssr: true });
@@ -81,6 +82,10 @@ const Sidebar = () => {
             {userStore.user?.role === "admin" && (
               <>
                 <li>
+                  <Link href="/pos" className="flex items-center gap-3 px-4 py-3   bg-indigo-600 hover:bg-gray-100 text-white font-semibold transition">
+                    <FaCashRegister className=" text-white" /> POS
+                  </Link>
+                </li>     <li>
                   <Link href="/panel/products" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
                     <FaHome className="text-indigo-600" /> الرئيسية
                   </Link>
