@@ -35,6 +35,7 @@ export default function POSPage() {
     const [showCustomerDropdown, setShowCustomerDropdown] = useState(false);
 
     const [invoiceType, setInvoiceType] = useState<'sell' | 'buy'>('sell');
+    const [paymentMethod, setPaymentMethod] = useState<'pay on delivery' | 'later'>('pay on delivery');
 
     const productInputRef = useRef<HTMLInputElement>(null);
     const customerInputRef = useRef<HTMLInputElement>(null);
@@ -301,8 +302,7 @@ export default function POSPage() {
             <th>الرمز</th>
             <th>الكمية</th>
             <th>سعر الوحدة</th>
-            <th>الخصم %</th>
-            <th>الإجمالي</th>
+             <th>الإجمالي</th>
             </tr>
             </thead>
             <tbody>
@@ -312,8 +312,7 @@ export default function POSPage() {
             <td>${item.sku}</td>
             <td>${item.quantity}</td>
             <td>${item.Priceb2b?.toLocaleString()} د.ع</td>
-            <td>${item.discount || 0}%</td>
-            <td>${(item.Priceb2b! * item.quantity * (1 - (item.discount || 0) / 100)).toLocaleString()} د.ع</td>
+             <td>${(item.Priceb2b! * item.quantity * (1 - (item.discount || 0) / 100)).toLocaleString()} د.ع</td>
             </tr>
             `).join('')}
             </tbody>
@@ -486,7 +485,7 @@ export default function POSPage() {
                 )}
                 </div>
 
-                <div className="overflow-x-auto rounded-lg border bg-white shadow-sm">
+                <div className="overflow-x-auto rounded-lg border bg-white shadow-sm max-h-[400px]">
                 <table className="min-w-full text-sm text-[#23272f]">
                     <thead>
                     <tr className="bg-[#f6f7fb] text-xs text-[#6c47ff]">
@@ -494,8 +493,7 @@ export default function POSPage() {
                         <th className="text-right px-4 py-2 font-semibold">الرمز</th>
                         <th className="text-center px-4 py-2 font-semibold">الكمية</th>
                         <th className="text-left px-4 py-2 font-semibold">سعر الوحدة</th>
-                        <th className="text-center px-4 py-2 font-semibold">الخصم %</th>
-                        <th className="text-left px-4 py-2 font-semibold">الإجمالي</th>
+                         <th className="text-left px-4 py-2 font-semibold">الإجمالي</th>
                         <th></th>
                     </tr>
                     </thead>
@@ -524,16 +522,7 @@ export default function POSPage() {
                             />
                         </td>
                         <td className="text-left px-4 py-2">{item.Priceb2b?.toLocaleString()} د.ع</td>
-                        <td className="text-center px-4 py-2">
-                            <input
-                            type="number"
-                            min={0}
-                            max={100}
-                            value={item.discount || 0}
-                            onChange={e => updateCart(item._id!, 'discount', +e.target.value)}
-                            className="w-16 border rounded text-center focus:ring-2 focus:ring-[#6c47ff] bg-[#f6f7fb]"
-                            />
-                        </td>
+                     
                         <td className="text-left px-4 py-2 font-semibold">
                             {(item.Priceb2b! * item.quantity * (1 - (item.discount || 0) / 100)).toLocaleString()} د.ع
                         </td>
@@ -551,8 +540,56 @@ export default function POSPage() {
                 </div>
                 </div>
 
+
                 {/* Totals and Actions */}
                 {/* Bottom Bar for Totals and Actions */}
+
+                <div className='flex flex-col  items-start justify-between   mt-8'>
+                    <div className="flex flex-col md:flex-row gap-6 mb-6 w-full">
+                        {/* Payment Method */}
+                        <div className="flex flex-col gap-2 md:w-1/2">
+                            <label className="font-semibold text-[#23272f] text-sm mb-1">طريقة الدفع:</label>
+                            <div className="flex gap-2">
+                                <button
+                                    className={`px-4 py-2 rounded-md border font-semibold text-sm transition flex-1 ${
+                                        paymentMethod === 'pay on delivery'
+                                            ? 'bg-[#6c47ff] text-white border-[#6c47ff]'
+                                            : 'bg-white text-[#23272f] border-[#e5e7eb]'
+                                    }`}
+                                    onClick={() => setPaymentMethod('pay on delivery')}
+                                    type="button"
+                                >
+                                    نقداً
+                                </button>
+                                <button
+                                    className={`px-4 py-2 rounded-md border font-semibold text-sm transition flex-1 ${
+                                        paymentMethod === 'later'
+                                            ? 'bg-[#6c47ff] text-white border-[#6c47ff]'
+                                            : 'bg-white text-[#23272f] border-[#e5e7eb]'
+                                    }`}
+                                    onClick={() => setPaymentMethod('later')}
+                                    type="button"
+                                >
+                                    آجـل
+                                </button>
+                            </div>
+                        </div>
+                        {/* Invoice Type */}
+                        <div className="flex flex-col gap-2 md:w-1/2">
+                            <label className="font-semibold text-[#23272f] text-sm mb-1">نوع الفاتورة:</label>
+                            <select
+                                className="px-4 py-2 rounded-md border font-semibold text-sm transition bg-white text-[#23272f] border-[#e5e7eb] w-full"
+                                value={invoiceType}
+                                onChange={e => setInvoiceType(e.target.value as 'sell' | 'buy')}
+                            >
+                                <option value="sell">مبيعات مباشر</option>
+                                 <option value="mobile">تطبيق الموبايل</option>
+                                <option value="mercato">ميركاتو</option>
+                                <option value="salesforce">مندوب مبيعات</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                    </div>
                 <div className=" w-full bottom-0 left-0 right-0 z-30 bg-white border-t border-[#e5e7eb] shadow-lg px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="flex w-full justify-between items-center text-xs font-semibold">
                         <span className="flex w-full justify-between items-center gap-8 whitespace-nowrap leading-relaxed">
@@ -584,6 +621,7 @@ export default function POSPage() {
                         <FaFileInvoice className="inline-block m-1" />
                              إنشاء فاتورة
                         </button>
+                    </div>
                     </div>
                 </div>
           
