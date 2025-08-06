@@ -35,7 +35,7 @@ export default function POSPage() {
     const [showCustomerDropdown, setShowCustomerDropdown] = useState(false);
 
     const [invoiceType, setInvoiceType] = useState<'sell' | 'buy'>('sell');
-    const [paymentMethod, setPaymentMethod] = useState<'pay on delivery' | 'later'>('pay on delivery');
+    const [paymentMethod, setPaymentMethod] = useState<'cash' | 'later'>('cash');
 
     const productInputRef = useRef<HTMLInputElement>(null);
     const customerInputRef = useRef<HTMLInputElement>(null);
@@ -155,7 +155,7 @@ export default function POSPage() {
             })),
             discountRate: 0,
             totalAmount: total,
-            paymentMethod: "pay on delivery",
+            paymentMethod: "cash",
             notes: "",
             createdAt: new Date(),
             // optional fields for POS-style extension:
@@ -292,7 +292,7 @@ export default function POSPage() {
             </div>
             <div>
                 <strong>نوع الدفع:</strong>
-                غير محدد
+                ${paymentMethod=="cash"?'نقدي':paymentMethod=="later"?'اجل': 'غير محدد'}
             </div>
             </div>
             <table>
@@ -312,7 +312,7 @@ export default function POSPage() {
             <td>${item.sku}</td>
             <td>${item.quantity}</td>
             <td>${item.Priceb2b?.toLocaleString()} د.ع</td>
-             <td>${(item.Priceb2b! * item.quantity * (1 - (item.discount || 0) / 100)).toLocaleString()} د.ع</td>
+             <td>${(item.Priceb2b! * item.quantity  ).toLocaleString()} د.ع</td>
             </tr>
             `).join('')}
             </tbody>
@@ -363,9 +363,9 @@ export default function POSPage() {
     return (
         <div className="min-h-screen " dir="rtl" lang="ar" style={{ fontFamily: "'Cairo', sans-serif" }}>
             <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
-            <div className="w-full h-screen bg-white flex flex-col md:flex-row overflow-hidden">
+            <div className="w-full h-screen bg-white flex flex-col md:flex-row overflow-auto  ">
             {/* Sidebar */}
-            <aside className="md:w-1/4 bg-[#23272f] text-white px-8 py-10 flex flex-col gap-8 min-h-full">
+            <aside className="md:w-1/4 bg-[#23272f] text-white   right-0 px-8 py-10 flex flex-col gap-8 min-h-full">
                 <div>
                 <h2 className="text-lg font-semibold mb-4 tracking-tight">
                     {invoiceType === 'sell' ? 'الزبون' : 'المورد'}
@@ -412,8 +412,9 @@ export default function POSPage() {
                 )}
             </aside>
 
+<div className="md:w-3/4 bg-[#f6f7fb]  flex-1 overflow-auto">
             {/* Main */}
-            <div className="flex flex-col px-10 py-10 bg-[#f6f7fb] justify-between h-screen  w-full  " >
+            <div className="flex flex-col px-10 py-10 bg-[#f6f7fb] justify-between h-screen  w-full   " >
                   <div >
                       <header className="flex items-center justify-between  pb-20  border-b border-[#e5e7eb]">
             <div className="flex items-center gap-4">
@@ -524,7 +525,7 @@ export default function POSPage() {
                         <td className="text-left px-4 py-2">{item.Priceb2b?.toLocaleString()} د.ع</td>
                      
                         <td className="text-left px-4 py-2 font-semibold">
-                            {(item.Priceb2b! * item.quantity * (1 - (item.discount || 0) / 100)).toLocaleString()} د.ع
+                            {(item.Priceb2b! * item.quantity  ).toLocaleString()} د.ع
                         </td>
                         <td className="text-center px-4 py-2">
                             <button
@@ -552,11 +553,11 @@ export default function POSPage() {
                             <div className="flex gap-2">
                                 <button
                                     className={`px-4 py-2 rounded-md border font-semibold text-sm transition flex-1 ${
-                                        paymentMethod === 'pay on delivery'
+                                        paymentMethod === 'cash'
                                             ? 'bg-[#6c47ff] text-white border-[#6c47ff]'
                                             : 'bg-white text-[#23272f] border-[#e5e7eb]'
                                     }`}
-                                    onClick={() => setPaymentMethod('pay on delivery')}
+                                    onClick={() => setPaymentMethod('cash')}
                                     type="button"
                                 >
                                     نقداً
@@ -596,6 +597,22 @@ export default function POSPage() {
                             <span className="text-[#6c47ff]">المجموع الفرعي: <br /> {subtotal.toLocaleString()} د.ع</span>
                             <span className="text-[#dc2626]">إجمالي الخصومات:<br /> -{discountTotal.toLocaleString()} د.ع</span>
                             <span className="text-[#23272f]">الإجمالي الكلي: <br /> {total.toLocaleString()} د.ع</span>
+                            <span className="flex items-center gap-2">
+                                <span className="text-[#23272f]">خصم إضافي:</span>
+                                <input
+                                    type="number"
+                                    min={0}
+                                    max={100}
+                                    value={cart.length > 0 ? cart[0].discount ?? 0 : 0}
+                                    onChange={e => {
+                                        const discount = Math.max(0, Math.min(100, Number(e.target.value)));
+                                        setCart(prev => prev.map(item => ({ ...item, discount })));
+                                    }}
+                                    className="w-16 border rounded text-center focus:ring-2 focus:ring-[#6c47ff] bg-[#f6f7fb] mx-2"
+                                    style={{ direction: 'ltr' }}
+                                />
+                                <span className="text-[#6c47ff]">%</span>
+                            </span>
                         </span>
                     </div>
                     <div className="w-full flex items-center gap-3"></div>
@@ -624,7 +641,7 @@ export default function POSPage() {
                     </div>
                     </div>
                 </div>
-          
+          </div>
                 </div>
             </div>
   
