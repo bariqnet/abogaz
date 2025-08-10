@@ -4,28 +4,28 @@ import React, { useState } from "react";
 import { FaRegUser, FaPhone, FaRegEnvelope, FaMapPin, FaBuilding } from "react-icons/fa";
 import Swal from "sweetalert2";
 import axios from "axios";
+import User from "@/models/User";
 
-type Customer = {
-  name?: string;
-  email?: string;
-  phone?: string;
-  address?: string;
-  city?: string;
-  state?: string;
- };
-
+ 
 const Page = () => {
-  const [customer, setCustomer] = useState<Customer>({});
+  const [customer, setCustomer] = useState<User>({});
   const [loading, setLoading] = useState(false);
 
   const saveHandler = async () => {
     setLoading(true);
     try {
+      console.log("Saving customer:", customer);
       const response = await axios.post(
-        "https://your-api-endpoint/customers",
+       'https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users',
         customer,
         { headers: { "Content-Type": "application/json" } }
       );
+
+
+      console.log(response.data);
+      console.log("Customer created successfully:", response.data.statusCode);
+
+      
       if (response.data.statusCode !== 200) {
         Swal.fire("Error", "An error occurred", "error");
       } else {
@@ -34,6 +34,8 @@ const Page = () => {
         });
       }
     } catch (error) {
+      console.error("Error creating customer:", error); 
+
       Swal.fire("Error", "An error occurred", "error");
     }
     setLoading(false);
@@ -62,25 +64,30 @@ const Page = () => {
           <label className="text-xs font-semibold text-[#6b7280] flex items-center gap-1">
           <FaRegUser /> الاسم
           </label>
-          <input
-          type="text"
-          placeholder="اسم العميل"
-          className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
-          value={customer.name || ""}
-          onChange={e => setCustomer({ ...customer, name: e.target.value })}
-          required
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold text-[#6b7280] flex items-center gap-1">
+            {/* الاسم */}
+            <input
+            type="text"
+            placeholder="اسم العميل"
+            className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
+            value={customer.fullName || ""}
+            onChange={e =>
+              setCustomer(prev => ({ ...(prev ), fullName: e.target.value } as User))
+            }
+            required
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label className="text-xs font-semibold text-[#6b7280] flex items-center gap-1">
             <FaMapPin /> المدينة
-          </label>
-          <select
+            </label>
+            <select
             className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
             value={customer.city || ""}
-            onChange={e => setCustomer({ ...customer, city: e.target.value })}
+            onChange={e =>
+              setCustomer(prev => ({ ...(prev ), city: e.target.value } as User))
+            }
             required
-          >
+            >
             <option value="">اختر المدينة</option>
             <option value="بغداد">بغداد</option>
             <option value="البصرة">البصرة</option>

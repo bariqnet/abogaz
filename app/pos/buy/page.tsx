@@ -6,7 +6,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import Product from '@/models/product';
 import User from '@/models/User';
-import { FaFileInvoice, FaPlus } from 'react-icons/fa';
+import { FaArrowLeft, FaFileInvoice, FaPlus } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import Invoice from '@/models/invoice';
 import { useParams,useRouter } from 'next/navigation';
@@ -330,6 +330,7 @@ export default function POSPage() {
             <table>
             <thead>
             <tr>
+            <th class="sku-cell">#</th>
             <th class="sku-cell">المنتج</th>
             <th>الرمز</th>
             <th>الكمية</th>
@@ -339,8 +340,9 @@ export default function POSPage() {
             </tr>
             </thead>
             <tbody>
-            ${cart.map(item => `
+            ${cart.map((item,index) => `
             <tr>
+                 <td>${index +1}</td>
             <td class="sku-cell">${item.nameEn ?? item.nameAr ?? ''}</td>
             <td>${item.sku}</td>
             <td>${item.quantity}</td>
@@ -484,20 +486,16 @@ export default function POSPage() {
             <div className="flex items-center gap-4">
             <img src="/logo.png" alt="VSH Logo" className="w-14 h-14 rounded" />
             <div>
-                <div className="text-xl font-bold text-[#23272f]">VSH Supplies</div>
+                <div className="text-xl font-bold text-[#23272f]">VSH Supplies <span className='text-[#6c47ff] font-thin text-xs'> {invoiceType ==="buy" ? "فاتورة شراء":"فاتورة بيع" }   </span></div>
                 <div className="text-sm text-[#6c47ff]">منتجات للعناية بالبشرة و الشعر</div>
             </div>
             </div>
             <div className="flex flex-col items-end gap-1">
                 {/* Toggle Buy/Sell Invoice */}
              <div className="flex items-center gap-2 py-2">
-                    <span                className={`px-3 py-1 rounded cursor-pointer font-semibold border text-xs   'bg-[#f6f7fb] text-[#23272f] border-[#6c47ff]'}`}
-                        
-                    >
-                        فاتورة بيع
-                    </span>
+                  
                     <span
-                        className={`px-3 py-1 rounded cursor-pointer font-semibold border text-xs ${invoiceType === 'buy' ? 'bg-[#6c47ff] text-white border-[#6c47ff]' : 'bg-[#f6f7fb] text-[#23272f] border-[#6c47ff]'}`}
+                        className={`flex gap-2 items-center px-3 py-1 rounded cursor-pointer font-semibold border text-xs ${invoiceType === 'buy' ? 'bg-[#6c47ff] text-white border-[#6c47ff]' : 'bg-[#f6f7fb] text-[#23272f] border-[#6c47ff]'}`}
                onClick={()=>{
 
                            router.push('/pos/')
@@ -505,7 +503,9 @@ export default function POSPage() {
 
                     }}        
                     >
-                        فاتورة شراء
+                                       فاتورة بيع
+   <FaArrowLeft></FaArrowLeft>
+
                     </span>
                 </div>
                 {/* <div className="text-sm text-[#23272f] font-semibold">
@@ -563,6 +563,7 @@ export default function POSPage() {
                 <table className="min-w-full text-sm text-[#23272f]">
                     <thead>
                     <tr className="bg-[#f6f7fb] text-xs text-[#6c47ff]">
+                        <th className="text-right px-4 py-2 font-semibold">#</th>
                         <th className="text-right px-4 py-2 font-semibold">المنتج</th>
                         <th className="text-right px-4 py-2 font-semibold">الرمز</th>
                         <th className="text-center px-4 py-2 font-semibold">الكمية</th>
@@ -578,9 +579,11 @@ export default function POSPage() {
                         <td colSpan={7} className="text-center py-8 text-[#b1b5c3]">لا توجد منتجات في السلة. ابحث وأضف المنتجات أعلاه.</td>
                         </tr>
                     )}
-                    {cart.map(item => (
+                    {cart.map((item,index) => (
                         <tr key={item._id} className="border-t hover:bg-[#f3f4f6] transition">
-                        <td className="px-4 py-2">
+                                              <td className="px-4 py-2">{index+1}</td>
+
+  <td className="px-4 py-2">
                             {item.nameEn}
                             {item. nameAr&& (
                                 <span className="block text-xs text-[#b1b5c3]">{item.nameAr}</span>

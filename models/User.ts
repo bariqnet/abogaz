@@ -14,6 +14,7 @@
     type?:string
     address?: string;
     phone?: string;
+    city?: string;
   }
   
   export default User;
