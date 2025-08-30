@@ -113,14 +113,18 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
             Priceb2b: item.Priceb2b,
             discount: item.discount,
         }));
-        const subtotal = invoice.totalAmount ?? 0;
+        const subtotal = (invoice.items || []).reduce((sum: number, item: any) => {
+            const lineTotal = typeof item.total === 'number'
+            ? item.total
+            : (item.unitPrice || 0) * (item.quantity || 0);
+            return sum + lineTotal;
+        }, 0);
         const total = invoice.totalAmount ?? 0;
 
         const printWindow = window.open('', '_blank', 'width=900,height=1000');
         if (!printWindow) return;
         const logoUrl = '/logo.png';
-        const invoiceNumber = `INV-${Date.now().toString().slice(-6)}`;
-    
+     
           invoiceType === 'sell' ?  
              'فاتورة بيع' : 'فاتورة شراء';
         const formattedDate = invoice.createdAt
@@ -173,7 +177,7 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
                 <div class="company-name">VSH Supplies</div>
                 <div>منتجات للعناية بالبشرة و الشعر</div>
                 <div>العراق - بغداد</div>
-                <div>رقم الفاتورة: <strong>${invoiceNumber}</strong></div>
+                <div>رقم الفاتورة: <strong>${invoice.invoiceNumber}</strong></div>
                 <div>التاريخ: <strong>${formattedDate}</strong></div>
             </div>
             </div>
@@ -194,8 +198,7 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
            
                 <th>الكمية</th>
                 <th>سعر الوحدة</th>
-                <th>الخصم %</th>
-                <th>الإجمالي</th>
+                 <th>الإجمالي</th>
                 </tr>
             </thead>
             <tbody>
@@ -205,8 +208,7 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
                
                 <td>${item.quantity}</td>
                 <td>${(item.unitPrice).toLocaleString()} د.ع</td>
-                <td>${item.discount || 0}%</td>
-                <td>${item.total} د.ع</td>
+                 <td>${item.total} د.ع</td>
                 </tr>
                 `).join('')}
             </tbody>
@@ -219,7 +221,7 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
             <tr>
                 <td>إجمالي الخصومات:</td>
                 <td style="color: #DC2626;">
-                - ${cart.reduce((acc, item) => acc + (((item.Priceb2b ?? item.Priceb2b ?? 0) * item.quantity * ((item.discount || 0) / 100))), 0).toLocaleString()} د.ع
+                - ${( ( invoice.totalAmount / (1- ((invoice.discountRate||0)/100)))- invoice.totalAmount).toLocaleString()} د.ع
                 </td>
             </tr>
             <tr>

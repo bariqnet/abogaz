@@ -153,7 +153,7 @@ export default function POSPage() {
                 unitPrice: item.Priceb2b || 0,
                 total: item.Priceb2b! * item.quantity
             })),
-            discountRate: 0,
+            discountRate: cart[0].discount || 0,
             totalAmount: total,
             paymentMethod: "cash",
             notes: "",
@@ -164,7 +164,8 @@ export default function POSPage() {
             cargoPrice: 0,
             paymentId: "",
             promoCode: "",
-            deliveryType: "",
+            paymentType: paymentMethod,
+             deliveryType: "",
             invoiceType: invoiceType || "sale",
             invoiceNumber:  `INV-${Date.now().toString().slice(-6)}`,
         };
@@ -606,6 +607,7 @@ export default function POSPage() {
                                     value={cart.length > 0 ? cart[0].discount ?? 0 : 0}
                                     onChange={e => {
                                         const discount = Math.max(0, Math.min(100, Number(e.target.value)));
+                                        
                                         setCart(prev => prev.map(item => ({ ...item, discount })));
                                     }}
                                     className="w-16 border rounded text-center focus:ring-2 focus:ring-[#6c47ff] bg-[#f6f7fb] mx-2"
