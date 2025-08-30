@@ -15,6 +15,7 @@ const [searchTerm, setSearchTerm] = useState('');
 const [loading, setLoading] = useState(false);
 const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
 const [showPaymentModal, setShowPaymentModal] = useState(false);
+const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
 
 	useEffect(() => {
 		axios
@@ -277,6 +278,17 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
                                 <FaPlus className="ml-2" />
                                 فاتورة جديدة
                             </Link> */}
+                            <div>
+                                <select
+                                    className="px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm"
+                                    value={invoiceTypeFilter}
+                                    onChange={e => setInvoiceTypeFilter(e.target.value)}
+                                >
+                                    <option value="">كل الأنواع</option>
+                                    <option value="sell">بيع</option>
+                                    <option value="buy">شراء</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                     <div className="bg-white shadow rounded-lg overflow-hidden">
@@ -295,54 +307,72 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
                                     <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                                         تاريخ الإنشاء
                                     </th>
+                                       <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  نوع الفاتورة
+                                    </th>
                                     <th className="px-6 py-3"></th>
                                 </tr>
                             </thead>
                             <tbody className="bg-white divide-y divide-gray-200">
-                                {filteredBlogs.map((item: any, index: any) => (
-                                    <tr key={index} className="hover:bg-gray-50 transition">
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
-                                            {item.invoiceNumber}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
-                                            {item.customerName}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
-                                            {item.totalAmount.toLocaleString( { style: 'currency', currency: item.currency || 'IQD' })}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
-                                            {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : ''}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap flex justify-start space-x-2 flex-row-reverse">
-                                          
-                                            <button
-                                                onClick={() => {
-                                    printInvoice(item);
-                                                }}
-                                                className="inline-flex items-center px-3 py-1 border border-indigo-500 text-indigo-500 rounded hover:bg-indigo-50 transition text-xs"
-                                            >
-                                                <FaInfoCircle className="ml-1" />
-                                                تفاصيل
-                                            </button>
-                                         
-                                            <button
-                                                className="inline-flex items-center px-3 py-1 border border-green-500 text-green-500 rounded hover:bg-green-50 transition text-xs ml-2"
-                                                title="دفع"
-
-                                                onClick={() => {
-
-                                                    setSelectedInvoice(item);
-                                                    setShowPaymentModal(true);
-
-                                                }   }
-                                            >
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="ml-1" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path d="M2 6a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm2-1a1 1 0 00-1 1v1h14V6a1 1 0 00-1-1H4zm13 3H3v6a1 1 0 001 1h12a1 1 0 001-1V8zm-6 2a2 2 0 100 4 2 2 0 000-4z"/>
-                                                </svg>
-                                                دفع
-                                            </button> 
-
-                                            {showPaymentModal && selectedInvoice && (
+                                {filteredBlogs
+                                    .filter((item: any) =>
+                                        invoiceTypeFilter === ''
+                                            ? true
+                                            : item.invoiceType === invoiceTypeFilter
+                                    )
+                                .map((item: any, index: any) => (
+                                    <React.Fragment key={index}>
+                                        <tr className="hover:bg-gray-50 transition">
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
+                                                {item.invoiceNumber}
+                                            </td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
+                                                {item.customerName}
+                                            </td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
+                                                {item.totalAmount.toLocaleString({ style: 'currency', currency: item.currency || 'IQD' })}
+                                            </td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
+                                                {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : ''}
+                                            </td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
+                                                <span
+                                                    className={`inline-block px-2 py-1 rounded text-xs font-semibold ${
+                                                        item.invoiceType === 'sell'
+                                                            ? 'bg-green-100 text-green-700'
+                                                            : 'bg-blue-100 text-blue-700'
+                                                    }`}
+                                                >
+                                                    {item.invoiceType === 'sell' ? 'بيع' : 'شراء'}
+                                                </span>
+                                            </td>
+                                            <td className="px-6 py-4 whitespace-nowrap flex justify-start space-x-2 flex-row-reverse">
+                                                <button
+                                                    onClick={() => {
+                                                        printInvoice(item);
+                                                    }}
+                                                    className="inline-flex items-center px-3 py-1 border border-indigo-500 text-indigo-500 rounded hover:bg-indigo-50 transition text-xs"
+                                                >
+                                                    <FaInfoCircle className="ml-1" />
+                                                    تفاصيل
+                                                </button>
+                                                <button
+                                                    className="inline-flex items-center px-3 py-1 border border-green-500 text-green-500 rounded hover:bg-green-50 transition text-xs ml-2"
+                                                    title="دفع"
+                                                    onClick={() => {
+                                                        setSelectedInvoice(item);
+                                                        setShowPaymentModal(true);
+                                                    }}
+                                                >
+                                                    <svg xmlns="http://www.w3.org/2000/svg" className="ml-1" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path d="M2 6a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm2-1a1 1 0 00-1 1v1h14V6a1 1 0 00-1-1H4zm13 3H3v6a1 1 0 001 1h12a1 1 0 001-1V8zm-6 2a2 2 0 100 4 2 2 0 000-4z"/>
+                                                    </svg>
+                                                    دفع
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {showPaymentModal && selectedInvoice && (
+                                            <>
                                                 <div className="fixed inset-0 z-50 flex items-center bg-black bg-opacity-5 justify-center  ">
                                                     <div className="bg-white rounded-xl  w-full max-w-md p-8 relative animate-fade-in">
                                                         <button
@@ -451,13 +481,17 @@ const [showPaymentModal, setShowPaymentModal] = useState(false);
                                                         }
                                                     `}</style>
                                                 </div>
-                                            )}
-                                        </td>
-                                    </tr>
+                                            </>
+                                        )}
+                                    </React.Fragment>
                                 ))}
                             </tbody>
                         </table>
-                        {filteredBlogs.length === 0 && (
+                        {filteredBlogs.filter((item: any) =>
+                            invoiceTypeFilter === ''
+                                ? true
+                                : item.invoiceType === invoiceTypeFilter
+                        ).length === 0 && (
                             <div className="p-8 text-center text-gray-400 text-sm">
                                 لا توجد فواتير.
                             </div>
