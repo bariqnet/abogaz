@@ -8,7 +8,7 @@ import config from '@/tailwind.config';
 const cairo = Cairo({ subsets: ['arabic', 'latin'] })
 
 export const metadata: Metadata = {
-  title: 'VSH - Admin',
+  title: 'AboGas - Admin',
   // description: 'غيّر منطقة الراحة الخاصة بك إلى نور العراق',
   icons: {
     icon: 'fav.png',

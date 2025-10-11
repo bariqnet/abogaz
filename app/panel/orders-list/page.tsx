@@ -11,7 +11,7 @@ const Page = () => {
 
 	useEffect(() => {
 		axios
-			.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders/getorders')
+			.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders')
 			.then((response) => {
 				console.log(response.data.body);
 				setBlogsList(response.data.body);

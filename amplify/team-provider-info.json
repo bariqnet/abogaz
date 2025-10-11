@@ -1,0 +1,20 @@
+{
+  "master": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-vshadminnextjs-master-c832c-authRole",
+      "UnauthRoleArn": "arn:aws:iam::025066237724:role/amplify-vshadminnextjs-master-c832c-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::025066237724:role/amplify-vshadminnextjs-master-c832c-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-vshadminnextjs-master-c832c-deployment",
+      "UnauthRoleName": "amplify-vshadminnextjs-master-c832c-unauthRole",
+      "StackName": "amplify-vshadminnextjs-master-c832c",
+      "StackId": "arn:aws:cloudformation:us-east-1:025066237724:stack/amplify-vshadminnextjs-master-c832c/592ff760-5802-11f0-92bf-0e4b52c6545b",
+      "AmplifyAppId": "d2lfqhr90cuxdc"
+    },
+    "categories": {
+      "auth": {
+        "vshadminnextjs": {}
+      }
+    }
+  }
+}

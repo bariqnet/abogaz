@@ -42,6 +42,7 @@ const Page = () => {
     guaranteeCount: 0,
     depotCount: 0,
     buyPrice: "",
+    price: 0,
     Priceb2b: 0,
     Priceb2c: 0,
     priceBeforeDiscount: "",
@@ -123,18 +124,19 @@ const Page = () => {
     console.log("customer", product);
 
     Swal.fire({
-      title: "Are you sure?",
-      text: "You won't be able to revert this!",
+      title: "هل أنت متأكد؟",
+      text: "لن تتمكن من التراجع عن هذا!",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, delete it!",
+      confirmButtonText: "نعم، احذفه!",
+      cancelButtonText: "إلغاء",
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
           const response = await axios.put(
-            "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products",
+            "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
             { _id: id, data: {_id:product._id,isActive:false} },
             {
               headers: {
@@ -145,18 +147,18 @@ const Page = () => {
           console.log(response.data);
           if (response.data.statusCode !== 200) {
             Swal.fire({
-              title: "Error",
-              text: "An error occured",
+              title: "خطأ",
+              text: "حدث خطأ",
               icon: "error",
-              confirmButtonText: "Ok",
+              confirmButtonText: "حسناً",
             });
             return;
           } else {
             Swal.fire({
-              title: "Success",
-              text: "Product created",
+              title: "تم",
+              text: "تم حذف المنتج",
               icon: "success",
-              confirmButtonText: "Ok",
+              confirmButtonText: "حسناً",
             }).then((result) => {
               if (result.isConfirmed) {
                 window.location.href = "/panel/products";
@@ -176,7 +178,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.put(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products",
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
           { _id: id, data: product },
           {
             headers: {
@@ -187,18 +189,18 @@ const Page = () => {
         console.log(response.data);
         if (response.data.statusCode !== 200) {
           Swal.fire({
-            title: "Error",
-            text: "An error occured",
+            title: "خطأ",
+            text: "حدث خطأ",
             icon: "error",
-            confirmButtonText: "Ok",
+            confirmButtonText: "حسناً",
           });
           return;
         } else {
           Swal.fire({
-            title: "Success",
-            text: "Product created",
+            title: "تم",
+            text: "تم حفظ المنتج",
             icon: "success",
-            confirmButtonText: "Ok",
+            confirmButtonText: "حسناً",
           }).then((result) => {
             if (result.isConfirmed) {
               window.location.href = "/panel/products";
@@ -211,10 +213,10 @@ const Page = () => {
       }
     } catch (error) {
       Swal.fire({
-        title: "Error",
-        text: "An error occured",
+        title: "خطأ",
+        text: "حدث خطأ",
         icon: "error",
-        confirmButtonText: "Ok",
+        confirmButtonText: "حسناً",
       });
     }
   };
@@ -223,7 +225,7 @@ const Page = () => {
     if (id) {
       axios
         .post(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
           {
             id: id,
           }
@@ -239,7 +241,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
+        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
         {
           headers: {
             "Content-Type": "application/json",
@@ -255,7 +257,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
+        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
         {
           headers: {
             "Content-Type": "application/json",
@@ -271,7 +273,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
+        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
         {
           headers: {
             "Content-Type": "application/json",
@@ -321,499 +323,146 @@ const Page = () => {
 
   return (
     <>
-      <main className="drawer-content">
-        <div className="grid  grid-cols-4 gap-4 flex-row w-full">
-          <div className="flex flex-col  w-screen sm:w-full p-10 col-span-3">
-            <div className="flex flex-row w-full   justify-between  my-10 ">
-              <div>
-                <h2 className="card-title">
-                  <a className="link-hover link text-2xl">
-                    {product?.nameEn} - {product?.nameAr}{" "}
-                  </a>
-                </h2>
-              </div>
+      <main dir="rtl" className="drawer-content min-h-screen bg-gray-100 p-6">
+        <header className="w-full mx-auto mb-6 flex items-center justify-between">
+          <div>
+            <div className="text-sm text-gray-500">لوحة التحكم / <Link href="/panel/products" className="text-gray-700">المنتجات</Link> / <span className="font-medium">{product?.nameAr || "تفاصيل المنتج"}</span></div>
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={deletehandler}
+              disabled={loading}
+              className="px-3 py-1 border rounded text-red-600"
+            >
+              حذف
+            </button>
+            <button
+              onClick={savehandler}
+              disabled={loading}
+              className="px-3 py-1 bg-blue-600 text-white rounded"
+            >
+              حفظ
+            </button>
+          </div>
+        </header>
+
+        <section className="w-full mx-auto bg-white rounded shadow p-6 space-y-4">
+          <div>
+            <label className="text-sm text-gray-600">العنوان (عربي)</label>
+            <input
+              type="text"
+              className="mt-2 w-full border rounded px-3 py-2"
+              value={product?.nameAr || ""}
+              onChange={(e) => setProduct({ ...product, nameAr: e.target.value })}
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-sm text-gray-600">السعر</label>
+              <input
+                type="number"
+                step="0.01"
+                className="mt-2 w-full border rounded px-3 py-2"
+                value={product?.price ?? 0}
+                onChange={(e) => setProduct({ ...product, price: parseFloat(e.target.value || "0") })}
+              />
             </div>
- 
 
-            <div className="flex flex-col space-y-10">
-              <div className=" ">
-                <div className="sm:card-body flex-col  ">
-                  <div className="flex  space-y-10 flex-col w-full">
-                      <div className="flex w-full  justify-end items-end ">
-         <div className="flex-col w-full space-y-2 items-end justify-end">
-                      <label className="flex items-center">
-                      <input
-                        type="checkbox"
-                        className="checkbox"
-                        checked={product.specialoffer || false}
-                        onChange={(e) =>
-                        setProduct({ ...product, specialoffer: e.target.checked })
-                        }
-                      />
-                      <span className="ml-2">Special Offer</span>
-                      </label>
-                    </div>
-                    <div className="flex-col w-full space-y-2">
-                      <label className="flex items-center">
-                      <input
-                        type="checkbox"
-                        className="checkbox"
-                        checked={product.bestseller || false}
-                        onChange={(e) =>
-                        setProduct({ ...product, bestseller: e.target.checked })
-                        }
-                      />
-                      <span className="ml-2">Best Seller</span>
-                      </label>
-                    </div>
-
-              </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="flex-col w-full space-y-2   ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Title (En)
-                        </h2>
-                        <input
-                          type="text"
-                          placeholder="Type here"
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.nameEn}
-                          onChange={(e) =>
-                            setProduct({ ...product, nameEn: e.target.value })
-                          }
-                        />{" "}
-                      </div>
-
-                      <div className="flex-col w-full space-y-2   ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Title (Ar)
-                        </h2>
-                        <input
-                          type="text"
-                          placeholder="Type here"
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.nameAr}
-                          onChange={(e) =>
-                            setProduct({ ...product, nameAr: e.target.value })
-                          }
-                        />{" "}
-                      </div>
-
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Buy Price
-                        </h2>
-                        <input
-                          type="text"
-                          placeholder="Type here"
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.buyPrice}
-                          onChange={(e) =>
-                            setProduct({ ...product, buyPrice: e.target.value })
-                          }
-                        />{" "}
-                      </div>
-
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Price B2b
-                        </h2>
-
-                         <input
-                          type="text"
-                          placeholder="Type here"
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.Priceb2b}
-                          onChange={(e) =>
-                            setProduct({ ...product, Priceb2b: parseFloat(e.target.value) })
-                          }
-                        />{" "}
-                      </div>
-
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                    Price B2c
-                        </h2>
-                        <input
-                          type="text"
-                          placeholder="Type here"
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.Priceb2c}
-                          onChange={(e) =>
-                            setProduct({ ...product, Priceb2c: parseFloat(e.target.value) })
-                          }
-                        />{" "}
-                      </div>
-
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Stock
-                        </h2>
-                        <input
-                          type="text"
-                          placeholder="Type here"
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.stock}
-                          onChange={(e) =>
-                            setProduct({
-                              ...product,
-                              stock: parseInt(e.target.value),
-                            })
-                          }
-                        />{" "}
-                      </div>
-
-                       
-
-
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Brand
-                        </h2>
-                        <select
-                          value={product.brandId}
-                          onChange={(e) => {
-                            setProduct({ ...product, brandId: e.target.value });
-                          }}
-                          className="input input-bordered w-full max-w-lg"
-                          name=""
-                          id=""
-                        >
-                          <option value="">Select Brand</option>
-                          {brandsList.map((brand, index: any) => (
-                            <option key={index} value={brand._id}>
-                              {brand.nameEn}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Category
-                        </h2>
-                        <select
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.catId}
-                          onChange={(e) =>
-                            setProduct({ ...product, catId: e.target.value })
-                          }
-                        >
-                          <option value="">Select Category</option>
-                          {categoriesList.map((cat, index: any) => (
-                            <option key={index} value={cat._id}>
-                              {cat.nameEn}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Sub-category
-                        </h2>
-                        <select
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.subCatId}
-                          onChange={(e) =>
-                            setProduct({ ...product, subCatId: e.target.value })
-                          }
-                        >
-                          <option value="">Select Sub-category</option>
-                          {subCategoriesList?.map((cat, index: any) => (
-                            <option key={index} value={cat._id}>
-                              {cat.nameEn}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Third Sub-category
-                        </h2>
-                        <select
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.thirdSubCatId}
-                          onChange={(e) =>
-                            setProduct({
-                              ...product,
-                              thirdSubCatId: e.target.value,
-                            })
-                          }
-                        >
-                          <option value="">Select Sub-category</option>
-                          {thirdSubCategoriesList?.map((cat, index: any) => (
-                            <option key={index} value={cat._id}>
-                              {cat.nameEn}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Images
-                        </h2>
-                        <input
-                          disabled={loading}
-                          type="file"
-                          placeholder="Type here"
-                          className="input input-bordered w-full max-w-lg"
-                          onChange={handleImageChange}
-                        />{" "}
-                      </div>
-
-                        <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                       Vendor
-                        </h2>
-                        <select
-                            className="input input-bordered w-full max-w-lg"
-                            value={product?.vendorId}
-                            onChange={(e) =>
-                              setProduct({
-                                ...product,
-                                vendorId: e.target.value,
-                                vendorDetails: {
-                                  ...product.vendorDetails,
-                                  vendorName: e.target.options[e.target.selectedIndex].text,
-                                },
-                              })
-                            }
-                          >
-                          <option value="">Select  Vendor</option>
-                          {vendorsList?.map((v, index: any) => (
-                            <option key={index} value={v._id}>
-                              {v.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="divider col-span-2"></div>
-
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Description (En)
-                        </h2>
-                        <textarea
-                          className=" h-40 input input-bordered w-full max-w-lg  "
-                          value={product?.descEn}
-                          onChange={(e) =>
-                            setProduct({ ...product, descEn: e.target.value })
-                          }
-                        ></textarea>{" "}
-                      </div>
-                      <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                          Description (Ar)
-                        </h2>
-                        <textarea
-                          className=" h-40 input input-bordered w-full max-w-lg  "
-                          value={product?.descAr}
-                          onChange={(e) =>
-                            setProduct({ ...product, descAr: e.target.value })
-                          }
-                        ></textarea>{" "}
-                      </div>
-
-                      <div className="divider col-span-2"></div>
-
-                    
-
-      <div className="flex-col w-full space-y-2   ">
-                        <h2 className="card-title text-lg">
-                          <FaRegUser />
-                    SKU
-                        </h2>
-                        <input
-                          type="text"
-                          placeholder="Type here"
-                          className="input input-bordered w-full max-w-lg"
-                          value={product?.sku}
-                          onChange={(e) =>
-                            setProduct({ ...product, sku: e.target.value })
-                          }
-                        />{" "}
-                      </div>
-
-                      
-                    </div>
-                    {product  && product.vendorDetails && (
-                      <div className="flex w-full space-y-2 ">
-                    <div className="flex-col w-full space-y-2 ">
-                        <h2 className="card-title text-lg">
-                     
-                          Vendor Details 
-                        </h2>
-
-                        <div className="    sm:grid grid-cols-2 gap-4 space-y-2 items-center">
-                        <div className="flex flex-col space-y-2 w-full">
-                            <h2 className="card-title text-lg">
-             
-Name                            </h2> {product.vendorDetails.vendorName}
-                         
-                          </div>
-                          <div className="flex flex-col space-y-2 w-full">
-                            <h2 className="card-title text-lg">
-                              Card No.
-                            </h2>
-                            <input
-                              type="text"
-                              className="input input-bordered w-full"
-                              value={product.vendorDetails?.cardNo || ""}
-                              onChange={(e) =>
-                              setProduct({
-                                ...product,
-                                vendorDetails: {
-                                ...product.vendorDetails,
-                                cardNo: e.target.value,
-                                },
-                              })
-                              }
-                            />
-                         
-                          </div>
-                          <div className="flex flex-col space-y-2 w-full">
-                            <h2 className="card-title text-lg">
-                              Barcode
-                            </h2>
-                            <input
-                              type="text"
-                              className="input input-bordered w-full"
-                              value={product.vendorDetails?.barcode || ""}
-                              onChange={(e) =>
-                              setProduct({
-                                ...product,
-                                vendorDetails: {
-                                ...product.vendorDetails,
-                                barcode: e.target.value,
-                                },
-                              })
-                              }
-                            />
-                         
-                          </div>
-                          <div className="flex flex-col space-y-2 w-full">
-                            <div>
-                              <h2 className="card-title text-lg">
-                                Product Name
-                              </h2>
-                              <input
-                                type="text"
-                                className="input input-bordered w-full"
-                                value={product.vendorDetails?.productName || ""}
-                                onChange={(e) =>
-                                  setProduct({
-                                    ...product,
-                                    vendorDetails: {
-                                      ...product.vendorDetails,
-                                      productName: e.target.value,
-                                    },
-                                  })
-                                }
-                              />
-                            </div>
-                         
-                          </div>
-                       
-                        </div>
-                    
-                      </div>
-
-                      
-
-                      </div>
-                   )}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
-                <Link
-                  href={"/panel/products"}
-                  className="btn btn-outline w-full sm:btn-wide "
-                >
-                  Cancel
-                </Link>
-                <button
-                  onClick={() => deletehandler()}
-                  className="btn btn-outline btn-danger   text-red-500  w-full sm:btn-wide"
-                  disabled={loading}
-                >
-                  Delete
-                </button>
-
-                <button
-                  onClick={() => savehandler()}
-                  className="btn btn-primary w-full sm:btn-wide"
-                  disabled={loading}
-                >
-                  Save
-                </button>
-              </div>
+            <div>
+              <label className="text-sm text-gray-600">المخزون</label>
+              <input
+                type="number"
+                className="mt-2 w-full border rounded px-3 py-2"
+                value={product?.stock ?? 0}
+                onChange={(e) => setProduct({ ...product, stock: parseInt(e.target.value || "0") })}
+              />
             </div>
           </div>
 
-          <div className="flex flex-col w-full p-10 items-center space-y-6 bg-base-200 rounded shadow">
-            <div className="grid grid-cols-1  gap-4 w-full">
-              { product.img && product.img!.length >0 ? product.img?.map((img, index) => (
-                <div
-                  key={index}
-                  className="flex flex-col items-center space-y-2 p-4   rounded "
-                >
-                  <img
-                    src={"https://djd1yxrzsg3j5.cloudfront.net/public/" + img}
-                    alt={`Image ${index}`}
-                    className="  w-40  rounded shadow-sm"
-                  />
-                  <button
-                    className="btn btn-outline btn-sm"
-                    onClick={() => {
-                      const updated = [...(product.img ?? [])];
-                      updated.splice(index, 1);
-                      setProduct({ ...product, img: updated });
-                    }}
-                  >
-                    <FaRegTrashAlt /> Delete
-                  </button>
-                </div>
-              )): 
-              ( <div
-                  key={product.sku}
-                  className="flex flex-col items-center space-y-2 p-4   rounded "
-                >
-                  <img
-                    src={"https://djd1yxrzsg3j5.cloudfront.net/public/" + `vsh/images/${ product.sku}.jpg`}
-                    alt={`Image ${product.sku}`}
-                    className="  w-40  rounded shadow-sm"
-                  />
-            
-                </div>)}
-            </div>
-            <label className="btn btn-primary btn-sm mt-4">
-              Upload New Image
+          <div>
+            <label className="text-sm text-gray-600">الفئة</label>
+            <select
+              className="mt-2 w-full border rounded px-3 py-2"
+              value={product?.catId || ""}
+              onChange={(e) => setProduct({ ...product, catId: e.target.value })}
+            >
+              <option value="">بدون</option>
+              {categoriesList.map((cat: any) => (
+                <option key={cat._id} value={cat._id}>{cat.nameAr || cat.nameEn}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-sm text-gray-600">الوصف (عربي)</label>
+            <textarea
+              className="mt-2 w-full border rounded px-3 py-2 min-h-[100px]"
+              value={product?.descAr || ""}
+              onChange={(e) => setProduct({ ...product, descAr: e.target.value })}
+            />
+          </div>
+
+          <div className="flex items-center gap-3">
+            <label className="flex items-center gap-2">
               <input
-                type="file"
-                className="hidden"
-                onChange={handleImageChange}
+                type="checkbox"
+                checked={product?.specialoffer || false}
+                onChange={(e) => setProduct({ ...product, specialoffer: e.target.checked })}
               />
+              <span className="text-sm">عرض خاص</span>
+            </label>
+
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={product?.bestseller || false}
+                onChange={(e) => setProduct({ ...product, bestseller: e.target.checked })}
+              />
+              <span className="text-sm">الأكثر مبيعًا</span>
+            </label>
+
+            <label className="ml-auto inline-flex items-center gap-2">
+              <input type="file" className="hidden" onChange={handleImageChange} />
+              <button
+                onClick={() => document.querySelector<HTMLInputElement>('input[type="file"]')?.click()}
+                className="px-3 py-1 bg-blue-600 text-white rounded"
+              >
+                رفع صورة
+              </button>
             </label>
           </div>
-        </div>
+
+          <div>
+            <div className="text-sm text-gray-500 mb-2">صور المنتج</div>
+            <div className="flex gap-3 flex-wrap">
+              {(product.img || []).length > 0 ? (
+                (product.img || []).map((img: string, idx: number) => (
+                  <div key={idx} className="w-24 h-24 border rounded overflow-hidden relative">
+                    <img src={"https://djd1yxrzsg3j5.cloudfront.net/public/" + img} alt={`img-${idx}`} className="w-full h-full object-cover" />
+                    <button
+                      onClick={() => {
+                        const updated = [...(product.img ?? [])];
+                        updated.splice(idx, 1);
+                        setProduct({ ...product, img: updated });
+                      }}
+                      className="absolute top-1 left-1 text-xs bg-white/80 px-1 rounded text-red-600"
+                    >
+                      حذف
+                    </button>
+                  </div>
+                ))
+              ) : (
+                <div className="text-xs text-gray-400">لا توجد صور</div>
+              )}
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-2">
+            <Link href="/panel/products" className="px-3 py-1 border rounded text-gray-700">إلغاء</Link>
+            <button onClick={savehandler} disabled={loading} className="px-3 py-1 bg-blue-600 text-white rounded">حفظ</button>
+          </div>
+        </section>
       </main>
     </>
   );

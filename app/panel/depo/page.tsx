@@ -41,7 +41,7 @@ export default function ProductsPage() {
     setLoading(true);
     axios
       .put(
-        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products",
+        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
         {
           _id: mainProduct.mainProductId,
           data: {
@@ -72,7 +72,7 @@ export default function ProductsPage() {
     setLoading(true);
     axios
       .put(
-        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products",
+        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
         {
           _id:productId,
           data: {
@@ -114,7 +114,7 @@ export default function ProductsPage() {
       console.log("searchTerm", searchTerm);
       axios
         .post(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/depo/getdepodata",
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/depo/getdepodata",
           {
             page: currentPage,
             limit: limit,

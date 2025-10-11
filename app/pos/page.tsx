@@ -37,12 +37,49 @@ export default function POSPage() {
     const [invoiceType, setInvoiceType] = useState<'sell' | 'buy'>('sell');
     const [paymentMethod, setPaymentMethod] = useState<'cash' | 'later'>('cash');
 
+    // State for Add Customer Modal
+    const [showAddCustomerModal, setShowAddCustomerModal] = useState(false);
+    const [newCustomer, setNewCustomer] = useState<{ fullName?: string; phone?: string; address?: string ,city?:string }>({});
+    const [savingCustomer, setSavingCustomer] = useState(false);
+
     const productInputRef = useRef<HTMLInputElement>(null);
     const customerInputRef = useRef<HTMLInputElement>(null);
 
+    // Handler to save new customer
+    const saveNewCustomer = async () => {
+        if (!newCustomer.fullName || !newCustomer.phone) {
+            Swal.fire({
+                title: 'تنبيه',
+                text: 'يرجى إدخال اسم الزبون ورقم الهاتف.',
+                icon: 'warning',
+                confirmButtonText: 'حسناً',
+            });
+            return;
+        }
+        setSavingCustomer(true);
+        try {
+            const res = await axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users', newCustomer);
+            const created = JSON.parse(res.data.body);
+            setCustomers(prev => [created, ...prev]);
+            setSelectedCustomer(created);
+            setCustomerQuery(created.fullName ?? '');
+            setShowAddCustomerModal(false);
+            setNewCustomer({});
+        } catch (err) {
+            Swal.fire({
+                title: 'خطأ',
+                text: 'حدث خطأ أثناء إضافة الزبون',
+                icon: 'error',
+                confirmButtonText: 'حسناً',
+            });
+        } finally {
+            setSavingCustomer(false);
+        }
+    };
+
     useEffect(() => {
         if (!customerQuery) return setCustomers([]);
-        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users/getusers', { search: customerQuery })
+        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users/getusers', { search: customerQuery })
             .then(res => {
                 setShowCustomerDropdown(true);
                 setCustomers(JSON.parse(res.data.body).results);
@@ -52,7 +89,7 @@ export default function POSPage() {
 
     useEffect(() => {
         if (!productQuery) return setProducts([]);
-        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products/getproducts', { search: productQuery })
+        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products/getproducts', { search: productQuery })
             .then(res => {
                 console.log('products', JSON.parse(res.data.body));
                 const results = JSON.parse(res.data.body).results || [];
@@ -170,7 +207,7 @@ export default function POSPage() {
             invoiceNumber:  `INV-${Date.now().toString().slice(-6)}`,
         };
 
-        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/invoices', invoiceData)
+        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/invoices', invoiceData)
             .then((res) => {
                 console.log(invoiceData);
                 console.log("res",res.data.statusCode);
@@ -269,7 +306,7 @@ export default function POSPage() {
             <div class="header">
             <img src="${logoUrl}" class="logo" alt="الشعار" />
             <div class="company-info">
-            <div class="company-name">VSH Supplies</div>
+            <div class="company-name">AboGas Supplies</div>
             <div>منتجات للعناية بالبشرة و الشعر</div>
             <div>العراق - بغداد</div>
             <div>رقم الفاتورة: <strong>${invoiceNumber}</strong></div>
@@ -405,7 +442,84 @@ export default function POSPage() {
                     </div>
                     )}
                 </div>
-                <button className="w-full mt-4 bg-[#2e3240] text-[#b1b5c3] text-sm py-2 rounded-md font-semibold hover:bg-[#3a3f4b] transition">+ إضافة زبون جديد</button>
+                <button
+                    className="w-full mt-4 bg-[#2e3240] text-[#b1b5c3] text-sm py-2 rounded-md font-semibold hover:bg-[#3a3f4b] transition"
+                    onClick={() => setShowAddCustomerModal(true)}
+                >
+                    + إضافة زبون جديد
+                </button>
+
+                {/* Modal for adding new customer */}
+                {showAddCustomerModal && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
+                        <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+                            <button
+                                className="absolute left-4 top-4 text-gray-400 hover:text-gray-700 text-2xl"
+                                onClick={() => setShowAddCustomerModal(false)}
+                                aria-label="إغلاق"
+                            >
+                                ×
+                            </button>
+                            <h2 className="text-lg font-bold mb-4 text-[#23272f]">إضافة زبون جديد</h2>
+                            <div className="flex flex-col gap-3  text-black">
+                                <input
+                                    className="border rounded px-3 py-2 focus:ring-2 focus:ring-[#6c47ff] text-right"
+                                    placeholder="اسم الزبون"
+                                    value={newCustomer.fullName || ""}
+                                    onChange={e => setNewCustomer({ ...newCustomer, fullName: e.target.value })}
+                                />
+                                <input
+                                    className="border rounded px-3 py-2 focus:ring-2 focus:ring-[#6c47ff] text-right"
+                                    placeholder="رقم الهاتف"
+                                    value={newCustomer.phone || ""}
+                                    onChange={e => setNewCustomer({ ...newCustomer, phone: e.target.value })}
+                                />
+                                <input
+                                    className="border rounded px-3 py-2 focus:ring-2 focus:ring-[#6c47ff] text-right"
+                                    placeholder="العنوان"
+                                    value={newCustomer.address || ""}
+                                    onChange={e => setNewCustomer({ ...newCustomer, address: e.target.value })}
+                                />
+                              <select
+                                    className="border rounded px-3 py-2 text-black focus:ring-2 focus:ring-[#6c47ff] text-right"
+            value={newCustomer.city || ""}
+                                            onChange={e => setNewCustomer({ ...newCustomer, city: e.target.value })}
+
+            required
+            >
+            <option value="">اختر المدينة</option>
+            <option value="بغداد">بغداد</option>
+            <option value="البصرة">البصرة</option>
+            <option value="الموصل">الموصل</option>
+            <option value="أربيل">أربيل</option>
+            <option value="النجف">النجف</option>
+            <option value="كربلاء">كربلاء</option>
+            <option value="السليمانية">السليمانية</option>
+            <option value="الرمادي">الرمادي</option>
+            <option value="الديوانية">الديوانية</option>
+            <option value="الكوت">الكوت</option>
+            <option value="الحلة">الحلة</option>
+            <option value="ميسان">ميسان</option>
+            <option value="دهوك">دهوك</option>
+            <option value="تكريت">تكريت</option>
+            <option value="سامراء">سامراء</option>
+            <option value="بعقوبة">بعقوبة</option>
+            <option value="الناصرية">الناصرية</option>
+            <option value="العمارة">العمارة</option>
+            <option value="الحويجة">الحويجة</option>
+            <option value="تلعفر">تلعفر</option>
+          </select>
+                            </div>
+                            <button
+                                className="w-full mt-6 bg-[#6c47ff] text-white py-2 rounded-md font-semibold hover:bg-[#5533d2] transition"
+                                onClick={saveNewCustomer}
+                                disabled={savingCustomer}
+                            >
+                                {savingCustomer ? "جاري الحفظ..." : "حفظ الزبون"}
+                            </button>
+                        </div>
+                    </div>
+                )}
                 </div>
                 {selectedCustomer && (
                 <div className="p-4 bg-[#2e3240] rounded-md text-white border border-[#3a3f4b]">
@@ -421,9 +535,9 @@ export default function POSPage() {
                   <div >
                       <header className="flex items-center justify-between  pb-20  border-b border-[#e5e7eb]">
             <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="VSH Logo" className="w-14 h-14 rounded" />
+            <img src="/logo.png" alt="AboGas Logo" className="w-14 h-14 rounded" />
             <div>
-                <div className="text-xl font-bold text-[#23272f]">VSH Supplies <span className='text-[#6c47ff] font-thin text-xs'> {invoiceType ==="buy" ? "فاتورة شراء":"فاتورة بيع" }   </span></div>
+                <div className="text-xl font-bold text-[#23272f]">AboGas Supplies <span className='text-[#6c47ff] font-thin text-xs'> {invoiceType ==="buy" ? "فاتورة شراء":"فاتورة بيع" }   </span></div>
                 <div className="text-sm text-[#6c47ff]">منتجات للعناية بالبشرة و الشعر</div>
             </div>
             </div>

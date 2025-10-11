@@ -81,43 +81,39 @@ const Sidebar = () => {
           <ul className="space-y-1">
             {userStore.user?.role === "admin" && (
               <>
-                <li>
-                  <Link href="/pos" className="flex items-center gap-3 px-4 py-3   bg-indigo-600 hover:bg-gray-100 text-white font-semibold transition">
-                    <FaCashRegister className=" text-white" /> POS
-                  </Link>
-                </li>     <li>
+               <li>
                   <Link href="/panel/products" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaHome className="text-indigo-600" /> الرئيسية
+                    <FaHome className="text-blue-600" /> الرئيسية
                   </Link>
                 </li>
                 <li>
                   <Link href="/panel/products" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaBoxOpen className="text-indigo-600" /> المنتجات
+                    <FaBoxOpen className="text-blue-600" /> المنتجات
                   </Link>
                 </li>
                 <li>
                   <Link href="/panel/categories" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaTags className="text-indigo-600" /> الأصناف
+                    <FaTags className="text-blue-600" /> الأصناف
                   </Link>
                 </li>
                 <li>
                     <Link href="/panel/invoices" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaFileInvoice className="text-indigo-600" /> الفواتير
+                    <FaFileInvoice className="text-blue-600" /> الفواتير
                     </Link>
                 </li>
                    <li>
                   <Link href="/panel/customers" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaWarehouse className="text-indigo-600" /> الزبائن
+                    <FaWarehouse className="text-blue-600" /> الزبائن
                   </Link>
                 </li>
                 <li>
                   <Link href="/panel/brands" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaBuilding className="text-indigo-600" /> العلامات التجارية
+                    <FaBuilding className="text-blue-600" /> العلامات التجارية
                   </Link>
                 </li>
                 <li>
                   <Link href="/panel/orders" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaClipboardList className="text-indigo-600" /> الطلبات
+                    <FaClipboardList className="text-blue-600" /> الطلبات
                   </Link>
                 </li>
               </>
@@ -126,12 +122,12 @@ const Sidebar = () => {
               <>
                 <li>
                   <Link href="/panel/depo-orders" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaClipboardList className="text-indigo-600" /> الطلبات
+                    <FaClipboardList className="text-blue-600" /> الطلبات
                   </Link>
                 </li>
                 <li>
                   <Link href="/panel/depo-update" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-                    <FaCog className="text-indigo-600" /> تحديث
+                    <FaCog className="text-blue-600" /> تحديث
                   </Link>
                 </li>
               </>
@@ -144,7 +140,7 @@ const Sidebar = () => {
             <span className="text-gray-800 font-medium">{userStore.user?.fullName}</span>
           </div>
           <Link href="/panel/settings" className="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
-            <FaCog className="text-indigo-600" /> الإعدادات
+            <FaCog className="text-blue-600" /> الإعدادات
           </Link>
           <button
             className="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold w-full transition"
@@ -154,7 +150,7 @@ const Sidebar = () => {
               window.location.href = "/login";
             }}
           >
-            <FaSignOutAlt className="text-indigo-600" /> تسجيل الخروج
+            <FaSignOutAlt className="text-blue-600" /> تسجيل الخروج
           </button>
         </div>
       </nav>

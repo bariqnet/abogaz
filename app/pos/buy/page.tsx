@@ -48,7 +48,7 @@ export default function POSPage() {
 
     useEffect(() => {
         if (!customerQuery) return setCustomers([]);
-        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users/getusers', { search: customerQuery })
+        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users/getusers', { search: customerQuery })
             .then(res => {
                 setShowCustomerDropdown(true);
                 setCustomers(JSON.parse(res.data.body).results);
@@ -58,7 +58,7 @@ export default function POSPage() {
 
     useEffect(() => {
         if (!productQuery) return setProducts([]);
-        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products/getproducts', { search: productQuery })
+        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products/getproducts', { search: productQuery })
             .then(res => {
                 console.log('products', JSON.parse(res.data.body));
                 const results = JSON.parse(res.data.body).results || [];
@@ -175,7 +175,7 @@ export default function POSPage() {
             invoiceNumber:  `INV-${Date.now().toString().slice(-6)}`,
         };
 
-        axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/invoices', invoiceData)
+        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/invoices', invoiceData)
             .then((res) => {
                 console.log(invoiceData);
                 console.log("res",JSON.parse(res.data.body)._id);
@@ -208,7 +208,7 @@ export default function POSPage() {
                     };
 
 
-                    axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/purchase', purchaseData)
+                    axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/purchase', purchaseData)
                         .then(() => {
                             console.log('Purchase created successfully:', purchaseData);
                         })
@@ -300,7 +300,7 @@ export default function POSPage() {
             <div class="header">
             <img src="${logoUrl}" class="logo" alt="الشعار" />
             <div class="company-info">
-            <div class="company-name">VSH Supplies</div>
+            <div class="company-name">AboGas Supplies</div>
             <div>منتجات للعناية بالبشرة و الشعر</div>
             <div>العراق - بغداد</div>
             <div>رقم الفاتورة: <strong>${invoiceNumber}</strong></div>
@@ -484,9 +484,9 @@ export default function POSPage() {
                   <div >
                       <header className="flex items-center justify-between  pb-20  border-b border-[#e5e7eb]">
             <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="VSH Logo" className="w-14 h-14 rounded" />
+            <img src="/logo.png" alt="AboGas Logo" className="w-14 h-14 rounded" />
             <div>
-                <div className="text-xl font-bold text-[#23272f]">VSH Supplies <span className='text-[#6c47ff] font-thin text-xs'> {invoiceType ==="buy" ? "فاتورة شراء":"فاتورة بيع" }   </span></div>
+                <div className="text-xl font-bold text-[#23272f]">AboGas Supplies <span className='text-[#6c47ff] font-thin text-xs'> {invoiceType ==="buy" ? "فاتورة شراء":"فاتورة بيع" }   </span></div>
                 <div className="text-sm text-[#6c47ff]">منتجات للعناية بالبشرة و الشعر</div>
             </div>
             </div>

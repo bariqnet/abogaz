@@ -40,7 +40,7 @@ const Page = () => {
   const { id } = useParams();
 
   useEffect(() => {
-    axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies',{id:id}).then((response) => {
+    axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies',{id:id}).then((response) => {
   console.log('pharmacies:',response.data.body [0])	
      setPharmacy( response.data.body[0]) ;
    }
@@ -52,7 +52,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
           { pharmacyId: id }
         )
         .then((response) => {
@@ -70,7 +70,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
           { id: id }
         )
         .then((response) => {
@@ -88,7 +88,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
         )
         .then((response) => {
           console.log('cities',response.data.body);
@@ -105,7 +105,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/areas/getareas"
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/areas/getareas"
         )
         .then((response) => {
           console.log('area',response.data.body);
@@ -124,7 +124,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.put(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/pharmacies",
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/pharmacies",
           { _id: id, data: pharmacy },
           {
             headers: {

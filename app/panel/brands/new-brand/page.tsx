@@ -78,7 +78,7 @@ import User from "@/models/User";
     try {
       try {
         const response = await axios.post(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands",
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands",
           brand,
           {
             headers: {

@@ -13,7 +13,7 @@ const Page = () => {
 
 	useEffect(() => {
 		axios
-			.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands')
+			.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands')
 			.then((response) => {
 				setBlogsList(response.data.body);
 			});
@@ -32,7 +32,7 @@ const Page = () => {
 		try {
 		  // Using PUT for updating the brand
 		  const response = await axios.put(
-			`https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/`,
+			`https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/`,
 			{_id:id,data:{isActive:false}},
 			{
 			  headers: {
@@ -90,7 +90,7 @@ const Page = () => {
 								</span>
 								<input
 									type="text"
-									className="pr-10 pl-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition w-64 text-right"
+									className="pr-10 pl-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition w-64 text-right"
 									placeholder="بحث عن الماركات"
 									value={searchTerm}
 									onChange={(e) => setSearchTerm(e.target.value)}
@@ -98,7 +98,7 @@ const Page = () => {
 							</div>
 							<Link
 								href="/panel/brands/new-brand"
-								className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition"
+								className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
 							>
 								<FaPlus className="ml-2" />
 								ماركة جديدة
@@ -146,7 +146,7 @@ const Page = () => {
 											</button>
 											<Link
 												href={`/panel/brands/${item._id}`}
-												className="inline-flex items-center px-3 py-1 border border-indigo-500 text-indigo-500 rounded hover:bg-indigo-50 transition text-xs"
+												className="inline-flex items-center px-3 py-1 border border-blue-500 text-blue-500 rounded hover:bg-blue-50 transition text-xs"
 											>
 												<FaEdit className="ml-1" />
 												تعديل

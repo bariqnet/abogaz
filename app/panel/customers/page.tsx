@@ -19,7 +19,7 @@ const Page = () => {
 	const deletehandler = async (customer: any) => {
 		try {
 			// Replace with your actual delete API endpoint and payload
-			await axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users/deleteuser', {
+			await axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users/deleteuser', {
 				id: customer._id,
 			});
 			// Remove the deleted customer from the list
@@ -31,7 +31,7 @@ const Page = () => {
 	};
 
 	useEffect(() => {
-		axios.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users/getusers',{limit:1000}).then((response) => {
+		axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users/getusers',{limit:1000}).then((response) => {
 			// Adjust parsing as per your API response
  			// Assuming response.data.body is a JSON string
 			console.log(response.data);
@@ -57,7 +57,7 @@ const Page = () => {
 								</span>
 								<input
 									type="text"
-									className="pr-10 pl-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition w-64 text-right"
+									className="pr-10 pl-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition w-64 text-right"
 									placeholder="بحث عن العملاء"
 									value={searchTerm}
 									onChange={(e) => setSearchTerm(e.target.value)}
@@ -65,7 +65,7 @@ const Page = () => {
 							</div>
 							<Link
 								href="/panel/customers/new-customer"
-								className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition"
+								className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
 							>
 								<FaPlus className="ml-2" />
 								عميل جديد
@@ -127,7 +127,7 @@ const Page = () => {
 															onClick={() => {
 																location.href = '/panel/customers/' + item._id;
 															}}
-															className="inline-flex items-center px-3 py-1 border border-indigo-500 text-indigo-500 rounded hover:bg-indigo-50 transition text-xs"
+															className="inline-flex items-center px-3 py-1 border border-blue-500 text-blue-500 rounded hover:bg-blue-50 transition text-xs"
 														>
 															<FaInfoCircle className="ml-1" />
 															تفاصيل

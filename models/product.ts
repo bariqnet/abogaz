@@ -5,6 +5,7 @@ interface Product {
   nameEn: string;
   nameAr: string;
  sku?: string;
+ price?: number;
   subtitleEn?: string;
   subtitleAr?: string;
   guaranteeCount?: number;

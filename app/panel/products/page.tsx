@@ -22,7 +22,7 @@ const [loading, setLoading] = useState(false);
     setLoading(true);
     axios
       .post(
-        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",{
+        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",{
           "page": currentPage,
           "limit": limit,
           "search": searchTerm,
@@ -75,7 +75,7 @@ const [loading, setLoading] = useState(false);
             <select
           value={limit}
           onChange={(e) => setLimit(Number(e.target.value))}
-          className="border rounded px-2 py-1 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="border rounded px-2 py-1 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
           <option value={10}>10</option>
           <option value={50}>50</option>
@@ -86,7 +86,7 @@ const [loading, setLoading] = useState(false);
           <div className="relative">
             <input
           type="text"
-          className="pl-8 pr-3 py-1.5 border rounded bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="pl-8 pr-3 py-1.5 border rounded bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="بحث عن المنتجات"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -95,7 +95,7 @@ const [loading, setLoading] = useState(false);
           </div>
           <Link
             href="/panel/products/new-product"
-            className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition"
+            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
           >
             <FaPlus className="mr-2" /> منتج جديد
           </Link>
@@ -106,21 +106,21 @@ const [loading, setLoading] = useState(false);
           <div className="grid grid-cols-2 gap-6 mb-8">
         <div
           className={`p-4 rounded-lg border cursor-pointer transition ${
-            vendorFilter === "with" ? "bg-indigo-50 border-indigo-400" : "bg-white"
+            vendorFilter === "with" ? "bg-blue-50 border-blue-400" : "bg-white"
           }`}
           onClick={() => setVendorFilter(vendorFilter === "with" ? "all" : "with")}
         >
           <div className="text-xs text-gray-500 mb-1">مع بائع</div>
-          <div className="text-2xl font-semibold text-indigo-600">{totalVendorDetails}</div>
+          <div className="text-2xl font-semibold text-blue-600">{totalVendorDetails}</div>
         </div>
         <div
           className={`p-4 rounded-lg border cursor-pointer transition ${
-            vendorFilter === "without" ? "bg-indigo-50 border-indigo-400" : "bg-white"
+            vendorFilter === "without" ? "bg-blue-50 border-blue-400" : "bg-white"
           }`}
           onClick={() => setVendorFilter(vendorFilter === "without" ? "all" : "without")}
         >
           <div className="text-xs text-gray-500 mb-1">بدون بائع</div>
-          <div className="text-2xl font-semibold text-indigo-600">{totalNoVendorDetails}</div>
+          <div className="text-2xl font-semibold text-blue-600">{totalNoVendorDetails}</div>
         </div>
           </div>
 

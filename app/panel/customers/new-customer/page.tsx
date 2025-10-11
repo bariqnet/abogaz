@@ -16,7 +16,7 @@ const Page = () => {
     try {
       console.log("Saving customer:", customer);
       const response = await axios.post(
-       'https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users',
+       'https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users',
         customer,
         { headers: { "Content-Type": "application/json" } }
       );

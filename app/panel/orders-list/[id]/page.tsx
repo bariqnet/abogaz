@@ -43,7 +43,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
           { id: id }
         )
         .then((response) => {
@@ -58,7 +58,7 @@ const Page = () => {
   const handleSaveStatus = async () => {
     try {
       const response = await axios.put(
-        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders",
+        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders",
         {
           id: order.id,
           status: newStatus,
@@ -83,7 +83,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
+        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
       )
       .then((res) => {
         console.log("res", res);
@@ -338,7 +338,7 @@ const Page = () => {
     if (!result.isConfirmed) return;
     
     const response = await axios.put(
-     "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/orders",
+     "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders",
      {
       "_id": order._id,
       "data": {

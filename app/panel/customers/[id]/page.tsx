@@ -28,7 +28,7 @@ const Page = () => {
     setLoading(true);
     try {
       const r = await axios.post(
-        'https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users/getusers',
+        'https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users/getusers',
         { id }
       );
       const parsed = JSON.parse(r.data.body);
@@ -77,7 +77,7 @@ const Page = () => {
 
     
 
-        'https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/users',
+        'https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users',
  customer,
         { headers: { 'Content-Type': 'application/json' } }
       );
@@ -109,7 +109,7 @@ const Page = () => {
           type="button"
           onClick={openEdit}
           disabled={!customer}
-          className="mt-4 inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition disabled:opacity-50"
+          className="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition disabled:opacity-50"
         >
           تعديل العميل
         </button>
@@ -120,15 +120,15 @@ const Page = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="p-4 rounded-lg border bg-white flex flex-col items-center">
         <div className="text-xs text-gray-500 mb-1">إجمالي الطلبات</div>
-        <div className="text-2xl font-semibold text-indigo-600">0</div>
+        <div className="text-2xl font-semibold text-blue-600">0</div>
         </div>
         <div className="p-4 rounded-lg border bg-white flex flex-col items-center">
         <div className="text-xs text-gray-500 mb-1">إجمالي المدفوعات</div>
-        <div className="text-2xl font-semibold text-indigo-600">0</div>
+        <div className="text-2xl font-semibold text-blue-600">0</div>
         </div>
         <div className="p-4 rounded-lg border bg-white flex flex-col items-center">
         <div className="text-xs text-gray-500 mb-1">الرصيد الحالي</div>
-        <div className="text-2xl font-semibold text-indigo-600">0</div>
+        <div className="text-2xl font-semibold text-blue-600">0</div>
         </div>
       </div>
 
@@ -183,7 +183,7 @@ const Page = () => {
           </div>
         ) : (
           <div className="flex items-center gap-2">
-          <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-indigo-500"></div>
+          <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-blue-500"></div>
           <span className="text-gray-400">
             جاري تحميل بيانات العميل...
           </span>
@@ -334,7 +334,7 @@ const Page = () => {
         <div className="relative z-10 w-full max-w-xl bg-white rounded-xl shadow-lg border p-6">
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-lg font-semibold flex items-center gap-2">
-          <FaRegUser className="text-indigo-600" /> تعديل العميل
+          <FaRegUser className="text-blue-600" /> تعديل العميل
           </h3>
           <button
           onClick={closeEdit}
@@ -358,7 +358,7 @@ const Page = () => {
           <FaRegUser /> الاسم الكامل
               </label>
               <input
-          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none"
+          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
           value={customer?.fullName || ''}
           onChange={e =>
             setCustomer(c => (c ? { ...c, fullName: e.target.value } as User : c))
@@ -372,7 +372,7 @@ const Page = () => {
               </label>
               <input
           type="email"
-          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none"
+          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
           value={customer?.email || ''}
           onChange={e =>
             setCustomer(c => (c ? { ...c, email: e.target.value } as User : c))
@@ -384,7 +384,7 @@ const Page = () => {
           <FaPhone /> رقم الهاتف
               </label>
               <input
-          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none"
+          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
           value={customer?.phone || ''}
           onChange={e =>
             setCustomer(c => (c ? { ...c, phone: e.target.value } as User : c))
@@ -396,7 +396,7 @@ const Page = () => {
           <FaMapPin /> المدينة
               </label>
               <input
-          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none"
+          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
           value={(customer as any)?.city || ''}
           onChange={e =>
             setCustomer(c =>
@@ -410,7 +410,7 @@ const Page = () => {
           <FaMapPin /> العنوان
               </label>
               <input
-          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none"
+          className="rounded-lg border px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
           value={(customer as any)?.address || ''}
           onChange={e =>
             setCustomer(c =>
@@ -424,14 +424,14 @@ const Page = () => {
             <button
               type="button"
               onClick={closeEdit}
-              className="px-5 py-2 rounded-lg border text-indigo-600 border-indigo-600 hover:bg-indigo-50 text-sm font-medium disabled:opacity-50"
+              className="px-5 py-2 rounded-lg border text-blue-600 border-blue-600 hover:bg-blue-50 text-sm font-medium disabled:opacity-50"
               disabled={saving}
             >
               إلغاء
             </button>
             <button
               type="submit"
-              className="px-6 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium disabled:opacity-50"
+              className="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium disabled:opacity-50"
               disabled={saving}
             >
               {saving ? 'حفظ...' : 'حفظ التعديلات'}

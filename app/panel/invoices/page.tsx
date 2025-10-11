@@ -19,7 +19,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
 
 	useEffect(() => {
 		axios
-			.post('https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/invoices/getinvoices',{limit:10000})
+			.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/invoices/getinvoices',{limit:10000})
 			.then((response) => {
                 console.log('xx',JSON.parse(response.data.body).invoices);    
 				setBlogsList(JSON.parse(response.data.body).invoices);
@@ -42,7 +42,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
 		try {
 		  try {
 			const response = await axios.put(
-			  "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/invoices",
+			  "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/invoices",
 			  {"_id": category._id,"data": category},   
 			  {
 				headers: {
@@ -175,7 +175,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
             <div class="header">
             <img src="${logoUrl}" class="logo" alt="الشعار" />
             <div class="company-info">
-                <div class="company-name">VSH Supplies</div>
+                <div class="company-name">AboGas Supplies</div>
                 <div>منتجات للعناية بالبشرة و الشعر</div>
                 <div>العراق - بغداد</div>
                 <div>رقم الفاتورة: <strong>${invoice.invoiceNumber}</strong></div>
@@ -265,7 +265,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
                                 </span>
                                 <input
                                     type="text"
-                                    className="pr-10 pl-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition w-64 text-right"
+                                    className="pr-10 pl-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition w-64 text-right"
                                     placeholder="بحث عن الفواتير"
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -273,14 +273,14 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
                             </div>
                             {/* <Link
                                 href="/panel/invoices/new-invoice"
-                                className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition"
+                                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
                             >
                                 <FaPlus className="ml-2" />
                                 فاتورة جديدة
                             </Link> */}
                             <div>
                                 <select
-                                    className="px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm"
+                                    className="px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-sm"
                                     value={invoiceTypeFilter}
                                     onChange={e => setInvoiceTypeFilter(e.target.value)}
                                 >
@@ -351,7 +351,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
                                                     onClick={() => {
                                                         printInvoice(item);
                                                     }}
-                                                    className="inline-flex items-center px-3 py-1 border border-indigo-500 text-indigo-500 rounded hover:bg-indigo-50 transition text-xs"
+                                                    className="inline-flex items-center px-3 py-1 border border-blue-500 text-blue-500 rounded hover:bg-blue-50 transition text-xs"
                                                 >
                                                     <FaInfoCircle className="ml-1" />
                                                     تفاصيل
@@ -394,7 +394,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
                                                         </div>
                                                         <div className="mb-4 text-gray-700">
                                                             <span>هل تريد دفع الفاتورة رقم </span>
-                                                            <span className="font-bold text-indigo-600">{selectedInvoice.invoiceNumber}</span>
+                                                            <span className="font-bold text-blue-600">{selectedInvoice.invoiceNumber}</span>
                                                             ؟
                                                         </div>
                                                         <div className="space-y-2 mb-6">
@@ -434,7 +434,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
                                                             <input
                                                                 type="number"
                                                                 min="0"
-                                                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
                                                                 value={selectedInvoice.extraDiscount ?? ''}
                                                                 onChange={e => {
                                                                     const value = Number(e.target.value);

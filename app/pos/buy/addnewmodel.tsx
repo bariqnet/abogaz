@@ -76,7 +76,7 @@ const NewProductForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     const saveHandler = async () => {
         try {
             const response = await axios.post(
-                "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/products",
+                "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
                 product,
                 { headers: { "Content-Type": "application/json" } }
             );
@@ -112,19 +112,19 @@ const NewProductForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     useEffect(() => {
         axios
             .post(
-                "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
+                "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
                 {}
             )
             .then((response) => setBrandsList(response.data.body ?? []));
         axios
             .post(
-                "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
+                "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
                 {}
             )
             .then((response) => setCategoriesList(response.data.body ?? []));
         axios
             .post(
-                "https://8p92n66tw0.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
+                "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
                 { headers: { "Content-Type": "application/json" } }
             )
             .then((response) => setVendorsList(JSON.parse(response.data.body).results));
