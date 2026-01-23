@@ -36,3 +36,51 @@ hr {
   box-shadow: 0 1px 3px rgba(33,43,54,0.04);
   padding: 1.5rem;
 }
+
+@keyframes login-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes login-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes login-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(12px, -18px);
+  }
+}
+
+.login-fade-up {
+  opacity: 0;
+  animation: login-fade-up 0.6s ease-out forwards;
+}
+
+.login-fade-in {
+  opacity: 0;
+  animation: login-fade-in 0.6s ease-out forwards;
+}
+
+.login-float {
+  animation: login-float 14s ease-in-out infinite;
+}
+
+.login-float-slow {
+  animation: login-float 22s ease-in-out infinite;
+}

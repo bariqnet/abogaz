@@ -1,6 +1,7 @@
 'use client'
 import Sidebar from "./components/Navbar/SideBar/Sidebar";
 import { useEffect, useState } from "react";
+import { FaBars } from "react-icons/fa";
 import UseAuthStore from "./store";
 import { apiFetch, getStoredToken } from "./lib/api";
 
@@ -43,6 +44,13 @@ export default function Home() {
 {!loading && ( <div  className="drawer min-h-screen bg-base-200 lg:drawer-open">
 		<input id="my-drawer" type="checkbox" className="drawer-toggle" />
 
+    <label
+      htmlFor="my-drawer"
+      className="btn btn-square btn-ghost fixed right-4 top-4 z-40 bg-white/80 shadow-sm backdrop-blur lg:hidden"
+      aria-label="فتح القائمة"
+    >
+      <FaBars />
+    </label>
 
   <Sidebar></Sidebar>
   <main className="drawer-content">

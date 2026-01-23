@@ -4,7 +4,7 @@ import { FaGlobe, FaInstagram, FaLayerGroup, FaLinkedin, FaPlay, FaUsers } from 
 
 const Page = () => {
   return (
-    <div className='flex flex-col justify-center items-center space-y-2 h-screen bg-purple-600 px-10  ' style={{backgroundImage:'url(bb.png)',backgroundSize:'contain',backgroundRepeat:'no-repeat',backgroundPosition:'bottom' }}>
+    <div className='flex min-h-screen flex-col items-center justify-center space-y-2 bg-purple-600 px-4 sm:px-10' style={{backgroundImage:'url(bb.png)',backgroundSize:'contain',backgroundRepeat:'no-repeat',backgroundPosition:'bottom' }}>
   <img height={50} width={200}  src='logo_footer.svg' />
 
 <div className='w-full  text-center font-bold text-4xl text-white py-10 '>

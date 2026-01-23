@@ -221,23 +221,23 @@ const Page = () => {
 
   return (
     <>
-      <main dir="rtl" className="drawer-content min-h-screen bg-gray-100 p-6">
-        <header className="w-full mx-auto mb-6 flex items-center justify-between">
+      <main dir="rtl" className="drawer-content min-h-screen bg-gray-100 p-4 sm:p-6">
+        <header className="w-full mx-auto mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="text-sm text-gray-500">لوحة التحكم / <Link href="/panel/products" className="text-gray-700">المنتجات</Link> / <span className="font-medium">{product?.nameAr || "تفاصيل المنتج"}</span></div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
             <button
               onClick={deletehandler}
               disabled={loading}
-              className="px-3 py-1 border rounded text-red-600"
+              className="w-full rounded border px-3 py-1 text-red-600 sm:w-auto"
             >
               حذف
             </button>
             <button
               onClick={savehandler}
               disabled={loading}
-              className="px-3 py-1 bg-blue-600 text-white rounded"
+              className="w-full rounded bg-blue-600 px-3 py-1 text-white sm:w-auto"
             >
               حفظ
             </button>
@@ -245,7 +245,7 @@ const Page = () => {
         </header>
 
         <section className="w-full mx-auto bg-white rounded shadow p-6 space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className="text-sm text-gray-600">العنوان (عربي)</label>
               <input
@@ -270,7 +270,7 @@ const Page = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className="text-sm text-gray-600">السعر</label>
               <input
@@ -298,7 +298,7 @@ const Page = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className="text-sm text-gray-600">حالة المخزون</label>
               <select

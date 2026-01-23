@@ -33,12 +33,12 @@ const Signup = () => {
   const [viewType, setViewType] = useState("signUp");
 
   return (
-    <div className=" flex h-screen text-black">
-      <div className="flex flex-col sm:w-1/2 w-full">
-        <form>
+    <div className="flex min-h-screen text-black">
+      <div className="flex w-full flex-col sm:w-1/2">
+        <form className="w-full">
           {viewType == "signUp" ? (
             <>
-              <div className="flex flex-col justify-center h-screen w-full items-center  space-y-5">
+              <div className="flex min-h-screen w-full flex-col items-center justify-center space-y-5 px-4 py-10">
 
                 <label className="form-control w-full max-w-xs">
             <div className="label mb-10">
@@ -233,7 +233,7 @@ Başlayın                  </button>
             </>
           ) : (
             <>
-              <div className="flex flex-col justify-center h-screen w-full items-center  space-y-5">
+              <div className="flex min-h-screen w-full flex-col items-center justify-center space-y-5 px-4 py-10">
                 <img
                   width={200}
                   src={CdnPath + "telosImages/public/telos_logo.png"}

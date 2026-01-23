@@ -480,7 +480,7 @@ setOpenSubcategryUpdate(false);      }
                   
 
       <main className="drawer-content">
-        <div className="flex flex-col  w-screen sm:w-full p-10">
+        <div className="flex flex-col  w-full px-4 py-6 sm:px-6 lg:px-10">
           <div className="flex flex-row w-full  text-2xl  justify-between  my-5 ">
     
             {category?.nameEn} - {category?.nameAr}

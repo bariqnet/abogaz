@@ -99,19 +99,19 @@ const Page = () => {
 	return (
 		<>
 			<main className="drawer-content min-h-screen bg-gray-50" dir="rtl">
-				<div className="max-w-7xl mx-auto px-8 py-10">
-					<div className="flex items-center justify-between mb-8">
+				<div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+					<div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
 						<div>
 							<h1 className="text-3xl font-bold text-gray-900">الطلبات</h1>
 						</div>
-						<div className="flex items-center space-x-4 flex-row-reverse">
-							<div className="relative">
+						<div className="flex flex-col gap-3 sm:flex-row-reverse sm:flex-wrap sm:items-center sm:gap-4 sm:space-x-reverse">
+							<div className="relative w-full sm:w-64">
 								<span className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
 									<FaSearch />
 								</span>
 								<input
 									type="text"
-									className="pr-10 pl-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition w-64 text-right"
+									className="w-full rounded-md border border-gray-300 bg-white py-2 pl-4 pr-10 text-right transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
 									placeholder="بحث عن الطلبات"
 									value={searchTerm}
 									onChange={(e) => setSearchTerm(e.target.value)}
@@ -119,8 +119,8 @@ const Page = () => {
 							</div>
 						</div>
 					</div>
-					<div className="bg-white shadow rounded-lg overflow-hidden">
-						<table className="min-w-full divide-y divide-gray-200">
+					<div className="overflow-x-auto rounded-lg bg-white shadow">
+						<table className="min-w-[1100px] divide-y divide-gray-200">
 							<thead className="bg-gray-50">
 								<tr>
 									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -167,7 +167,7 @@ const Page = () => {
 											onClick={(event) => event.stopPropagation()}
 										>
 											<select
-												className="border rounded-md px-2 py-1 bg-white text-sm w-44"
+												className="w-full rounded-md border bg-white px-2 py-1 text-sm sm:w-44"
 												value={orderVendorId || ''}
 												disabled={vendorsLoading || assigningId === item._id}
 												onChange={(event) => assignVendor(item, event.target.value)}

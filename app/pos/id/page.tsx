@@ -404,9 +404,9 @@ export default function POSPage() {
     return (
         <div className="min-h-screen " dir="rtl" lang="ar" style={{ fontFamily: "'Cairo', sans-serif" }}>
             <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
-            <div className="w-full h-screen bg-white flex flex-col md:flex-row overflow-auto  ">
+            <div className="flex w-full min-h-screen flex-col overflow-auto bg-white md:flex-row">
             {/* Sidebar */}
-            <aside className="md:w-1/4 bg-[#23272f] text-white   right-0 px-8 py-10 flex flex-col gap-8 min-h-full">
+            <aside className="w-full bg-[#23272f] px-4 py-6 text-white md:w-1/4 md:px-8 md:py-10 flex flex-col gap-8 min-h-full">
                 <div>
                 <h2 className="text-lg font-semibold mb-4 tracking-tight">
                     {invoiceType === 'sell' ? 'الزبون' : 'المورد'}
@@ -530,21 +530,21 @@ export default function POSPage() {
                 )}
             </aside>
 
-<div className="md:w-3/4 bg-[#f6f7fb]  flex-1 overflow-auto">
+<div className="w-full bg-[#f6f7fb] flex-1 overflow-auto md:w-3/4">
             {/* Main */}
-            <div className="flex flex-col px-10 py-10 bg-[#f6f7fb] justify-between h-screen  w-full   " >
+            <div className="flex w-full flex-col justify-between bg-[#f6f7fb] px-4 py-6 sm:px-8 sm:py-10 min-h-screen" >
                   <div >
-                      <header className="flex items-center justify-between  pb-20  border-b border-[#e5e7eb]">
-            <div className="flex items-center gap-4">
+                      <header className="flex flex-col gap-4 border-b border-[#e5e7eb] pb-10 sm:flex-row sm:items-center sm:justify-between sm:pb-20">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <img src="/logo.png" alt="AboGas Logo" className="w-14 h-14 rounded" />
             <div>
                 <div className="text-xl font-bold text-[#23272f]">AboGas Supplies <span className='text-[#6c47ff] font-thin text-xs'> {invoiceType ==="buy" ? "فاتورة شراء":"فاتورة بيع" }   </span></div>
                 <div className="text-sm text-[#6c47ff]">منتجات للعناية بالبشرة و الشعر</div>
             </div>
             </div>
-            <div className="flex flex-col items-end gap-1">
+            <div className="flex flex-col items-start gap-1 sm:items-end">
                 {/* Toggle Buy/Sell Invoice */}
-             <div className="flex items-center gap-2 py-2">
+             <div className="flex flex-wrap items-center gap-2 py-2">
                     <span className={`px-3 flex  gap-2 items-center py-1 rounded cursor-pointer font-semibold border text-xs ${invoiceType === 'sell' ? 'bg-[#6c47ff] text-white' : 'bg-[#f6f7fb] text-[#23272f] border-[#6c47ff]'}`}
                onClick={()=>{
 
@@ -601,7 +601,7 @@ export default function POSPage() {
                 </div>
 
                 <div className="overflow-x-auto rounded-lg border bg-white shadow-sm max-h-[400px]">
-                <table className="min-w-full text-sm text-[#23272f]">
+                <table className="min-w-[900px] text-sm text-[#23272f]">
                     <thead>
                     <tr className="bg-[#f6f7fb] text-xs text-[#6c47ff]">
                         <th className="text-right px-4 py-2 font-semibold">#</th>

@@ -51,7 +51,7 @@ const Sidebar = () => {
   return (
     <div className="drawer-side">
       <label htmlFor="my-drawer" className="drawer-overlay"></label>
-      <nav className="flex h-screen w-60 flex-col justify-between bg-white border-r border-gray-200 px-4  shadow-lg" dir="rtl">
+      <nav className="flex min-h-screen w-64 flex-col justify-between overflow-y-auto bg-white border-r border-gray-200 px-4 pb-6 shadow-lg" dir="rtl">
         <div>
           <div className="flex items-center   px-2">
             <img src="../../logo.png" width={120} alt="الشعار" className="mx-auto" />

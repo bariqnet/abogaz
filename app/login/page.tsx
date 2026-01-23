@@ -1,7 +1,7 @@
 import { Cairo } from "next/font/google";
 import Login from "./Login";
 
-const inter = Cairo({ subsets: ["latin"] });
+const inter = Cairo({ subsets: ["arabic", "latin"] });
 
 
 const Page = async () => {

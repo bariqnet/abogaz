@@ -15,6 +15,8 @@ const Page = () => {
   const [vendors, setVendors] = useState<any[]>([]);
   const [vendorsLoading, setVendorsLoading] = useState(false);
   const [assigningVendor, setAssigningVendor] = useState(false);
+  const [productMap, setProductMap] = useState<Record<string, any>>({});
+  const [productsLoading, setProductsLoading] = useState(false);
 
   const IMAGE_BASE_URL = "https://djd1yxrzsg3j5.cloudfront.net/public/";
 
@@ -40,41 +42,59 @@ const Page = () => {
     return `${IMAGE_BASE_URL}${value}`;
   };
 
+  const getItemProductId = (item: any) => {
+    if (!item?.productId) return "";
+    if (typeof item.productId === "string") return item.productId;
+    return item.productId?._id || "";
+  };
+
+  const getItemProduct = (item: any) => {
+    if (item.product) return item.product;
+    if (item.productDetails) return item.productDetails;
+    const productId = getItemProductId(item);
+    if (productId && productMap[productId]) return productMap[productId];
+    return null;
+  };
+
   const getItemName = (item: any) => {
+    const product = getItemProduct(item);
     return (
-      item.product?.nameAr ||
-      item.product?.nameEn ||
-      item.productDetails?.nameAr ||
-      item.productDetails?.nameEn ||
-      item.productId ||
+      product?.nameAr ||
+      product?.nameEn ||
+      product?.name ||
+      product?.title ||
+      item.productName ||
+      item.name ||
+      getItemProductId(item) ||
       "-"
     );
   };
 
   const getItemSku = (item: any) => {
+    const product = getItemProduct(item);
     return (
-      item.product?.sku ||
-      item.productDetails?.sku ||
+      product?.sku ||
       item.sku ||
-      item.productId ||
+      getItemProductId(item) ||
       "-"
     );
   };
 
   const getItemDescription = (item: any) => {
+    const product = getItemProduct(item);
     return (
-      item.product?.descAr ||
-      item.product?.descEn ||
-      item.productDetails?.descAr ||
-      item.productDetails?.descEn ||
+      product?.descAr ||
+      product?.descEn ||
+      product?.description ||
+      product?.details ||
       ""
     );
   };
 
   const getItemImage = (item: any) => {
+    const product = getItemProduct(item);
     return (
-      item.product?.img?.[0] ||
-      item.productDetails?.img?.[0] ||
+      product?.img?.[0] ||
       ""
     );
   };
@@ -120,6 +140,58 @@ const Page = () => {
       });
   }, []);
 
+  useEffect(() => {
+    if (!order?.items?.length) return;
+    const token = getStoredToken();
+    if (!token) return;
+    const missingProductIds = order.items
+      .map((item: any) => getItemProductId(item))
+      .filter(
+        (productId: string | undefined) =>
+          productId &&
+          !productMap[productId] &&
+          !order.items.find(
+            (item: any) =>
+              getItemProductId(item) === productId && (item.product || item.productDetails)
+          )
+      ) as string[];
+    const uniqueIds = Array.from(new Set(missingProductIds));
+    if (uniqueIds.length === 0) return;
+    let isActive = true;
+    setProductsLoading(true);
+    Promise.all(
+      uniqueIds.map((productId) =>
+        apiFetch<{ items: any[] }>(`/product?_id=${productId}&page=1&pageSize=1`, {
+          token,
+        })
+          .then((response) => ({ productId, product: response.items?.[0] }))
+          .catch((error) => {
+            console.error(error);
+            return { productId, product: null };
+          })
+      )
+    )
+      .then((results) => {
+        if (!isActive) return;
+        setProductMap((prev) => {
+          const next = { ...prev };
+          results.forEach(({ productId, product }) => {
+            if (productId && product) {
+              next[productId] = product;
+            }
+          });
+          return next;
+        });
+      })
+      .finally(() => {
+        if (isActive) {
+          setProductsLoading(false);
+        }
+      });
+    return () => {
+      isActive = false;
+    };
+  }, [order, productMap]);
   const saveStatus = async () => {
     if (!orderId) return;
     setUpdating(true);
@@ -287,7 +359,12 @@ const Page = () => {
         </section>
 
         <section className="bg-white rounded shadow p-6">
-          <h2 className="text-lg font-semibold mb-4">العناصر</h2>
+          <h2 className="text-lg font-semibold mb-4">
+            العناصر
+            {productsLoading && (
+              <span className="text-xs text-gray-400 mr-2">جاري تحميل بيانات المنتجات...</span>
+            )}
+          </h2>
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 text-right">
               <thead className="bg-gray-100">
@@ -330,7 +407,7 @@ const Page = () => {
                     <td className="px-4 py-2 text-sm text-gray-700">{getItemSku(item)}</td>
                     <td className="px-4 py-2 text-sm text-gray-700">{item.count}</td>
                     <td className="px-4 py-2 text-sm text-gray-700">
-                      {item.price ?? item.product?.price ?? item.productDetails?.price}
+                      {item.price ?? getItemProduct(item)?.price}
                     </td>
                     <td className="px-4 py-2 text-sm text-gray-700">{item.totalPrice}</td>
                   </tr>

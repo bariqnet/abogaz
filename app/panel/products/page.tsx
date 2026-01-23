@@ -47,20 +47,20 @@ const Page = () => {
   return (
     <>
       <main className="drawer-content min-h-screen bg-gray-50">
-        <div className="max-w-7xl mx-auto px-8 py-10">
-          <div className="flex items-center justify-between mb-8">
+        <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+          <div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">
             المنتجات <span className="text-gray-400">({totalItems})</span>
           </h1>
         </div>
-        <div className="flex items-center space-x-4">
-          <label className="flex items-center text-sm text-gray-700 gap-2">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <label className="flex w-full items-center justify-between gap-2 text-sm text-gray-700 sm:w-auto sm:justify-start">
             حجم الصفحة
             <select
           value={pageSize}
           onChange={(e) => setPageSize(Number(e.target.value))}
-          className="border rounded px-2 py-1 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full rounded border bg-white px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:w-auto"
             >
           <option value={10}>10</option>
           <option value={50}>50</option>
@@ -68,10 +68,10 @@ const Page = () => {
           <option value={1000}>1000</option>
             </select>
           </label>
-          <div className="relative">
+          <div className="relative w-full sm:w-64">
             <input
           type="text"
-          className="pl-8 pr-3 py-1.5 border rounded bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full rounded border bg-white py-1.5 pl-8 pr-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="بحث عن المنتجات"
           value={searchTerm}
           onChange={(e) => {
@@ -83,15 +83,15 @@ const Page = () => {
           </div>
           <Link
             href="/panel/products/new-product"
-            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+            className="inline-flex w-full items-center justify-center rounded bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700 sm:w-auto"
           >
             <FaPlus className="mr-2" /> منتج جديد
           </Link>
         </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
+          <div className="overflow-x-auto rounded-lg bg-white shadow">
+        <table className="min-w-[900px] divide-y divide-gray-200">
           <thead className="bg-gray-100">
             <tr>
             <th className="px-4 py-3 text-xs text-left font-medium text-gray-500">الصورة</th>
@@ -170,7 +170,7 @@ const Page = () => {
         </table>
           </div>
 
-          <div className="flex justify-center items-center mt-8 space-x-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button
           className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 disabled:opacity-50"
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}

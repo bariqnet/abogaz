@@ -143,8 +143,8 @@ export default function ProductsPage() {
 
   return (
     <main className="drawer-content">
-      <div className="flex flex-col w-screen sm:w-full p-10">
-        <div className="flex flex-row w-full justify-between my-10">
+      <div className="flex flex-col w-full px-4 py-6 sm:px-6 lg:px-10">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between my-6 sm:my-10">
           <h2 className="card-title text-4xl">
             Depo Data ({totalCount} products)
           </h2>

@@ -36,13 +36,13 @@ const Page = () => {
 	return (
 		<>
 			<main className="drawer-content">
-				<div className="flex flex-col w-screen sm:w-full p-10">
-					<div className="flex flex-row w-full justify-between my-10">
+				<div className="flex w-full flex-col px-4 py-6 sm:px-6 lg:px-10">
+					<div className="my-6 flex flex-col gap-4 sm:my-10 sm:flex-row sm:items-center sm:justify-between">
 						<h2 className="card-title">
 							<a className="link-hover link text-4xl">Orders</a>
 						</h2>
-						<div className="flex space-x-5">
-							<label className="input shadow-sm flex items-center gap-2">
+						<div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-5">
+							<label className="input flex w-full items-center gap-2 shadow-sm sm:w-auto">
 								<div className="text-primary">
 									<FaSearch />
 								</div>
@@ -54,7 +54,7 @@ const Page = () => {
 									onChange={(e) => setSearchTerm(e.target.value)}
 								/>
 							</label>
-							{/* <div className="flex space-x-5">
+							{/* <div className="flex flex-wrap gap-3 sm:gap-5">
 								<Link href="/panel/blogs/new-blog" className="btn btn-primary">
 									<FaPlus />
 								</Link>

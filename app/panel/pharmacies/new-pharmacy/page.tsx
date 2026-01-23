@@ -175,7 +175,7 @@ const Page = () => {
   return (
     <>
       <main className="drawer-content">
-        <div className="flex flex-col  w-screen sm:w-full p-10">
+        <div className="flex flex-col  w-full px-4 py-6 sm:px-6 lg:px-10">
           <div className=" flex w-full">
             <div className="flex flex-col space-y-10 w-full">
               <div className="w-full ">

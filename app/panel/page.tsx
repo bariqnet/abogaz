@@ -58,7 +58,7 @@ export default function Dashboard() {
   };
 
   return (
-	<main className="drawer-content min-h-screen bg-[#f9fafb] p-8">
+	<main className="drawer-content min-h-screen bg-[#f9fafb] p-4 sm:p-6 lg:p-8">
 	  <h1 className="text-3xl font-bold text-gray-800 mb-8">📊 نظرة عامة على لوحة التحكم</h1>
 
 	  {/* الإحصائيات */}

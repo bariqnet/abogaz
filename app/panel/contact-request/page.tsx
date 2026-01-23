@@ -22,9 +22,9 @@ const Page = () => {
 <>
 
 		<main className="drawer-content">
-			<div className="flex flex-col  w-screen sm:w-full p-10">
+			<div className="flex flex-col  w-full px-4 py-6 sm:px-6 lg:px-10">
 		
-		<div className='flex flex-row w-full   justify-between  my-10 ' >
+		<div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between my-6 sm:my-10 ' >
 			<div>
 			<h2 className="card-title">
 							<a className="link-hover link text-4xl">Contact Request List</a>
@@ -32,11 +32,11 @@ const Page = () => {
 			</div>
 
 
-						<div className="flex space-x-5 ">
+						<div className="flex flex-wrap gap-3 sm:gap-5 ">
 						<label className="input  shadow-sm flex items-center gap-2">
 							<div className='text-primary'><FaSearch ></FaSearch> </div>
   <input type="text" className="grow" placeholder="Search" />
-</label>				<div className="flex space-x-5 ">
+</label>				<div className="flex flex-wrap gap-3 sm:gap-5 ">
       
       <Link
         href="/panel/sliders/new-slider"

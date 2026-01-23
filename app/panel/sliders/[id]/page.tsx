@@ -9,7 +9,7 @@ const Page = () => {
   return (
     <>
       <main className="drawer-content">
-        <div className="flex flex-col  w-screen sm:w-full p-10">
+        <div className="flex flex-col  w-full px-4 py-6 sm:px-6 lg:px-10">
           <div className="card bg-white p-5">
             <div className="card-title">
               <div className="flex space-x-1 items-baseline">
@@ -22,9 +22,9 @@ const Page = () => {
               </div>
             </div>
             <div className="card-body ">
-                <div className="flex w-full space-x-5">
-                <div className="flex flex-col w-2/3 space-y-5">
-                <div className="flex space-x-5">
+                <div className="flex w-full flex-col gap-5 lg:flex-row">
+                <div className="flex flex-col w-full lg:w-2/3 space-y-5">
+                <div className="flex flex-wrap gap-3 sm:gap-5">
                 <div className="avatar">
                   <div className="w-44 rounded-3xl ">
                     <img src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
@@ -38,7 +38,7 @@ const Page = () => {
                   <div className="card-body px-0">
                     <div className="flex flex-col space-y-2">
                       <div>
-                        <div className="flex space-x-5">
+                        <div className="flex flex-wrap gap-3 sm:gap-5">
                           <div className="flex space-x-2">
                             <img src="/admin/icons/ageIcon.svg"></img>
 
@@ -66,8 +66,8 @@ const Page = () => {
                 </div>
               </div>
               <br />
-              <div className="flex space-x-5">
-              <div className="card-bordered px-10 py-5 border-gray-200 rounded-3xl h-fit w-1/4">
+              <div className="flex flex-wrap gap-3 sm:gap-5">
+              <div className="card-bordered px-10 py-5 border-gray-200 rounded-3xl h-fit w-full lg:w-1/4">
                   <div className="card-title px-">
                     <h2 className="text-2xl">Seanslar </h2>
                   </div>
@@ -100,7 +100,7 @@ const Page = () => {
                 </div>
               </div>
 
-</div>                <div className="w-1/3">
+</div>                <div className="w-full lg:w-1/3">
 <div className="card-bordered w-full px-10 py-5 border-gray-200 rounded-3xl h-fit">
                   <div className="card-title">
                     <h2 className="text-2xl">Eşleşme Formu</h2>
