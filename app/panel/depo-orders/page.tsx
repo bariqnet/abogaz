@@ -1,10 +1,9 @@
 'use client'
-import axios from 'axios';
-import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
-import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { FaSearch } from 'react-icons/fa'
 import { format } from 'date-fns';
 import UseAuthStore from '@/app/store';
+import { apiFetch, getStoredToken } from '@/app/lib/api';
 
 const Page = () => {
 	    const userStore = UseAuthStore();
@@ -14,11 +13,13 @@ const Page = () => {
 	const [searchTerm, setSearchTerm] = useState('');
 
 	useEffect(() => {
-		axios
-			.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders')
+		const token = getStoredToken();
+		apiFetch<{ items: any[] }>('/order?page=1&pageSize=200', { token })
 			.then((response) => {
-				console.log(response.data.body);
-				setBlogsList(response.data.body);
+				setBlogsList(response.items ?? []);
+			})
+			.catch((error) => {
+				console.error(error);
 			});
 	}, []);
 
@@ -27,17 +28,14 @@ const Page = () => {
 		return format(date, 'dd.MM.yyyy - H:mm ');
 	};
 
-	const filteredBlogs = blogsList.filter(
-		(item: any) =>
-			item.customers?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-		item.pharmacies?.[0]?.nameEn?.toLowerCase().includes(searchTerm.toLowerCase())
-		||
-			item.totalPrice?.toLowerCase().includes(searchTerm.toLowerCase())
-
-			 
-
-			
-	);
+	const filteredBlogs = blogsList.filter((item: any) => {
+		const text = searchTerm.toLowerCase();
+		return (
+			item.user?.fullName?.toLowerCase().includes(text) ||
+			item.status?.toLowerCase().includes(text) ||
+			String(item.totalPrice ?? '').toLowerCase().includes(text)
+		);
+	});
 
 	return (
 		<>
@@ -60,11 +58,6 @@ const Page = () => {
 									onChange={(e) => setSearchTerm(e.target.value)}
 								/>
 							</label>
-							<div className="flex space-x-5">
-								<Link href="/panel/blogs/new-blog" className="btn btn-primary">
-									<FaPlus />
-								</Link>
-							</div>
 						</div>
 					</div>
 					<section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
@@ -83,12 +76,13 @@ const Page = () => {
 								</thead>
 								<tbody>
 									{filteredBlogs
-										.filter((order: any) =>
-											order.items?.some(
-												(item: any) =>
-												item.product.vendorDetails  &&	item.product.vendorDetails.vendorName === userStore.user?.fullName
-											)
-										)
+										.filter((order: any) => {
+											if (!userStore.user?._id) return true;
+											return (
+												order.vendorId === userStore.user._id ||
+												order.status === "pending"
+											);
+										})
 										.map((order: any, index: number) => (
 											<tr
 												key={index}
@@ -96,8 +90,8 @@ const Page = () => {
 													(window.location.href = '/panel/depo-orders/' + order._id)
 												}
 											>
-												<td>{index+1}</td>
-												<td>{order.address && order.address.name}</td>
+												<td>{order._id}</td>
+												<td>{order.user?.fullName}</td>
 												<td>{order.totalPrice}</td>
 												<td>{order.address && order.address.address}</td>
 												<td>
@@ -105,13 +99,11 @@ const Page = () => {
 														className={`badge rounded-md text-xs ${
 															order.status === 'pending'
 																? 'badge-info'
-																: order.status === 'preparing'
-																? 'badge-info'
-																: order.status === 'ready to pick'
+																: order.status === 'accepted'
 																? 'badge-success'
-																: order.status === 'Canceled'
-																? 'badge-error'
-																: 'badge-primary'
+																: order.status === 'delivered'
+																? 'badge-primary'
+																: 'badge-ghost'
 														}`}
 													>
 														{order.status}

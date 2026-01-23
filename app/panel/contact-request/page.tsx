@@ -1,15 +1,16 @@
 'use client'
 import axios from 'axios';
- import Link from 'next/link';
+import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
-import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { FaPlus, FaSearch } from 'react-icons/fa'
+import { buildApiUrl } from '@/app/lib/api';
 
  
 const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
-	 axios.get('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/contact-requests').then((response) => {
+	 axios.get(buildApiUrl('/contact-requests')).then((response) => {
 		console.log(JSON.parse(response.data.body))
 		setBlogsList(JSON.parse(response.data.body));
 	}

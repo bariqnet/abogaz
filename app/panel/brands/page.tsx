@@ -5,6 +5,7 @@ import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { FaEdit, FaEllipsisV, FaPlus, FaRegTrashAlt, FaSearch } from 'react-icons/fa';
 import Swal from 'sweetalert2';
+import { buildApiUrl } from '@/app/lib/api';
 
 const Page = () => {
 	const [blogsList, setBlogsList] = useState<any[]>([]);
@@ -13,7 +14,7 @@ const Page = () => {
 
 	useEffect(() => {
 		axios
-			.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands')
+			.post(buildApiUrl('/brands/getbrands'))
 			.then((response) => {
 				setBlogsList(response.data.body);
 			});
@@ -32,7 +33,7 @@ const Page = () => {
 		try {
 		  // Using PUT for updating the brand
 		  const response = await axios.put(
-			`https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/`,
+			buildApiUrl('/brands/'),
 			{_id:id,data:{isActive:false}},
 			{
 			  headers: {

@@ -1,93 +1,38 @@
 "use client";
 import Link from "next/link";
-import React, { use, useEffect, useState } from "react";
-import {
-  FaBox,
-  FaEllipsisV,
-  FaGlobe,
-  FaMapMarked,
-  FaMapPin,
-  FaPhone,
-  FaPhoneAlt,
-  FaPlus,
-  FaRegAddressBook,
-  FaRegAddressCard,
-  FaRegBookmark,
-  FaRegEnvelope,
-  FaRegMap,
-  FaRegTrashAlt,
-  FaRegUser,
-  FaSearch,
-  FaSuitcase,
-  FaUser,
-  FaUserAlt,
-} from "react-icons/fa";
-import { Editor } from "@tinymce/tinymce-react";
-
+import React, { useEffect, useState } from "react";
 import { uploadData } from "aws-amplify/storage";
-
 import Swal from "sweetalert2";
-import axios from "axios";
-import User from "@/models/User";
 import Product from "@/models/product";
 import { useParams } from "next/navigation";
+import { apiFetch } from "@/app/lib/api";
 const Page = () => {
-  const { id } = useParams();
+  const { id } = useParams() as { id?: string | string[] };
+  const productId = Array.isArray(id) ? id[0] : id;
 
   const [product, setProduct] = useState<Product>({
     nameEn: "",
     nameAr: "",
-    subtitleEn: "",
-    subtitleAr: "",
-    guaranteeCount: 0,
-    depotCount: 0,
-    buyPrice: "",
-    price: 0,
-    Priceb2b: 0,
-    Priceb2c: 0,
-    priceBeforeDiscount: "",
-    proPrice: "",
-    proPlusPrice: "",
+    price: "",
+    price_show: "show",
+    in_stock: "in stock",
     descEn: "",
     descAr: "",
-    instructionEn: "",
-    instructionAr: "",
-    activeIngredientsEn: "",
-    activeIngredientsAr: "",
     catId: "",
-    vendorId: "",
-    subCatId: "",
-    brandId: "",
-    supplierId: "",
     img: [],
-    isActive: false,
-    depoStatus: false,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    stock: 0,
+    isActive: true,
     specialoffer: false,
     bestseller: false,
-    sku: "",
-
   });
-  const [image, setImage] = useState<File | null>(null);
-  const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const [vendorsList, setVendorsList] = useState<any[]>([]);
-  const [brandsList, setBrandsList] = useState<any[]>([]);
   const [categoriesList, setCategoriesList] = useState<any[]>([]);
-  const [subCategoriesList, setSubCategoriesList] = useState<any[]>([]);
-  const [thirdSubCategoriesList, setThirdSubCategoriesList] = useState<any[]>(
-    []
-  );
 
   const handleImageChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     setLoading(true);
     const file = event.target.files && event.target.files[0];
-    setFile(file);
     console.log("Logo:", file);
     if (file) {
       var FileDateString =
@@ -120,7 +65,10 @@ const Page = () => {
     }
   };
 
-  var deletehandler = async () => {
+  const deletehandler = async () => {
+    if (!productId) {
+      return;
+    }
     console.log("customer", product);
 
     Swal.fire({
@@ -134,71 +82,26 @@ const Page = () => {
       cancelButtonText: "إلغاء",
     }).then(async (result) => {
       if (result.isConfirmed) {
+        setLoading(true);
         try {
-          const response = await axios.put(
-            "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
-            { _id: id, data: {_id:product._id,isActive:false} },
-            {
-              headers: {
-                "Content-Type": "application/json",
-              },
-            }
-          );
-          console.log(response.data);
-          if (response.data.statusCode !== 200) {
+          const response = await apiFetch(`/product/${productId}`, {
+            method: "PUT",
+            body: { isActive: false },
+          });
+          const message =
+            typeof response === "string" ? response : (response as any)?.message;
+          if (message && !(response as any)?._id) {
             Swal.fire({
               title: "خطأ",
-              text: "حدث خطأ",
+              text: message,
               icon: "error",
               confirmButtonText: "حسناً",
             });
             return;
-          } else {
-            Swal.fire({
-              title: "تم",
-              text: "تم حذف المنتج",
-              icon: "success",
-              confirmButtonText: "حسناً",
-            }).then((result) => {
-              if (result.isConfirmed) {
-                window.location.href = "/panel/products";
-              }
-            });
           }
-        } catch (error) {
-          console.error(error);
-          console.log(error);
-        }
-      }
-    });
-  };
-
-  var savehandler = async () => {
-    console.log("customer", product);
-    try {
-      try {
-        const response = await axios.put(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
-          { _id: id, data: product },
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-        console.log(response.data);
-        if (response.data.statusCode !== 200) {
-          Swal.fire({
-            title: "خطأ",
-            text: "حدث خطأ",
-            icon: "error",
-            confirmButtonText: "حسناً",
-          });
-          return;
-        } else {
           Swal.fire({
             title: "تم",
-            text: "تم حفظ المنتج",
+            text: "تم حذف المنتج",
             icon: "success",
             confirmButtonText: "حسناً",
           }).then((result) => {
@@ -206,120 +109,115 @@ const Page = () => {
               window.location.href = "/panel/products";
             }
           });
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "حدث خطأ";
+          Swal.fire({
+            title: "خطأ",
+            text: message,
+            icon: "error",
+            confirmButtonText: "حسناً",
+          });
+        } finally {
+          setLoading(false);
         }
-      } catch (error) {
-        console.error(error);
-        console.log(error);
       }
+    });
+  };
+
+  const savehandler = async () => {
+    if (!productId) {
+      return;
+    }
+    console.log("customer", product);
+    const payload = {
+      nameEn: product.nameEn?.trim(),
+      nameAr: product.nameAr?.trim(),
+      price: product.price !== undefined ? String(product.price) : "",
+      price_show: product.price_show || "show",
+      in_stock: product.in_stock || "in stock",
+      catId: product.catId || undefined,
+      img: product.img ?? [],
+      descEn: product.descEn?.trim(),
+      descAr: product.descAr?.trim(),
+      isActive: product.isActive ?? true,
+      bestseller: !!product.bestseller,
+      specialoffer: !!product.specialoffer,
+    };
+    setLoading(true);
+    try {
+      const response = await apiFetch(`/product/${productId}`, {
+        method: "PUT",
+        body: payload,
+      });
+      const message =
+        typeof response === "string" ? response : (response as any)?.message;
+      if (message && !(response as any)?._id) {
+        Swal.fire({
+          title: "خطأ",
+          text: message,
+          icon: "error",
+          confirmButtonText: "حسناً",
+        });
+        return;
+      }
+      Swal.fire({
+        title: "تم",
+        text: "تم حفظ المنتج",
+        icon: "success",
+        confirmButtonText: "حسناً",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = "/panel/products";
+        }
+      });
     } catch (error) {
+      const message = error instanceof Error ? error.message : "حدث خطأ";
       Swal.fire({
         title: "خطأ",
-        text: "حدث خطأ",
+        text: message,
         icon: "error",
         confirmButtonText: "حسناً",
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (id) {
-      axios
-        .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products/getproducts",
-          {
-            id: id,
-          }
-        )
-        .then((response) => {
-          console.log("productx", id);
-          console.log("productx", response.data);
-          setProduct((JSON.parse(response.data.body).results)[0]);
-        });
-    }
-  }, [id]);
-
-  useEffect(() => {
-    axios
-      .post(
-        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      )
+    if (!productId) return;
+    let isMounted = true;
+    apiFetch<{ items: Product[] }>(
+      `/product?_id=${productId}&page=1&pageSize=1`
+    )
       .then((response) => {
-        console.log("brands", response.data.body);
-        setBrandsList(response.data.body);
-      });
-  }, []);
-
-  useEffect(() => {
-    axios
-      .post(
-        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
+        if (!isMounted) return;
+        const item = response.items?.[0];
+        if (item) {
+          setProduct(item);
         }
-      )
-      .then((response) => {
-        console.log("categories", response.data.body);
-        setCategoriesList(response.data.body);
+      })
+      .catch((error) => {
+        console.error(error);
       });
-  }, []);
+    return () => {
+      isMounted = false;
+    };
+  }, [productId]);
 
   useEffect(() => {
-    axios
-      .post(
-        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      )
+    let isMounted = true;
+    apiFetch<{ items: any[] }>("/category?page=1&pageSize=200")
       .then((response) => {
-        console.log("vendors",JSON.parse( response.data.body).results);
-        setVendorsList(JSON.parse( response.data.body).results);
+        if (!isMounted) return;
+        setCategoriesList(response.items ?? []);
+      })
+      .catch((error) => {
+        console.error(error);
       });
+    return () => {
+      isMounted = false;
+    };
   }, []);
-
-
-  useEffect(() => {
-    console.log("product.catId", product.catId);
-    console.log(
-      "categoriesList",
-      categoriesList.filter((cat) => cat._id === product.catId)[0]
-        ?.subCategories
-    );
-    setSubCategoriesList(
-      categoriesList.filter((cat) => cat._id === product.catId)[0]
-        ?.subCategories
-    );
-  }, [product.catId]);
-
-  useEffect(() => {
-    if (subCategoriesList) {
-      console.log("product.catId", product.catId);
-      console.log(
-        "categoriesList",
-        subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
-          ?.thirdsubcategories
-      );
-      setThirdSubCategoriesList(
-        subCategoriesList.filter((cat) => cat._id === product.subCatId)[0]
-          ?.thirdsubcategories
-      );
-    }
-  }, [product.subCatId]);
-
-  if (loading) {
-    <div className="flex w-full h-screen justify-center items-center  ">
-      <span className="loading loading-ring loading-lg text-primary "></span>
-    </div>;
-  }
 
   return (
     <>
@@ -347,14 +245,29 @@ const Page = () => {
         </header>
 
         <section className="w-full mx-auto bg-white rounded shadow p-6 space-y-4">
-          <div>
-            <label className="text-sm text-gray-600">العنوان (عربي)</label>
-            <input
-              type="text"
-              className="mt-2 w-full border rounded px-3 py-2"
-              value={product?.nameAr || ""}
-              onChange={(e) => setProduct({ ...product, nameAr: e.target.value })}
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-sm text-gray-600">العنوان (عربي)</label>
+              <input
+                type="text"
+                className="mt-2 w-full border rounded px-3 py-2"
+                value={product?.nameAr || ""}
+                onChange={(e) =>
+                  setProduct({ ...product, nameAr: e.target.value })
+                }
+              />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600">العنوان (إنجليزي)</label>
+              <input
+                type="text"
+                className="mt-2 w-full border rounded px-3 py-2"
+                value={product?.nameEn || ""}
+                onChange={(e) =>
+                  setProduct({ ...product, nameEn: e.target.value })
+                }
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -364,20 +277,51 @@ const Page = () => {
                 type="number"
                 step="0.01"
                 className="mt-2 w-full border rounded px-3 py-2"
-                value={product?.price ?? 0}
-                onChange={(e) => setProduct({ ...product, price: parseFloat(e.target.value || "0") })}
+                value={product?.price ?? ""}
+                onChange={(e) =>
+                  setProduct({ ...product, price: e.target.value })
+                }
               />
             </div>
-
             <div>
-              <label className="text-sm text-gray-600">المخزون</label>
-              <input
-                type="number"
+              <label className="text-sm text-gray-600">إظهار السعر</label>
+              <select
                 className="mt-2 w-full border rounded px-3 py-2"
-                value={product?.stock ?? 0}
-                onChange={(e) => setProduct({ ...product, stock: parseInt(e.target.value || "0") })}
-              />
+                value={product?.price_show || "show"}
+                onChange={(e) =>
+                  setProduct({ ...product, price_show: e.target.value })
+                }
+              >
+                <option value="show">إظهار</option>
+                <option value="hide">إخفاء</option>
+              </select>
             </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-sm text-gray-600">حالة المخزون</label>
+              <select
+                className="mt-2 w-full border rounded px-3 py-2"
+                value={product?.in_stock || "in stock"}
+                onChange={(e) =>
+                  setProduct({ ...product, in_stock: e.target.value })
+                }
+              >
+                <option value="in stock">متوفر</option>
+                <option value="out of stock">غير متوفر</option>
+              </select>
+            </div>
+            <label className="flex items-center gap-2 mt-7">
+              <input
+                type="checkbox"
+                checked={product?.isActive ?? true}
+                onChange={(e) =>
+                  setProduct({ ...product, isActive: e.target.checked })
+                }
+              />
+              <span className="text-sm">فعال</span>
+            </label>
           </div>
 
           <div>
@@ -400,6 +344,15 @@ const Page = () => {
               className="mt-2 w-full border rounded px-3 py-2 min-h-[100px]"
               value={product?.descAr || ""}
               onChange={(e) => setProduct({ ...product, descAr: e.target.value })}
+            />
+          </div>
+
+          <div>
+            <label className="text-sm text-gray-600">الوصف (إنجليزي)</label>
+            <textarea
+              className="mt-2 w-full border rounded px-3 py-2 min-h-[100px]"
+              value={product?.descEn || ""}
+              onChange={(e) => setProduct({ ...product, descEn: e.target.value })}
             />
           </div>
 

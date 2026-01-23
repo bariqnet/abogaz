@@ -2,11 +2,8 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { Amplify } from "aws-amplify";
-import config from '../../../aws-exports';
 import UseAuthStore from "@/app/store";
-import { fetchAuthSession, fetchUserAttributes, getCurrentUser, signOut } from "aws-amplify/auth";
-import axios from "axios";
+import { apiFetch, getStoredToken } from "@/app/lib/api";
 import {
   FaHome,
   FaBoxOpen,
@@ -18,46 +15,27 @@ import {
   FaRegUser,
   FaSignOutAlt,
   FaFileInvoice,
-  FaCashRegister,
 } from "react-icons/fa";
-
-Amplify.configure(config, { ssr: true });
 
 const Sidebar = () => {
   const userStore = UseAuthStore();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchAuthSession()
-      .then(async (session) => {
-        // session check
+    const token = getStoredToken();
+    if (!token) {
+      window.location.href = "/login";
+      return;
+    }
+    apiFetch<{ user: any }>("/auth/me", { token })
+      .then((response) => {
+        userStore.setUser(response.user ?? null);
+        setLoading(false);
       })
       .catch(() => {
-        window.location.href = "/login";
-      });
-
-    getCurrentUser()
-      .then(async (user) => {
-        const userAttributes = await fetchUserAttributes();
-        try {
-          const headers = { "Content-Type": "application/json" };
-          axios
-            .post(
-              "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/users/getuserbyemail",
-              { email: userAttributes.email },
-              { headers }
-            )
-            .then((response) => {
-              userStore.setUser(JSON.parse(response.data.body)[0]);
-              setLoading(false);
-            })
-            .catch(() => setLoading(false));
-        } catch {
-          setLoading(false);
-          window.location.href = "/login";
-        }
-      })
-      .catch(() => {
+        userStore.logout();
+        window.localStorage.removeItem("gas_admin_token");
+        window.localStorage.removeItem("token");
         window.location.href = "/login";
       });
   }, []);
@@ -79,7 +57,7 @@ const Sidebar = () => {
             <img src="../../logo.png" width={120} alt="الشعار" className="mx-auto" />
           </div>
           <ul className="space-y-1">
-            {userStore.user?.role === "admin" && (
+            {["super_admin", "admin"].includes(userStore.user?.role || "") && (
               <>
                <li>
                   <Link href="/panel/products" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
@@ -118,7 +96,7 @@ const Sidebar = () => {
                 </li>
               </>
             )}
-            {userStore.user?.role === "depo" && (
+            {["vendor", "depo"].includes(userStore.user?.role || "") && (
               <>
                 <li>
                   <Link href="/panel/depo-orders" className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold transition">
@@ -145,8 +123,9 @@ const Sidebar = () => {
           <button
             className="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-800 font-semibold w-full transition"
             onClick={() => {
-              signOut();
               userStore.logout();
+              window.localStorage.removeItem("gas_admin_token");
+              window.localStorage.removeItem("token");
               window.location.href = "/login";
             }}
           >

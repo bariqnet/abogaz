@@ -29,6 +29,7 @@ import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
 import Blog from "@/models/blog";
+import { buildApiUrl } from "@/app/lib/api";
 const Page = () => {
   const [blog, setBlog] = useState<Blog>();
   const [image, setImage] = useState<File | null>(null);
@@ -79,7 +80,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/blogs",
+          buildApiUrl("/blogs"),
           blog,
           {
             headers: {

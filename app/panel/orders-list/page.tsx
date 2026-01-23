@@ -1,20 +1,21 @@
 'use client'
-import axios from 'axios';
-import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
-import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { FaSearch } from 'react-icons/fa'
 import { format } from 'date-fns';
+import { apiFetch, getStoredToken } from '@/app/lib/api';
 
 const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 	const [searchTerm, setSearchTerm] = useState('');
 
 	useEffect(() => {
-		axios
-			.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders')
+		const token = getStoredToken();
+		apiFetch<{ items: any[] }>('/order?page=1&pageSize=200', { token })
 			.then((response) => {
-				console.log(response.data.body);
-				setBlogsList(response.data.body);
+				setBlogsList(response.items ?? []);
+			})
+			.catch((error) => {
+				console.error(error);
 			});
 	}, []);
 
@@ -23,17 +24,14 @@ const Page = () => {
 		return format(date, 'dd.MM.yyyy - H:mm ');
 	};
 
-	const filteredBlogs = blogsList.filter(
-		(item: any) =>
-			item.customers?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-		item.pharmacies?.[0]?.nameEn?.toLowerCase().includes(searchTerm.toLowerCase())
-		||
-			item.totalPrice?.toLowerCase().includes(searchTerm.toLowerCase())
-
-			 
-
-			
-	);
+	const filteredBlogs = blogsList.filter((item: any) => {
+		const text = searchTerm.toLowerCase();
+		return (
+			item.user?.fullName?.toLowerCase().includes(text) ||
+			item.status?.toLowerCase().includes(text) ||
+			String(item.totalPrice ?? '').toLowerCase().includes(text)
+		);
+	});
 
 	return (
 		<>
@@ -81,8 +79,8 @@ const Page = () => {
 								<tbody>
 									{filteredBlogs.map((item: any, index: any) => (
 										<tr key={index} onClick={() => (window.location.href = '/panel/orders-list/' + item._id)}>
-											<td>#{item.no?? index+1}</td>
-											<td>{item.items.length} pcs</td>
+											<td>#{item._id}</td>
+											<td>{item.items?.length ?? 0} pcs</td>
 								
 											<td>
 												<div className="badge badge-primary rounded-md text-xs">{item.status}</div>

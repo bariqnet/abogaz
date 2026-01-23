@@ -28,6 +28,7 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
+import { buildApiUrl } from "@/app/lib/api";
  const Page = () => {
   const [category, setCategory] = useState<any>();
   const [image, setImage] = useState<File | null>(null);
@@ -119,7 +120,7 @@ import User from "@/models/User";
     try {
       try {
         const response = await axios.post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/category",
+          buildApiUrl("/category"),
           category,
           {
             headers: {

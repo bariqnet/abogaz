@@ -29,6 +29,7 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
+import { buildApiUrl } from "@/app/lib/api";
 import { useParams } from "next/navigation";
 const Page = () => {
   const [pharmacy, setPharmacy] = useState<any>();
@@ -40,7 +41,7 @@ const Page = () => {
   const { id } = useParams();
 
   useEffect(() => {
-    axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies',{id:id}).then((response) => {
+    axios.post(buildApiUrl('/pharmacies/getpharmacies'),{id:id}).then((response) => {
   console.log('pharmacies:',response.data.body [0])	
      setPharmacy( response.data.body[0]) ;
    }
@@ -52,7 +53,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          buildApiUrl('/orders/getorders'),
           { pharmacyId: id }
         )
         .then((response) => {
@@ -70,7 +71,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
+          buildApiUrl('/category/getcategories'),
           { id: id }
         )
         .then((response) => {
@@ -88,7 +89,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
+          buildApiUrl('/cities/getcities')
         )
         .then((response) => {
           console.log('cities',response.data.body);
@@ -105,7 +106,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/areas/getareas"
+          buildApiUrl('/brands/areas/getareas')
         )
         .then((response) => {
           console.log('area',response.data.body);
@@ -124,7 +125,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.put(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/pharmacies",
+          buildApiUrl('/pharmacies'),
           { _id: id, data: pharmacy },
           {
             headers: {

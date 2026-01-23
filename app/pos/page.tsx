@@ -10,6 +10,7 @@ import { FaArrowLeft, FaFileInvoice } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import Invoice from '@/models/invoice';
 import { useParams ,useRouter } from 'next/navigation';
+import { buildApiUrl } from '@/app/lib/api';
 
 interface CartItem extends Product {
     productId: string;
@@ -58,7 +59,7 @@ export default function POSPage() {
         }
         setSavingCustomer(true);
         try {
-            const res = await axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users', newCustomer);
+            const res = await axios.post(buildApiUrl('/users'), newCustomer);
             const created = JSON.parse(res.data.body);
             setCustomers(prev => [created, ...prev]);
             setSelectedCustomer(created);
@@ -79,7 +80,7 @@ export default function POSPage() {
 
     useEffect(() => {
         if (!customerQuery) return setCustomers([]);
-        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users/getusers', { search: customerQuery })
+        axios.post(buildApiUrl('/users/getusers'), { search: customerQuery })
             .then(res => {
                 setShowCustomerDropdown(true);
                 setCustomers(JSON.parse(res.data.body).results);
@@ -89,7 +90,7 @@ export default function POSPage() {
 
     useEffect(() => {
         if (!productQuery) return setProducts([]);
-        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products/getproducts', { search: productQuery })
+        axios.post(buildApiUrl('/products/getproducts'), { search: productQuery })
             .then(res => {
                 console.log('products', JSON.parse(res.data.body));
                 const results = JSON.parse(res.data.body).results || [];
@@ -207,7 +208,7 @@ export default function POSPage() {
             invoiceNumber:  `INV-${Date.now().toString().slice(-6)}`,
         };
 
-        axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/invoices', invoiceData)
+        axios.post(buildApiUrl('/invoices'), invoiceData)
             .then((res) => {
                 console.log(invoiceData);
                 console.log("res",res.data.statusCode);

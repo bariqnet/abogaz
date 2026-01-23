@@ -4,6 +4,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { FaEllipsisV, FaInfo, FaPlus, FaSearch, FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
+import { buildApiUrl } from "@/app/lib/api";
 
 const Page = () => {
   const [blogsList, setBlogsList] = useState<any>([]);
@@ -11,7 +12,7 @@ const Page = () => {
   useEffect(() => {
     axios
       .post(
-        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
+        buildApiUrl("/pharmacies/getpharmacies")
       )
       .then((response) => {
         console.log("pharmacies:", response.data.body);
@@ -92,7 +93,7 @@ const Page = () => {
                                 if (result.isConfirmed) {
                                   axios
                                     .put(
-                                      "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/pharmacies/",
+                                      buildApiUrl("/pharmacies/"),
                                       { id: item.id }
                                     )
                                     .then(

@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import React, { useState } from "react";
-import { FaRegUser, FaPhone, FaRegEnvelope, FaMapPin, FaBuilding } from "react-icons/fa";
+import { FaRegUser, FaPhone, FaRegEnvelope, FaMapPin } from "react-icons/fa";
 import Swal from "sweetalert2";
-import axios from "axios";
 import User from "@/models/User";
+import { apiFetch, getStoredToken } from "@/app/lib/api";
 
  
 const Page = () => {
@@ -15,24 +15,38 @@ const Page = () => {
     setLoading(true);
     try {
       console.log("Saving customer:", customer);
-      const response = await axios.post(
-       'https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/users',
-        customer,
-        { headers: { "Content-Type": "application/json" } }
-      );
-
-
-      console.log(response.data);
-      console.log("Customer created successfully:", response.data.statusCode);
-
-      
-      if (response.data.statusCode !== 200) {
-        Swal.fire("Error", "An error occurred", "error");
-      } else {
-        Swal.fire("Success", "Customer created", "success").then(() => {
-          window.location.href = "/panel/customers";
-        });
+      const token = getStoredToken();
+      const payload = {
+        fullName: customer.fullName,
+        email: customer.email,
+        phoneNumber: (customer as any).phoneNumber ?? customer.phone,
+        role: "user",
+        addressList:
+          customer.city || customer.address
+            ? [
+                {
+                  name: customer.fullName,
+                  city: customer.city,
+                  address: customer.address,
+                  tel: (customer as any).phoneNumber ?? customer.phone,
+                },
+              ]
+            : undefined,
+      };
+      const response = await apiFetch("/users", {
+        method: "POST",
+        body: payload,
+        token,
+      });
+      const message =
+        typeof response === "string" ? response : (response as any)?.message;
+      if (message && !(response as any)?._id) {
+        Swal.fire("Error", message, "error");
+        return;
       }
+      Swal.fire("Success", "Customer created", "success").then(() => {
+        window.location.href = "/panel/customers";
+      });
     } catch (error) {
       console.error("Error creating customer:", error); 
 
@@ -131,8 +145,8 @@ const Page = () => {
           type="text"
           placeholder="رقم الهاتف"
           className="rounded-lg border border-[#e5e7eb] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition"
-          value={customer.phone || ""}
-          onChange={e => setCustomer({ ...customer, phone: e.target.value })}
+          value={(customer as any).phoneNumber || customer.phone || ""}
+          onChange={e => setCustomer({ ...customer, phoneNumber: e.target.value } as User)}
           />
         </div>
         <div className="flex flex-col gap-2">

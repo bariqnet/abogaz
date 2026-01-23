@@ -1,25 +1,28 @@
 'use client'
-import axios from 'axios';
-import { set } from 'date-fns';
 import Link from 'next/link';
-import Router from 'next/router';
 import React, { useEffect, useState } from 'react'
-import { FaEllipsisV, FaInfo, FaInfoCircle, FaPlus, FaRegTrashAlt, FaSearch } from 'react-icons/fa'
+import { FaInfoCircle, FaPlus, FaRegTrashAlt, FaSearch } from 'react-icons/fa'
 import Swal from 'sweetalert2';
+import { apiFetch } from '@/app/lib/api';
 
 const Page = () => {
-	const router = Router;
 	const [blogsList, setBlogsList] = useState<any>([]);
 	const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(false);
 
 	useEffect(() => {
-		axios
-			.post(        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/categories/getcategories",
-)
+		let isMounted = true;
+		apiFetch<{ items: any[] }>('/category?page=1&pageSize=200')
 			.then((response) => {
-				setBlogsList(response.data.body);
+				if (!isMounted) return;
+				setBlogsList(response.items ?? []);
+			})
+			.catch((error) => {
+				console.error(error);
 			});
+		return () => {
+			isMounted = false;
+		};
 	}, []);
 
 	const filteredBlogs = blogsList.filter((item: any) =>
@@ -31,62 +34,42 @@ const Page = () => {
 	var deletehandler = async (item:any) => {
 		setLoading(true); 
 
-		var category =item;
-		category.isActive=false;
-		console.log( {"_id": category._id,"data": category},  );
 		try {
-		  try {
-			const response = await axios.put(
-			          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/categories/",
-
-			  {"_id": category._id,"data": category},   
-			  {
-				headers: {
-				  "Content-Type": "application/json",
-				},
-			  }
-			);
-			console.log('delete',response.data);
-			if (response.data.statusCode !== 200) {
-			  setLoading(false); 
-	
-			  Swal.fire({
-				title: "Error",
-				text: "An error occured",
-				icon: "error",
-				confirmButtonText: "Ok",
-			  });
-			  return;
-			} else {
-			  setLoading(false); 
-	
-			  Swal.fire({
+			const response = await apiFetch(`/category/${item._id}`, {
+				method: "PUT",
+				body: { isActive: false },
+			});
+			const message =
+				typeof response === "string" ? response : (response as any)?.message;
+			if (message && !(response as any)?._id) {
+				Swal.fire({
+					title: "Error",
+					text: message,
+					icon: "error",
+					confirmButtonText: "Ok",
+				});
+				return;
+			}
+			Swal.fire({
 				title: "Success",
 				text: "Item created successfully",
 				icon: "success",
 				confirmButtonText: "Ok",
-			  }).then((result) => {
+			}).then((result) => {
 				if (result.isConfirmed) {
-
 					setBlogsList(blogsList.filter((blog: any) => blog._id !== item._id));
 				}
-			  });
-			}
-		  } catch (error) {
-			setLoading(false); 
-	
-			console.error(error);
-			console.log(error);
-		  }
+			});
 		} catch (error) {
-		  setLoading(false); 
-	
-		  Swal.fire({
-			title: "Error",
-			text: "An error occured",
-			icon: "error",
-			confirmButtonText: "Ok",
-		  });
+			const message = error instanceof Error ? error.message : "An error occured";
+			Swal.fire({
+				title: "Error",
+				text: message,
+				icon: "error",
+				confirmButtonText: "Ok",
+			});
+		} finally {
+			setLoading(false);
 		}
 	  };
 

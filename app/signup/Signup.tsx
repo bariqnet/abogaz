@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
 import { Amplify } from "aws-amplify";
+import { buildApiUrl } from "@/app/lib/api";
 
 // import config from "../aws-exports";
 const inter = Cairo({ subsets: ["latin"] });
@@ -150,7 +151,7 @@ const Signup = () => {
                               setViewType("confirm");
 
                               fetch(
-                                "https://ey0zlpijv3.execute-api.us-east-1.amazonaws.com/dev/user/",
+                                buildApiUrl("/user/"),
                                 {
                                   method: "POST",
                                   headers: {

@@ -29,6 +29,7 @@ import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
 import { useParams } from "next/navigation";
+import { buildApiUrl } from "@/app/lib/api";
 const Page = () => {
   const [pharmacy, setPharmacy] = useState<any>();
   const [citiesList, setCitiesList] = useState<any>([]);
@@ -42,7 +43,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
+          buildApiUrl("/orders/getorders"),
           { pharmacyId: id }
         )
         .then((response) => {
@@ -60,7 +61,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
+          buildApiUrl("/category/getcategories"),
           { id: id }
         )
         .then((response) => {
@@ -78,7 +79,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/cities/getcities"
+          buildApiUrl("/cities/getcities")
         )
         .then((response) => {
           console.log(response.data.body);
@@ -95,7 +96,7 @@ const Page = () => {
     try {
       axios
         .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/areas/getareas"
+          buildApiUrl("/areas/getareas")
         )
         .then((response) => {
           console.log(response.data.body);
@@ -114,7 +115,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.put(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/category",
+          buildApiUrl("/category"),
           { _id: id, data: pharmacy },
           {
             headers: {

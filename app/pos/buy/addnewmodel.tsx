@@ -6,6 +6,7 @@ import axios from "axios";
 import { FaRegUser, FaRegTrashAlt } from "react-icons/fa";
 import Swal from "sweetalert2";
 import Link from "next/link";
+import { buildApiUrl } from "@/app/lib/api";
 
 const NewProductForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     const [product, setProduct] = useState<Product>({
@@ -76,7 +77,7 @@ const NewProductForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     const saveHandler = async () => {
         try {
             const response = await axios.post(
-                "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
+                buildApiUrl("/products"),
                 product,
                 { headers: { "Content-Type": "application/json" } }
             );
@@ -112,19 +113,19 @@ const NewProductForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     useEffect(() => {
         axios
             .post(
-                "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands",
+                buildApiUrl("/brands/getbrands"),
                 {}
             )
             .then((response) => setBrandsList(response.data.body ?? []));
         axios
             .post(
-                "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/category/getcategories",
+                buildApiUrl("/category/getcategories"),
                 {}
             )
             .then((response) => setCategoriesList(response.data.body ?? []));
         axios
             .post(
-                "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/vendors/getvendors",
+                buildApiUrl("/vendors/getvendors"),
                 { headers: { "Content-Type": "application/json" } }
             )
             .then((response) => setVendorsList(JSON.parse(response.data.body).results));

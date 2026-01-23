@@ -7,6 +7,7 @@ import Router from 'next/router';
 import React, { useEffect, useState } from 'react'
 import { FaEllipsisV, FaInfo, FaInfoCircle, FaPlus, FaRegTrashAlt, FaSearch } from 'react-icons/fa'
 import Swal from 'sweetalert2';
+import { buildApiUrl } from '@/app/lib/api';
 
 const Page = () => {
 	const router = Router;
@@ -19,7 +20,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
 
 	useEffect(() => {
 		axios
-			.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/invoices/getinvoices',{limit:10000})
+			.post(buildApiUrl('/invoices/getinvoices'),{limit:10000})
 			.then((response) => {
                 console.log('xx',JSON.parse(response.data.body).invoices);    
 				setBlogsList(JSON.parse(response.data.body).invoices);
@@ -42,7 +43,7 @@ const [invoiceTypeFilter, setInvoiceTypeFilter] = useState<string>('');
 		try {
 		  try {
 			const response = await axios.put(
-			  "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/invoices",
+			  buildApiUrl('/invoices'),
 			  {"_id": category._id,"data": category},   
 			  {
 				headers: {

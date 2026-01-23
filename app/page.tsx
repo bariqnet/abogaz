@@ -1,30 +1,18 @@
 'use client'
-import Image from "next/image";
-import Footer from "./components/Footer/Footer";
-import Hero from "./components/Hero/Hero";
 import Sidebar from "./components/Navbar/SideBar/Sidebar";
 import { useEffect, useState } from "react";
-import { fetchUserAttributes, getCurrentUser ,fetchAuthSession,AuthSession } from "aws-amplify/auth";
-import axios from "axios";
 import UseAuthStore from "./store";
-
-import { Amplify } from "aws-amplify";
-import config from './aws-exports';
-Amplify.configure(config,{ ssr: true });
-
+import { apiFetch, getStoredToken } from "./lib/api";
 
 async function currentSession() {
-
+  const token = getStoredToken();
+  if (!token) return null;
   try {
-
-    const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
-    return true;
-  } catch (err) {
-
-   window.location.href = "/login"; 
-
+    const response = await apiFetch<{ user: any }>("/auth/me", { token });
+    return response.user ?? null;
+  } catch {
+    return null;
   }
-
 }
 
 
@@ -35,18 +23,15 @@ export default function Home() {
 
   useEffect(() => {
     console.log("user..start");
-    currentSession().then((session) => {
-      if (session) {
-        // getCurrentUser().then((user) => {
-        //   fetchUserAttributes(user).then((attributes) => {
-        //     userStore.setUser(attributes);
-        //     return setLoading(false);
-        //   });
-        // });
-        return setLoading(false);
-
-      } 
-    }).catch(() =>  window.location.href = "/login");
+    currentSession()
+      .then((user) => {
+        if (user) {
+          userStore.setUser(user);
+          return setLoading(false);
+        }
+        window.location.href = "/login";
+      })
+      .catch(() => window.location.href = "/login");
   }, []);
 
   if (loading) {

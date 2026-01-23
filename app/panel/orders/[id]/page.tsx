@@ -1,515 +1,346 @@
 "use client";
-import React, { use, useEffect, useState } from "react";
-import {
-  FaArrowAltCircleLeft,
-  FaCalendar,
-  FaEllipsisV,
-  FaPrint,
-  FaSearch,
-} from "react-icons/fa";
-import { Amplify } from "aws-amplify";
-import config from "../../../aws-exports";
+import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-
 import { format } from "date-fns";
-import axios from "axios";
 import Swal from "sweetalert2";
-
-Amplify.configure(config, { ssr: true });
+import { apiFetch, getStoredToken } from "@/app/lib/api";
 
 const Page = () => {
-  const { id } = useParams();
-  const [order, setOrder] = useState<any>({
-    address: {
-      name: "",
-      phone: "",
-      address: "",
-    },
-    items: [],
-    pharmacies: [],
-  });
+  const { id } = useParams() as { id?: string | string[] };
+  const orderId = Array.isArray(id) ? id[0] : id;
+  const [order, setOrder] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
+  const [updating, setUpdating] = useState(false);
+  const [status, setStatus] = useState("pending");
+  const [vendors, setVendors] = useState<any[]>([]);
+  const [vendorsLoading, setVendorsLoading] = useState(false);
+  const [assigningVendor, setAssigningVendor] = useState(false);
 
-  const [pharmaciesList, setPharmaciesList] = useState<any>([]);
+  const IMAGE_BASE_URL = "https://djd1yxrzsg3j5.cloudfront.net/public/";
 
-  const [showModal, setShowModal] = useState(false);
-  const [newStatus, setNewStatus] = useState("");
-  const [description, setDescription] = useState("");
-
-  useEffect(() => {
-    try {
-      axios
-        .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders",
-          { id: id }
-        )
-        .then((response) => {
-          console.log("orders:", response.data.body[0]);
-          setOrder(response.data.body[0]);
-        });
-    } catch (error) {
-      console.error(error);
-    }
-  }, [id]);
-
-  const handleSaveStatus = async () => {
-    try {
-      const response = await axios.put(
-        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders",
-        {
-          id: order.id,
-          status: newStatus,
-          description: description,
-        }
-      );
-      console.log("response", response);
-      setShowModal(false);
-      setOrder({ ...order, status: newStatus });
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const formatDate = (dateString: any) => {
+  const formatDate = (dateString?: string) => {
+    if (!dateString) return "-";
     const date = new Date(dateString);
     return format(date, "dd.MM.yyyy - H:mm a");
   };
 
-  useEffect(() => {
-    axios
-      .post(
-        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/pharmacies/getpharmacies"
-      )
-      .then((res) => {
-        console.log("res", res);
-        return res;
-      })
-      .then((data) => {
-        console.log("data", data);
+  const getVendorLabel = (vendor?: any) => {
+    return (
+      vendor?.fullName ||
+      vendor?.phoneNumber ||
+      vendor?.email ||
+      vendor?._id ||
+      "-"
+    );
+  };
 
-        if (data.data.statusCode == 200) {
-          console.log("ph", data.data.body);
-          setPharmaciesList(data.data.body);
+  const getImageUrl = (value?: string) => {
+    if (!value) return "";
+    if (value.startsWith("http")) return value;
+    return `${IMAGE_BASE_URL}${value}`;
+  };
+
+  const getItemName = (item: any) => {
+    return (
+      item.product?.nameAr ||
+      item.product?.nameEn ||
+      item.productDetails?.nameAr ||
+      item.productDetails?.nameEn ||
+      item.productId ||
+      "-"
+    );
+  };
+
+  const getItemSku = (item: any) => {
+    return (
+      item.product?.sku ||
+      item.productDetails?.sku ||
+      item.sku ||
+      item.productId ||
+      "-"
+    );
+  };
+
+  const getItemDescription = (item: any) => {
+    return (
+      item.product?.descAr ||
+      item.product?.descEn ||
+      item.productDetails?.descAr ||
+      item.productDetails?.descEn ||
+      ""
+    );
+  };
+
+  const getItemImage = (item: any) => {
+    return (
+      item.product?.img?.[0] ||
+      item.productDetails?.img?.[0] ||
+      ""
+    );
+  };
+
+  useEffect(() => {
+    if (!orderId) return;
+    const token = getStoredToken();
+    setLoading(true);
+    apiFetch<{ items: any[] }>(`/order?_id=${orderId}&page=1&pageSize=1`, {
+      token,
+    })
+      .then((response) => {
+        const item = response.items?.[0];
+        if (item) {
+          setOrder(item);
+          setStatus(item.status || "pending");
         }
       })
       .catch((error) => {
-        console.log("error", error);
+        console.error(error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [orderId]);
+
+  useEffect(() => {
+    const token = getStoredToken();
+    if (!token) return;
+    setVendorsLoading(true);
+    apiFetch<{ items: any[] }>(
+      "/users?role=vendor&isB2bConfirmd=true&isActive=true&page=1&pageSize=200",
+      { token }
+    )
+      .then((response) => {
+        setVendors(response.items ?? []);
+      })
+      .catch((error) => {
+        console.error(error);
+      })
+      .finally(() => {
+        setVendorsLoading(false);
       });
   }, []);
 
-  return (
-    <>
-      <main className="drawer-content" dir="rtl">
-        <div className="flex flex-col w-screen sm:w-full p-10 space-y-5">
-          <div className="p-8 flex flex-col space-y-5">
-        {/* Order Info */}
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h2 className="text-xl font-semibold text-blue-700">
-          تفاصيل الطلب{" "}
-          {order && order.users && order.users.length > 0 && (
-            <span className="badge badge-secondary rounded-sm">
-              {order.users[0].fullName}
-            </span>
-          )}
-            </h2>
-            <p className="text-gray-500">
-          {order.createdAt && formatDate(order.createdAt)}
-            </p>
-          </div>
+  const saveStatus = async () => {
+    if (!orderId) return;
+    setUpdating(true);
+    try {
+      const token = getStoredToken();
+      const response = await apiFetch(`/order/${orderId}`, {
+        method: "PUT",
+        body: { status },
+        token,
+      });
+      const message =
+        typeof response === "string" ? response : (response as any)?.message;
+      if (message && !(response as any)?._id) {
+        Swal.fire("خطأ", message, "error");
+        return;
+      }
+      Swal.fire("تم", "تم تحديث الحالة", "success");
+      setOrder((prev: any) => ({ ...prev, status }));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "حدث خطأ";
+      Swal.fire("خطأ", message, "error");
+    } finally {
+      setUpdating(false);
+    }
+  };
 
-          <button
-            className="btn bg-gradient-to-r from-purple-600 to-blue-600 text-white btn-outline flex items-center gap-2"
-            onClick={() => {
-          const invoiceWindow = window.open("", "_blank");
-          invoiceWindow?.document.write(`
-              <html>
-              <head>
-              <title>فاتورة</title>
-              <style>
-              body {
-              font-family: Arial, sans-serif;
-              padding: 20px;
-              direction: rtl;
-              text-align: right;
-              }
-              .invoice {
-              max-width: 800px;
-              margin: auto;
-              display: flex;
-              flex-direction: row-reverse;
-              justify-content: space-between;
-              align-items: center;
-              }
-              .logo {
-              max-width: 150px;
-              }
-              .header {
-              text-align: center;
-              margin-bottom: 20px;
-              }
-              table {
-              width: 100%;
-              border-collapse: collapse;
-              }
-              th, td {
-              border: 1px solid #000;
-              padding: 8px;
-              text-align: right;
-              }
-              </style>
-              </head>
-              <body>
-              <div class="invoice">
-            <div>
-            <img class="logo" src="../../logo.png" alt="Logo" />
-            </div>
-            <div class="header">
-            <h1>فاتورة</h1>
-            <p>رقم الطلب: ${order.orderNo}</p>
-            <p>التاريخ: ${
-              order.createdAt ? formatDate(order.createdAt) : ""
-            }</p>
-            </div>
-              </div>
-              <div>
-            <h2>تفاصيل العميل</h2>
-            <p>الاسم: ${order.address.name}</p>
-            <p>الهاتف: ${order.address.tel}</p>
-            <p>العنوان: ${order.address.address}</p>
-            <p>تفاصيل: ${order.address.details}</p>
-              </div>
-              <div>
-            <h2>عناصر الطلب</h2>
-            <table>
-            <thead>
-              <tr>
-              <th>المنتج</th>
-              <th>الكمية</th>
-              <th>السعر</th>
-              <th>المجموع</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${order.items
-                .map(
-              (item: any) => `
-              <tr>
-              <td>${item.product.nameAr}</td>
-              <td>${item.count}</td>
-              <td>${item.product && item.product.price} د.ع</td>
-              <td>${item.price} د.ع</td>
-              </tr>
-                `
-                )
-                .join("")}
-            </tbody>
-            </table>
-              </div>
-              <div>
-            <h2>السعر الإجمالي: ${
-              order.totalPrice
-                ? parseInt(order.totalPrice).toLocaleString()
-                : ""
-            } د.ع</h2>
-              </div>
-              </body>
-              </html>
-            `);
-          invoiceWindow?.document.close();
-          invoiceWindow?.focus();
-          invoiceWindow?.print();
-          invoiceWindow?.close();
-            }}
-          >
-            <FaPrint /> طباعة الفاتورة
-          </button>
-        </div>
-
-        <div className="flex flex-col w-full bg-white p-8 rounded-lg shadow-sm space-y-5">
-          <h2 className="font-bold text-blue-700">معلومات الطلب</h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
-            <div className="flex flex-col w-full space-y-2">
-          <h2 className="text-sm text-gray-600">رقم الطلب</h2>
-          <h2 className="font-medium">{order.orderNo}</h2>
-            </div>
-
-            <div className="flex flex-col w-full space-y-2">
-          <h2 className="text-sm text-gray-600">اسم العميل</h2>
-          <div className="font-medium">
-            {order && order.address && order.address.name}
-          </div>
-            </div>
-
-            <div className="flex flex-col w-full space-y-2">
-          <h2 className="text-sm text-gray-600">السعر الإجمالي</h2>
-          <h2 className="font-medium">
-            {order.totalPrice && parseInt(order.totalPrice).toLocaleString()}{" "}
-            د.ع
-          </h2>
-            </div>
-
-            <div className="flex flex-col w-fit space-y-2"> 
-          <h2 className="text-sm text-gray-600">الحالة</h2>
-
-          <div onClick={() => setShowModal(true)} className="cursor-pointer">
-            {order.status === "pending" && (
-              <span className="inline-block bg-yellow-200 text-black px-2 py-1 rounded">
-            {order.status}
-              </span>
-            )}
-            {order.status === "preparing" && (
-              <span className="inline-block bg-blue-200 text-black px-2 py-1 rounded">
-            {order.status}
-              </span>
-            )}
-            {order.status === "ready to pick" && (
-              <span className="inline-block bg-purple-200 text-black px-2 py-1 rounded">
-            {order.status}
-              </span>
-            )}
-            {order.status === "shipping" && (
-              <span className="inline-block bg-sky-200 text-black px-2 py-1 rounded">
-            {order.status}
-              </span>
-            )}
-            {order.status === "delivered" && (
-              <span className="inline-block bg-green-200 text-black px-2 py-1 rounded">
-            {order.status}
-              </span>
-            )}
-            {order.status === "cancelled" && (
-              <span className="inline-block bg-red-200 text-black px-2 py-1 rounded">
-            {order.status}
-              </span>
-            )}
-            {![
-              "pending",
-              "preparing",
-              "ready to pick",
-              "shipping",
-              "delivered",
-              "cancelled",
-            ].includes(order.status) && (
-              <span className="inline-block bg-gray-200 text-black px-2 py-1 rounded">
-            {order.status || "غير متاح"}
-              </span>
-            )}
-          </div>
-            </div>
-
-            <div className="flex flex-col w-full col-span-1 space-y-2">
-          <h2 className="text-sm text-gray-600">المدينة</h2>
-          <h2 className="font-medium"> 
-            {order && order.address && order.address.city}
-          </h2>
-            </div>
-
-            <div className="flex flex-col w-full col-span-1 space-y-2">
-          <h2 className="text-sm text-gray-600">المنطقة</h2>
-          <h2 className="font-medium">
-            {order && order.address && order.address.area}
-          </h2>
-            </div>
-
-            <div className="flex flex-col w-full col-span-2 space-y-2">
-          <h2 className="text-sm text-gray-600">العنوان</h2>
-          <h2 className="font-medium"> 
-            {order && order.address && order.address.address}
-          </h2>
-            </div>
-
-            <div className="flex flex-col w-full col-span-1 space-y-2">
-          <h2 className="text-sm text-gray-600">الهاتف</h2>
-          <h2 className="font-medium">
-            {order && order.address && order.address.tel}
-          </h2>
-            </div>
-
-            <div className="flex flex-col w-full col-span-2 space-y-2"> 
-          <h2 className="text-sm text-gray-600">تفاصيل إضافية</h2>
-          <h2 className="font-medium">
-            {order && order.address && order.address.details}
-          </h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full">
-            <div className="flex flex-col w-full space-y-2">
-          <h2 className="text-sm text-gray-600">طريقة الدفع</h2>
-          <h2 className="font-medium">{order.paymentType}</h2>
-            </div>
-
-            <div className="flex flex-col w-full space-y-2"> 
-          <h2 className="text-sm text-gray-600">تاريخ الإنشاء</h2>
-          <h2 className="font-medium">
-            {order.createdAt && formatDate(order.createdAt)}
-          </h2>
-            </div>
-
-            <div className="flex flex-col w-full space-y-2"> 
-          <h2 className="text-sm text-gray-600">الموعد المتوقع للتسليم</h2>
-          <h2 className="font-medium">
-            {order.createdAt &&
-              formatDate(
-            new Date(new Date(order.createdAt).getTime() + 48 * 3600000)
-              )}
-          </h2>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col w-full bg-white p-8 rounded-lg shadow-sm space-y-5">
-          <h2 className="font-bold text-blue-700">تفاصيل العناصر</h2>
-
-          <table className="table table-zebra w-full">
-            <tbody>
-          <tr>
-            <td>صورة</td>
-            <td>اسم المنتج</td>
-            <td>الكمية</td>
-            <td>سعر القطعة</td>
-            <td>السعر</td>
-            <td>المورد</td>
-            <td>اسم المورد</td>
-            <td>رقم المورد</td>
-            <td>باركود المورد</td>
-          </tr>
-            </tbody>
-
-            <tbody>
-          {order.items &&
-            order.items.map((item: any, index: number) => (
-              <tr key={index}>
-            <td>
-              <img
-                style={{ maxHeight: 100, width: 50 }}
-                src={
-              "https://djd1yxrzsg3j5.cloudfront.net/public/" +
-              (item.product && item.product.img && item.product.img.length > 0
-                ? item.product.img[0]
-                : "")
-                }
-                onError={(e) => {
-              e.currentTarget.src = "../../logo.png";
-                }}
-                alt="صورة المنتج"
-              />
-            </td>
-            <td>{item.product && item.product.nameEn}</td>
-            <td>{item.count}</td>
-            <td>{item.product && item.product.price} د.ع</td>
-            <td>{item.product && item.price} د.ع</td>
-            <td>
-              {item.product &&
-                item.product.vendorDetails &&
-                item.product.vendorDetails.vendorName}
-            </td>
-            <td>
-              {item.product &&
-                item.product.vendorDetails &&
-                item.product.vendorDetails.productName}
-            </td>
-            <td>
-              {item.product &&
-                item.product.vendorDetails &&
-                item.product.vendorDetails.cardNo}
-            </td>
-            <td>
-              {item.product &&
-                item.product.vendorDetails &&
-                item.product.vendorDetails.barcode}
-            </td>
-              </tr>
-            ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="flex flex-col w-full bg-white p-8 rounded-lg shadow-sm space-y-5"> 
-          <h2 className="font-bold text-blue-700">ملاحظات العميل</h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full"> 
-            <div className="flex flex-col w-full col-span-4 space-y-2">
-          <textarea
-            className="input input-bordered rounded-none bordered w-full"
-            value={order.desc}
-            readOnly
-          />
-            </div>
-          </div>
-        </div>
-
-        <div className="w-full flex space-x-5 justify-end">
-          <button className="btn btn-outline">إلغاء</button>
-
-          {order.status !== "delivered" && (
-            <button
-          className="btn bg-gradient-to-r from-purple-600 to-blue-600 text-white"
-          onClick={async () => {
-            const statusCycle = [
-              "pending",
-              "preparing",
-              "ready to pick",
-              "shipping",
-              "delivered",
-            ];
-            const currentIndex = statusCycle.findIndex((s) => s === order.status);
-            const newIndex =
-              currentIndex === -1 || currentIndex === statusCycle.length - 1
-            ? 0
-            : currentIndex + 1;
-            const newStatus = statusCycle[newIndex];
-
-            try {
-              const result = await Swal.fire({
-            title: "هل أنت متأكد؟",
-            text: `هل تريد تغيير الحالة إلى ${newStatus}؟`,
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonText: "نعم، غيّر الحالة",
-            cancelButtonText: "إلغاء",
-              });
-              if (!result.isConfirmed) return;
-
-              const response = await axios.put(
-            "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders",
-            {
-              _id: order._id,
-              data: {
-                status: newStatus,
-              },
+  const assignVendor = async (vendorId: string) => {
+    if (!orderId || !order) return;
+    const currentVendorId = order.vendorId || order.vendor?._id || "";
+    if (currentVendorId === vendorId) return;
+    setAssigningVendor(true);
+    try {
+      const token = getStoredToken();
+      const response = await apiFetch(`/order/${orderId}`, {
+        method: "PUT",
+        body: { vendorId: vendorId || null },
+        token,
+      });
+      const message =
+        typeof response === "string" ? response : (response as any)?.message;
+      if (message && !(response as any)?._id) {
+        Swal.fire("خطأ", message, "error");
+        return;
+      }
+      const selectedVendor = vendors.find((vendor) => vendor._id === vendorId);
+      setOrder((prev: any) =>
+        prev
+          ? {
+              ...prev,
+              vendorId: vendorId || null,
+              vendor: vendorId ? selectedVendor ?? prev.vendor : null,
             }
-              );
-              setOrder({ ...order, status: newStatus });
-            } catch (error) {
-              console.error(error);
-            }
-          }}
-            >
-          الحالة التالية:{" "}
-          {(() => {
-            const statusCycle = [
-              "pending",
-              "preparing",
-              "ready to pick",
-              "shipping",
-              "delivered",
-            ];
-            const currentIndex = statusCycle.findIndex((s) => s === order.status);
-            return currentIndex === -1 || currentIndex === statusCycle.length - 1
-              ? statusCycle[0]
-              : statusCycle[currentIndex + 1];
-          })()}
-            </button>
-          )}
+          : prev
+      );
+      Swal.fire("تم", "تم تحديث المورد", "success");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "حدث خطأ";
+      Swal.fire("خطأ", message, "error");
+    } finally {
+      setAssigningVendor(false);
+    }
+  };
 
-          <button className="btn bg-blue-600 text-white">حفظ</button>
-        </div>
-          </div>
+  if (loading || !order) {
+    return (
+      <main className="drawer-content min-h-screen bg-gray-50" dir="rtl">
+        <div className="flex h-full items-center justify-center p-10 text-gray-500">
+          جاري تحميل الطلب...
         </div>
       </main>
-    </>
+    );
+  }
+
+  const orderVendorId = order.vendorId || order.vendor?._id || "";
+  const listedVendor = vendors.find((vendor) => vendor._id === orderVendorId);
+  const currentVendorLabel = getVendorLabel(listedVendor || order.vendor);
+  const showCurrentVendorOption = orderVendorId && !listedVendor;
+
+  return (
+    <main className="drawer-content min-h-screen bg-gray-50" dir="rtl">
+      <div className="max-w-6xl mx-auto px-8 py-10 space-y-6">
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">تفاصيل الطلب</h1>
+            <p className="text-sm text-gray-500">رقم الطلب: {order._id}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <select
+              className="border rounded px-3 py-2 bg-white"
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+            >
+              <option value="pending">pending</option>
+              <option value="accepted">accepted</option>
+              <option value="delivered">delivered</option>
+            </select>
+            <select
+              className="border rounded px-3 py-2 bg-white min-w-[200px]"
+              value={orderVendorId}
+              disabled={vendorsLoading || assigningVendor}
+              onChange={(event) => assignVendor(event.target.value)}
+            >
+              <option value="">
+                {vendorsLoading ? "جاري تحميل الموردين..." : "بدون مورد"}
+              </option>
+              {showCurrentVendorOption && (
+                <option value={orderVendorId}>{currentVendorLabel}</option>
+              )}
+              {vendors.map((vendor) => (
+                <option key={vendor._id} value={vendor._id}>
+                  {getVendorLabel(vendor)}
+                </option>
+              ))}
+            </select>
+            <button
+              onClick={saveStatus}
+              className="px-4 py-2 bg-blue-600 text-white rounded"
+              disabled={updating}
+            >
+              {updating ? "جاري الحفظ..." : "حفظ الحالة"}
+            </button>
+          </div>
+        </header>
+
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-white rounded shadow p-4">
+            <div className="text-xs text-gray-500 mb-1">العميل</div>
+            <div className="font-medium">{order.user?.fullName || "-"}</div>
+          </div>
+          <div className="bg-white rounded shadow p-4">
+            <div className="text-xs text-gray-500 mb-1">المورد</div>
+            <div className="font-medium">{currentVendorLabel}</div>
+          </div>
+          <div className="bg-white rounded shadow p-4">
+            <div className="text-xs text-gray-500 mb-1">الحالة</div>
+            <div className="font-medium">{order.status}</div>
+          </div>
+          <div className="bg-white rounded shadow p-4">
+            <div className="text-xs text-gray-500 mb-1">الإجمالي</div>
+            <div className="font-medium">{order.totalPrice}</div>
+          </div>
+          <div className="bg-white rounded shadow p-4">
+            <div className="text-xs text-gray-500 mb-1">تاريخ الإنشاء</div>
+            <div className="font-medium">{formatDate(order.createdAt)}</div>
+          </div>
+          <div className="bg-white rounded shadow p-4">
+            <div className="text-xs text-gray-500 mb-1">طريقة الدفع</div>
+            <div className="font-medium">{order.paymentType || "-"}</div>
+          </div>
+          <div className="bg-white rounded shadow p-4">
+            <div className="text-xs text-gray-500 mb-1">العملة</div>
+            <div className="font-medium">{order.currency || "-"}</div>
+          </div>
+        </section>
+
+        <section className="bg-white rounded shadow p-6">
+          <h2 className="text-lg font-semibold mb-4">عنوان الشحن</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+            <div>الاسم: {order.address?.name || "-"}</div>
+            <div>الهاتف: {order.address?.tel || "-"}</div>
+            <div>المدينة: {order.address?.city || "-"}</div>
+            <div>العنوان: {order.address?.address || "-"}</div>
+            <div className="md:col-span-2">تفاصيل: {order.address?.details || "-"}</div>
+          </div>
+        </section>
+
+        <section className="bg-white rounded shadow p-6">
+          <h2 className="text-lg font-semibold mb-4">العناصر</h2>
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200 text-right">
+              <thead className="bg-gray-100">
+                <tr>
+                  <th className="px-4 py-2 text-xs font-medium text-gray-500">المنتج</th>
+                  <th className="px-4 py-2 text-xs font-medium text-gray-500">SKU</th>
+                  <th className="px-4 py-2 text-xs font-medium text-gray-500">الكمية</th>
+                  <th className="px-4 py-2 text-xs font-medium text-gray-500">سعر الوحدة</th>
+                  <th className="px-4 py-2 text-xs font-medium text-gray-500">الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {(order.items || []).map((item: any, index: number) => (
+                  <tr key={index}>
+                    <td className="px-4 py-3 text-sm text-gray-700">
+                      <div className="flex items-center gap-3">
+                        <div className="w-12 h-12 rounded-lg bg-gray-100 overflow-hidden flex items-center justify-center">
+                          {getItemImage(item) ? (
+                            <img
+                              src={getImageUrl(getItemImage(item))}
+                              alt={getItemName(item)}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <span className="text-[10px] text-gray-400">بدون صورة</span>
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="font-medium text-gray-900 truncate">
+                            {getItemName(item)}
+                          </div>
+                          {getItemDescription(item) && (
+                            <div className="text-xs text-gray-500 truncate">
+                              {getItemDescription(item)}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-2 text-sm text-gray-700">{getItemSku(item)}</td>
+                    <td className="px-4 py-2 text-sm text-gray-700">{item.count}</td>
+                    <td className="px-4 py-2 text-sm text-gray-700">
+                      {item.price ?? item.product?.price ?? item.productDetails?.price}
+                    </td>
+                    <td className="px-4 py-2 text-sm text-gray-700">{item.totalPrice}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 };
 

@@ -3,6 +3,7 @@ import axios from "axios";
 import { useState, useEffect } from "react";
 import { FaCheck, FaPlus, FaSearch, FaSync } from "react-icons/fa";
 import Swal from "sweetalert2";
+import { buildApiUrl } from "@/app/lib/api";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([
@@ -41,7 +42,7 @@ export default function ProductsPage() {
     setLoading(true);
     axios
       .put(
-        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
+        buildApiUrl("/products"),
         {
           _id: mainProduct.mainProductId,
           data: {
@@ -72,7 +73,7 @@ export default function ProductsPage() {
     setLoading(true);
     axios
       .put(
-        "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/products",
+        buildApiUrl("/products"),
         {
           _id:productId,
           data: {
@@ -112,9 +113,9 @@ export default function ProductsPage() {
       setError("");
 
       console.log("searchTerm", searchTerm);
-      axios
-        .post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/depo/getdepodata",
+    axios
+      .post(
+        buildApiUrl("/depo/getdepodata"),
           {
             page: currentPage,
             limit: limit,

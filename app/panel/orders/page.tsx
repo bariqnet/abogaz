@@ -1,39 +1,100 @@
 'use client'
-import axios from 'axios';
-import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
-import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { FaSearch } from 'react-icons/fa'
 import { format } from 'date-fns';
+import Swal from 'sweetalert2';
+import { apiFetch, getStoredToken } from '@/app/lib/api';
 
 const Page = () => {
-	const [blogsList, setBlogsList] = useState<any>([]);
+	const [ordersList, setOrdersList] = useState<any>([]);
+	const [vendors, setVendors] = useState<any[]>([]);
+	const [vendorsLoading, setVendorsLoading] = useState(false);
+	const [assigningId, setAssigningId] = useState<string | null>(null);
 	const [searchTerm, setSearchTerm] = useState('');
 
 	useEffect(() => {
-		axios
-			.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/orders/getorders')
+		const token = getStoredToken();
+		setVendorsLoading(true);
+		apiFetch<{ items: any[] }>(
+			'/users?role=vendor&isB2bConfirmd=true&isActive=true&page=1&pageSize=200',
+			{ token }
+		)
 			.then((response) => {
-				console.log(response.data.body);
-				setBlogsList(response.data.body);
+				setVendors(response.items ?? []);
+			})
+			.catch((error) => {
+				console.error(error);
+			})
+			.finally(() => {
+				setVendorsLoading(false);
+			});
+		apiFetch<{ items: any[] }>('/order?page=1&pageSize=200', { token })
+			.then((response) => {
+				setOrdersList(response.items ?? []);
+			})
+			.catch((error) => {
+				console.error(error);
 			});
 	}, []);
+
+	const getVendorLabel = (vendor?: any) => {
+		return vendor?.fullName || vendor?.phoneNumber || vendor?.email || vendor?._id || '-';
+	};
 
 	const formatDate = (dateString: any) => {
 		const date = new Date(dateString);
 		return format(date, 'dd.MM.yyyy - H:mm ');
 	};
 
-	const filteredBlogs = blogsList.filter(
-		(item: any) =>
-			item.customers?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-		item.pharmacies?.[0]?.nameEn?.toLowerCase().includes(searchTerm.toLowerCase())
-		||
-			item.totalPrice?.toLowerCase().includes(searchTerm.toLowerCase())
+	const filteredOrders = ordersList.filter((item: any) => {
+		const text = searchTerm.toLowerCase();
+		return (
+			String(item.user?.fullName ?? '').toLowerCase().includes(text) ||
+			String(item.vendor?.fullName ?? '').toLowerCase().includes(text) ||
+			String(item.status ?? '').toLowerCase().includes(text) ||
+			String(item.totalPrice ?? '').toLowerCase().includes(text)
+		);
+	});
 
-			 
-
-			
-	);
+	const assignVendor = async (order: any, vendorId: string) => {
+		if (!order?._id) return;
+		const currentVendorId = order.vendorId || order.vendor?._id || '';
+		if (currentVendorId === vendorId) return;
+		const token = getStoredToken();
+		if (!token) return;
+		setAssigningId(order._id);
+		try {
+			const response = await apiFetch(`/order/${order._id}`, {
+				method: 'PUT',
+				body: { vendorId: vendorId || null },
+				token,
+			});
+			const message =
+				typeof response === 'string' ? response : (response as any)?.message;
+			if (message && !(response as any)?._id) {
+				Swal.fire('خطأ', message, 'error');
+				return;
+			}
+			const selectedVendor = vendors.find((vendor) => vendor._id === vendorId);
+			setOrdersList((prev: any[]) =>
+				prev.map((item) =>
+					item._id === order._id
+						? {
+							...item,
+							vendorId: vendorId || null,
+							vendor: vendorId ? (selectedVendor ?? item.vendor) : null,
+						}
+						: item
+				)
+			);
+			Swal.fire('تم', 'تم تحديث المورد', 'success');
+		} catch (error) {
+			const message = error instanceof Error ? error.message : 'حدث خطأ';
+			Swal.fire('خطأ', message, 'error');
+		} finally {
+			setAssigningId(null);
+		}
+	};
 
 	return (
 		<>
@@ -56,13 +117,6 @@ const Page = () => {
 									onChange={(e) => setSearchTerm(e.target.value)}
 								/>
 							</div>
-							<Link
-								href="/panel/orders/new-order"
-								className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
-							>
-								<FaPlus className="ml-2" />
-								طلب جديد
-							</Link>
 						</div>
 					</div>
 					<div className="bg-white shadow rounded-lg overflow-hidden">
@@ -85,28 +139,60 @@ const Page = () => {
 										الحالة
 									</th>
 									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+										المورد
+									</th>
+									<th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
 										تاريخ الإنشاء
 									</th>
 									<th className="px-6 py-3"></th>
 								</tr>
 							</thead>
 							<tbody className="bg-white divide-y divide-gray-200">
-								{filteredBlogs.map((item: any, index: any) => (
-									<tr key={index} className="hover:bg-gray-50 transition cursor-pointer" onClick={() => (window.location.href = '/panel/orders/' + item._id)}>
-										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.no}</td>
-										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.address && item.address.name}</td>
+								{filteredOrders.map((item: any, index: any) => {
+									const orderVendorId = item.vendorId || item.vendor?._id || '';
+									const listedVendor = vendors.find((vendor) => vendor._id === orderVendorId);
+									const currentVendorLabel = getVendorLabel(listedVendor || item.vendor);
+									const showCurrentVendorOption = orderVendorId && !listedVendor;
+									return (
+										<tr key={index} className="hover:bg-gray-50 transition cursor-pointer" onClick={() => (window.location.href = '/panel/orders/' + item._id)}>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item._id}</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.user?.fullName}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.totalPrice}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.address && item.address.address}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
 											<span className="badge badge-primary rounded-md text-xs">{item.status}</span>
 										</td>
+										<td
+											className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right"
+											onClick={(event) => event.stopPropagation()}
+										>
+											<select
+												className="border rounded-md px-2 py-1 bg-white text-sm w-44"
+												value={orderVendorId || ''}
+												disabled={vendorsLoading || assigningId === item._id}
+												onChange={(event) => assignVendor(item, event.target.value)}
+											>
+												<option value="">
+													{vendorsLoading ? 'جاري تحميل الموردين...' : 'بدون مورد'}
+												</option>
+												{showCurrentVendorOption && (
+													<option value={orderVendorId}>{currentVendorLabel}</option>
+												)}
+												{vendors.map((vendor) => (
+													<option key={vendor._id} value={vendor._id}>
+														{getVendorLabel(vendor)}
+													</option>
+												))}
+											</select>
+										</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{formatDate(item.createdAt)}</td>
 										<td className="px-6 py-4 whitespace-nowrap"></td>
 									</tr>
-								))}
+									);
+								})}
 							</tbody>
 						</table>
-						{filteredBlogs.length === 0 && (
+						{filteredOrders.length === 0 && (
 							<div className="p-8 text-center text-gray-400 text-sm">
 								لا توجد طلبات.
 							</div>

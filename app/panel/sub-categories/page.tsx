@@ -1,9 +1,10 @@
 'use client'
 import axios from 'axios';
- import Link from 'next/link';
+import Link from 'next/link';
 import Router from 'next/router';
 import React, { useEffect, useState } from 'react'
 import { FaEllipsisV, FaPlus, FaSearch } from 'react-icons/fa'
+import { buildApiUrl } from '@/app/lib/api';
 
  
 const Page = () => {
@@ -11,7 +12,7 @@ const Page = () => {
 	const [blogsList, setBlogsList] = useState<any>([]);
 
 	useEffect(() => {
-	 axios.post('https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/category/getcategories').then((response) => {
+	 axios.post(buildApiUrl('/category/getcategories')).then((response) => {
  
 		setBlogsList( response.data.body) ;
 	}

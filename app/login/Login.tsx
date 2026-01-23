@@ -1,29 +1,101 @@
 "use client";
-import {
-  signOut,
-  signIn,
-  confirmSignIn,
-  signInWithRedirect,
-} from "aws-amplify/auth";
 import React, { useState } from "react";
-import { FaFacebook, FaApple } from "react-icons/fa";
 import Swal from "sweetalert2";
-var CdnPath = "https://d21qfi4r7vk66.cloudfront.net/public/";
 
-import { Amplify } from "aws-amplify";
-import config from '../aws-exports';
-
-Amplify.configure(config,{ ssr: true });
-
-// Amplify.configure(config,{ ssr: true });
+import { apiFetch } from "@/app/lib/api";
+import UseAuthStore from "@/app/store";
 
 
 const Login = () => {
-  const [user, setUser] = useState({
-    username: "",
-    password: "",
-    confirmCode: "",
+  const userStore = UseAuthStore();
+  const [credentials, setCredentials] = useState({
+    phoneNumber: "",
+    otp: "",
   });
+  const [otpSent, setOtpSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const requestOtp = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (!credentials.phoneNumber.trim()) {
+      Swal.fire({
+        title: "تنبيه",
+        text: "يرجى إدخال رقم الهاتف.",
+        icon: "warning",
+      });
+      return;
+    }
+    setLoading(true);
+    try {
+      await apiFetch("/auth/request-otp", {
+        method: "POST",
+        body: { phoneNumber: credentials.phoneNumber.trim() },
+      });
+      setOtpSent(true);
+      Swal.fire({
+        title: "تم",
+        text: "تم إرسال رمز التحقق.",
+        icon: "success",
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "حدث خطأ";
+      Swal.fire({
+        title: "خطأ",
+        text: message,
+        icon: "error",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const login = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (!credentials.phoneNumber.trim() || !credentials.otp.trim()) {
+      Swal.fire({
+        title: "تنبيه",
+        text: "يرجى إدخال رقم الهاتف ورمز التحقق.",
+        icon: "warning",
+      });
+      return;
+    }
+    setLoading(true);
+    try {
+      const response = await apiFetch<{
+        token?: string;
+        user?: any;
+      }>("/auth/login", {
+        method: "POST",
+        body: {
+          phoneNumber: credentials.phoneNumber.trim(),
+          otp: credentials.otp.trim(),
+        },
+      });
+      if (!response?.token) {
+        throw new Error("لم يتم استلام رمز الدخول.");
+      }
+      window.localStorage.setItem("gas_admin_token", response.token);
+      if (response.user) {
+        userStore.setUser(response.user);
+      }
+      Swal.fire({
+        title: "تهانينا",
+        text: "تم تسجيل الدخول بنجاح",
+        icon: "success",
+      }).then(() => {
+        window.location.href = "/";
+      });
+    } catch (error: any) {
+      const message = error instanceof Error ? error.message : "حدث خطأ";
+      Swal.fire({
+        title: "خطأ..",
+        text: message,
+        icon: "error",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className=" flex h-screen">
       <div className="flex flex-col sm:w-1/2 w-full">
@@ -38,14 +110,14 @@ const Login = () => {
         </label>
         <label className="form-control w-full max-w-xs">
           <div className="label">
-          <span className="label-text">البريد الإلكتروني</span>
+          <span className="label-text">رقم الهاتف</span>
           </div>
           <input
-          value={user.username}
+          value={credentials.phoneNumber}
           onChange={(e) =>
-            setUser({
-            ...user,
-            username: e.target.value,
+            setCredentials({
+            ...credentials,
+            phoneNumber: e.target.value,
             })
           }
           type="text"
@@ -55,19 +127,20 @@ const Login = () => {
         </label>
         <label className="form-control w-full max-w-xs">
           <div className="label">
-          <span className="label-text">كلمة المرور</span>
+          <span className="label-text">رمز التحقق</span>
           </div>
           <input
-          value={user.password}
+          value={credentials.otp}
           onChange={(e) =>
-            setUser({
-            ...user,
-            password: e.target.value,
+            setCredentials({
+            ...credentials,
+            otp: e.target.value,
             })
           }
-          type="password"
+          type="text"
           className="input input-bordered w-full max-w-xs"
           dir="rtl"
+          disabled={!otpSent}
           />
           <div className="label">
           <span className="label-text-alt"> </span>
@@ -79,45 +152,17 @@ const Login = () => {
         <label className="form-control w-full max-w-xs">
           <button
           className="btn btn-ghost text-white w-full max-w-xs bg-primary hover:bg-blue-950"
-          onClick={async (e) => {
-            e.preventDefault();
-            var username = user.username;
-            var password = user.password;
-            try {
-            await signOut();
-            const { isSignedIn, nextStep } = await signIn({
-              username,
-              password,
-            });
-
-            if (true) {
-              switch (nextStep.signInStep) {
-              case "DONE":
-                Swal.fire({
-                title: "تهانينا",
-                text: "تم تسجيل الدخول بنجاح",
-                icon: "success",
-                }).then(() => {
-                window.location.href = "/";
-                });
-                break;
-              case "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED":
-                await confirmSignIn({
-                challengeResponse: "samaAdmin?",
-                });
-                break;
-              default:
-                break;
-              }
-            }
-            } catch (error: any) {
-            Swal.fire({
-              title: "خطأ..",
-              text: "" + error,
-              icon: "error",
-            });
-            }
-          }}
+          onClick={requestOtp}
+          disabled={loading}
+          >
+          إرسال رمز التحقق
+          </button>
+        </label>
+        <label className="form-control w-full max-w-xs">
+          <button
+          className="btn btn-ghost text-white w-full max-w-xs bg-primary hover:bg-blue-950"
+          onClick={login}
+          disabled={loading || !otpSent}
           >
           تسجيل الدخول
           </button>

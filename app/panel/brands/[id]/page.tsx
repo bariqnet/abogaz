@@ -11,6 +11,7 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
+import { buildApiUrl } from "@/app/lib/api";
 
 const Page = () => {
   const params = useParams();
@@ -27,7 +28,7 @@ const Page = () => {
       console.log('brand id',id);
       axios
         .post(
-          `https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/getbrands`,{
+          buildApiUrl('/brands/getbrands'),{
             id:id
           }
         )
@@ -90,7 +91,7 @@ const Page = () => {
     try {
       // Using PUT for updating the brand
       const response = await axios.put(
-        `https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/brands/`,
+        buildApiUrl('/brands/'),
         {_id:id,data:brand},
         {
           headers: {

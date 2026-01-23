@@ -7,7 +7,7 @@ import { Amplify } from "aws-amplify";
 import config from '../../../aws-exports';
 import UseAuthStore from "@/app/store";
 import { fetchAuthSession, fetchUserAttributes, getCurrentUser } from "aws-amplify/auth";
-import axios from "axios";
+import { apiFetch, getStoredToken } from "@/app/lib/api";
 Amplify.configure(config,{ ssr: true });
 
 const Sidebar = () => {
@@ -46,26 +46,14 @@ const Sidebar = () => {
       try {
         console.log("user..1", user.signInDetails?.loginId);
 
-        const headers = {
-          "Content-Type": "application/json",
-        };
-
-        axios
-          .post(
-            "https://r0gztdbog9.execute-api.us-east-1.amazonaws.com/dev/users/getusersbyid",
-            {
-              email: userAttributes.email,
-            },
-            {
-              headers: headers,
-            }
-          )
+        const token = getStoredToken();
+        apiFetch<{ items: any[] }>(
+          `/users?email=${encodeURIComponent(userAttributes.email || "")}&page=1&pageSize=1`,
+          { token }
+        )
           .then((response) => {
-            // console.log("post-function");
-            // console.log(response.data[0]);
             console.log("user ....");
-            console.log(JSON.parse(response.data.body)[0]);
-            userStore.setUser(JSON.parse(response.data.body)[0]);
+            userStore.setUser(response.items?.[0] || null);
             setLoading(false);
           })
           .catch((error) => {

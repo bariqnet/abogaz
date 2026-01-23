@@ -28,6 +28,7 @@ import { uploadData } from "aws-amplify/storage";
 import Swal from "sweetalert2";
 import axios from "axios";
 import User from "@/models/User";
+import { buildApiUrl } from "@/app/lib/api";
 import Blog from "@/models/blog";
 const Page = () => {
   const [blog, setBlog] = useState<Blog>();
@@ -79,7 +80,7 @@ const Page = () => {
     try {
       try {
         const response = await axios.post(
-          "https://l8l867ifn2.execute-api.us-east-1.amazonaws.com/dev/blogs",
+          buildApiUrl("/blogs"),
           blog,
           {
             headers: {
