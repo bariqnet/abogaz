@@ -134,7 +134,7 @@ const Page = () => {
 
   return (
     <>
-      <main dir="rtl" className="drawer-content min-h-screen bg-gray-100 p-4 sm:p-6">
+      <main dir="rtl" className="min-h-screen bg-gray-100 p-4 sm:p-6">
         <header className="w-full mx-auto mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="text-sm text-gray-500">لوحة التحكم / <Link href="/panel/products" className="text-gray-700">المنتجات</Link> / <span className="font-medium">{product?.nameAr || "تفاصيل المنتج"}</span></div>

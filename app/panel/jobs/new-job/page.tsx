@@ -105,7 +105,7 @@ const Page = () => {
 
                   
 
-      <main className="drawer-content">
+      <main className="">
         <div className="flex flex-col  w-full px-4 py-6 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between my-6 sm:my-10 ">
             <div>
@@ -116,7 +116,7 @@ const Page = () => {
           </div>
           <div className="flex flex-col space-y-10">
             <div className=" ">
-              <div className="sm:card-body flex-col  ">
+              <div className="card-body flex-col  ">
                 <div className="flex  space-y-10 flex-col w-full">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex-col w-full space-y-2 ">
@@ -229,13 +229,13 @@ const Page = () => {
             <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
                 href={"/panel/blogs"}
-                className="btn btn-outline w-full sm:btn-wide "
+                className="btn btn-outline w-full sm:w-auto "
               >
                 Cancels
               </Link>
               <button
                 onClick={() => savehandler()}
-                className="btn btn-primary w-full sm:btn-wide"
+                className="btn btn-primary w-full sm:w-auto"
               >
                 Save
               </button>

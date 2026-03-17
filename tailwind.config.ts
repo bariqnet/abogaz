@@ -8,6 +8,16 @@ const config: Config = {
 	],
 	theme: {
 		extend: {
+			colors: {
+				primary: "#008060",
+				secondary: "#f4f6f8",
+				accent: "#5c6ac4",
+				neutral: "#212b36",
+				info: "#2c6ecb",
+				success: "#36b37e",
+				warning: "#ffab00",
+				error: "#d72c0d",
+			},
 			backgroundImage: {
 				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
 				'gradient-conic':
@@ -15,25 +25,6 @@ const config: Config = {
 			},
 		},
 	},
-	plugins: [require("@tailwindcss/typography"), require("daisyui")],
-	daisyui: {
-		themes: [
-			{
-				shopify: {
-					"primary": "#008060",      // Shopify green
-					"secondary": "#f4f6f8",    // Light gray background
-					"accent": "#5c6ac4",       // Shopify blue
-					"neutral": "#212b36",      // Dark text
-					"base-100": "#ffffff",     // White background
-					"base-200": "#f9fafb",     // Slightly off-white
-					"base-300": "#f4f6f8",     // Light gray
-					"info": "#2c6ecb",         // Info blue
-					"success": "#36b37e",      // Success green
-					"warning": "#ffab00",      // Warning yellow
-					"error": "#d72c0d",        // Error red
-				},
-			},
-		],
-	},
+	plugins: [require("@tailwindcss/typography")],
 }
 export default config

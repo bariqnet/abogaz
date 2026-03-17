@@ -142,7 +142,7 @@ export default function ProductsPage() {
   }, [currentPage, searchTerm,update]);
 
   return (
-    <main className="drawer-content">
+    <main className="">
       <div className="flex flex-col w-full px-4 py-6 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between my-6 sm:my-10">
           <h2 className="card-title text-4xl">
@@ -196,7 +196,7 @@ export default function ProductsPage() {
         ) : (
           <>
             {products.length > 0 ? (
-              <section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
+              <section className="card col-span-12 overflow-hidden bg-white shadow-sm xl:col-span-12">
                 <div className="overflow-x-auto">
                   <table className="table w-full">
                     <thead>

@@ -70,7 +70,7 @@ const Page = () => {
 
   if (loading || !order) {
     return (
-      <main className="drawer-content min-h-screen bg-gray-50" dir="rtl">
+      <main className="min-h-screen bg-gray-50" dir="rtl">
         <div className="flex h-full items-center justify-center p-10 text-gray-500">
           جاري تحميل الطلب...
         </div>
@@ -79,7 +79,7 @@ const Page = () => {
   }
 
   return (
-    <main className="drawer-content min-h-screen bg-gray-50" dir="rtl">
+    <main className="min-h-screen bg-gray-50" dir="rtl">
       <div className="max-w-6xl mx-auto px-8 py-10 space-y-6">
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>

@@ -21,7 +21,7 @@ export default function Home() {
     
 
   return (
-	<main className="drawer-content">
+	<main className="">
 		<div className="min-h-screen bg-gray-50 p-6">
 			<div className="w-full flex flex-col">
 				{/* Title */}

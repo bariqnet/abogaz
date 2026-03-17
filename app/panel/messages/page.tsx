@@ -5,7 +5,7 @@ const Page = () => {
 <>
 
 
-				<section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-6">
+				<section className="card col-span-12 overflow-hidden bg-white shadow-sm xl:col-span-6">
 					<div className="card-body grow-0">
 						<h2 className="card-title">
 							<a className="link-hover link">Transactions</a>

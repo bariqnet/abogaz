@@ -224,7 +224,7 @@ const Page = () => {
   const totalSpendLabel = totalSpend.toLocaleString('ar-IQ');
 
   return (
-    <main className="drawer-content min-h-screen bg-gray-50" dir="rtl">
+    <main className="min-h-screen bg-gray-50" dir="rtl">
       <div className="max-w-7xl mx-auto px-8 py-10">
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-8">

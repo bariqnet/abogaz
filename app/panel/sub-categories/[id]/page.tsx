@@ -479,7 +479,7 @@ setOpenSubcategryUpdate(false);      }
 
                   
 
-      <main className="drawer-content">
+      <main className="">
         <div className="flex flex-col  w-full px-4 py-6 sm:px-6 lg:px-10">
           <div className="flex flex-row w-full  text-2xl  justify-between  my-5 ">
     
@@ -490,7 +490,7 @@ setOpenSubcategryUpdate(false);      }
           <div className=" flex flex-col w-full" >
           <div className="flex flex-col space-y-10 w-full">
             <div className="w-full ">
-              <div className="sm:card-body flex-col w-full  ">
+              <div className="card-body flex-col w-full  ">
               <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 w-full">
               <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 w-full">
                     <div className="flex-col w-full space-y-2 ">
@@ -786,13 +786,13 @@ setOpenSubcategryUpdate(false);      }
          <div className="flex  flex-col sm:flex-row  justify-end  space-y-5 sm:space-y-0 sm:space-x-5">
               <Link
                 href={"/panel/sliders"}
-                className="btn btn-outline w-full sm:btn-wide "
+                className="btn btn-outline w-full sm:w-auto "
               >
                 Cancels
               </Link>
               <button
                 onClick={() => savehandler()}
-                className="btn btn-primary w-full sm:btn-wide" disabled={loading}
+                className="btn btn-primary w-full sm:w-auto" disabled={loading}
               >
                 Save
               </button>

@@ -5,6 +5,12 @@ import { format } from 'date-fns';
 import Swal from 'sweetalert2';
 import { apiFetch, getStoredToken } from '@/app/lib/api';
 
+const STATUS_LABELS: Record<string, string> = {
+	pending: 'قيد الانتظار',
+	accepted: 'تمت الموافقة',
+	delivered: 'تم التوصيل',
+};
+
 const Page = () => {
 	const [ordersList, setOrdersList] = useState<any>([]);
 	const [vendors, setVendors] = useState<any[]>([]);
@@ -98,7 +104,7 @@ const Page = () => {
 
 	return (
 		<>
-			<main className="drawer-content min-h-screen bg-gray-50" dir="rtl">
+			<main className="min-h-screen bg-gray-50" dir="rtl">
 				<div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
 					<div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
 						<div>
@@ -155,12 +161,12 @@ const Page = () => {
 									const showCurrentVendorOption = orderVendorId && !listedVendor;
 									return (
 										<tr key={index} className="hover:bg-gray-50 transition cursor-pointer" onClick={() => (window.location.href = '/panel/orders/' + item._id)}>
-										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item._id}</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.orderNumber ?? item._id}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.user?.fullName}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.totalPrice}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{item.address && item.address.address}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">
-											<span className="badge badge-primary rounded-md text-xs">{item.status}</span>
+											<span className="badge badge-primary rounded-md text-xs">{STATUS_LABELS[item.status] || item.status}</span>
 										</td>
 										<td
 											className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right"

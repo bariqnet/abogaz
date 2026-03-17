@@ -62,7 +62,7 @@ const [loading, setLoading] = useState(false);
 
 
     return (
-        			<main className="drawer-content">
+        			<main className="">
 				<div className="flex flex-col w-full px-4 py-6 sm:px-6 lg:px-10"></div>
             <div className="mt-40 flex flex-col w-full space-y-2 justify-center items-center">
                 <h2 className="card-title text-lg">

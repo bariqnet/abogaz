@@ -83,7 +83,7 @@ const Login = () => {
         text: "تم تسجيل الدخول بنجاح",
         icon: "success",
       }).then(() => {
-        window.location.href = "/";
+        window.location.href = "/panel";
       });
     } catch (error: any) {
       const message = error instanceof Error ? error.message : "حدث خطأ";

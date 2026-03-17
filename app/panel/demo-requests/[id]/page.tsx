@@ -4,7 +4,7 @@ import { FaArrowAltCircleLeft, FaEllipsisV, FaSearch } from "react-icons/fa";
 const Page = () => {
   return (
     <>
-      <main className="drawer-content">
+      <main className="">
         <div className="flex flex-col  w-full px-4 py-6 sm:px-6 lg:px-10">
           <div className="card bg-white p-5">
             <div className="card-title">

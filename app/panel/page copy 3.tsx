@@ -38,7 +38,7 @@ const Page = () => {
 
 	return (
 		<>
-			<main className="drawer-content">
+			<main className="">
 				<div className="flex flex-col w-full px-4 py-6 sm:px-6 lg:px-10">
 					<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between my-6 sm:my-10">
 						<h2 className="card-title">

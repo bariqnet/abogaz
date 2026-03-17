@@ -56,7 +56,7 @@ const Page = () => {
   };
 
   return (
-    <main className="drawer-content min-h-screen flex items-center justify-center bg-[#f6f7fb] px-4 py-6 sm:px-6" dir="rtl">
+    <main className="min-h-screen flex items-center justify-center bg-[#f6f7fb] px-4 py-6 sm:px-6" dir="rtl">
       <div className="w-full max-w-7xl rounded-xl border border-[#e5e7eb] bg-white p-6 shadow-md sm:p-10">
       <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-2xl font-semibold flex items-center gap-2 text-[#1a1a1a]">

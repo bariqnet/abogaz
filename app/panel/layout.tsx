@@ -1,45 +1,37 @@
-import type { Metadata } from 'next'
-import { Cairo } from 'next/font/google'
-import { Amplify } from 'aws-amplify';
-import { fetchAuthSession } from 'aws-amplify/auth';
-import { FaBars } from 'react-icons/fa';
-import Sidebar from '../components/Navbar/SideBar/Sidebar';
-import config from '@/tailwind.config';
- 
-const cairo = Cairo({ subsets: ['arabic', 'latin'] })
+'use client'
 
-export const metadata: Metadata = {
-  title: 'AboGas - Admin',
-  // description: 'غيّر منطقة الراحة الخاصة بك إلى نور العراق',
-  icons: {
-    icon: 'fav.png',
-    apple: 'fav.png',
-  },
-}
+import { useState } from 'react'
+import { Menu } from 'lucide-react'
+import Sidebar from '../components/Navbar/SideBar/Sidebar'
 
-export default function RootLayout({
+export default function PanelLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+
   return (
-    <html lang="ar" dir="rtl">
-      <body className={cairo.className}>
-      <div className="drawer min-h-screen bg-base-200 lg:drawer-open">
-		<input id="my-drawer" type="checkbox" className="drawer-toggle" />
+    <div className="min-h-screen bg-gray-50">
+      {/* Mobile top bar */}
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-gray-200 bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden">
+        <img src="/logo.png" width={80} alt="Logo" />
+        <button
+          onClick={() => setSidebarOpen(true)}
+          className="rounded-lg p-2 text-gray-600 hover:bg-gray-100 transition-colors"
+          aria-label="فتح القائمة"
+        >
+          <Menu size={22} />
+        </button>
+      </header>
 
-    <label
-      htmlFor="my-drawer"
-      className="btn btn-square btn-ghost fixed right-4 top-4 z-40 bg-white/80 shadow-sm backdrop-blur lg:hidden"
-      aria-label="فتح القائمة"
-    >
-      <FaBars />
-    </label>
+      {/* Sidebar */}
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-  <Sidebar></Sidebar>
-  {children}
-  </div></body>
-  
-    </html>
+      {/* Main content area - offset by sidebar width on desktop */}
+      <div className="lg:mr-64">
+        {children}
+      </div>
+    </div>
   )
 }

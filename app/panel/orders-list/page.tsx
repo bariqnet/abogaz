@@ -35,7 +35,7 @@ const Page = () => {
 
 	return (
 		<>
-			<main className="drawer-content">
+			<main className="">
 				<div className="flex w-full flex-col px-4 py-6 sm:px-6 lg:px-10">
 					<div className="my-6 flex flex-col gap-4 sm:my-10 sm:flex-row sm:items-center sm:justify-between">
 						<h2 className="card-title">
@@ -61,7 +61,7 @@ const Page = () => {
 							</div> */}
 						</div>
 					</div>
-					<section className="card col-span-12 overflow-hidden bg-base-100 shadow-sm xl:col-span-12">
+					<section className="card col-span-12 overflow-hidden bg-white shadow-sm xl:col-span-12">
 						<div className="overflow-x-auto">
 							<table className="table">
 								<thead>
